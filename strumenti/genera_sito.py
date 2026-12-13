@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Genera le pagine del sito polinav.it (GitHub Pages, solo pagine statiche).
 
-Uso:  python3 sito_polinav_build.py /percorso/polinav-sito
+Uso:  python3 strumenti/genera_sito.py /percorso/polinav-sito
 
 Le pagine privacy.html, termini.html, elimina-account.html e cancella-account.html
 NON vengono toccate (rimandano ai testi ufficiali sul server dell'app).
@@ -16,10 +16,16 @@ import html
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 
 # ---------------------------------------------------------------- impostazioni
-AGGIORNATO = "8 dicembre 2026"
-VERSIONE = "0.3"
+AGGIORNATO = "13 dicembre 2026"
+VERSIONE = "0.4"
 PLAY_URL = None  # es. "https://play.google.com/store/apps/details?id=it.polinav.app"
 EMAIL = "info@polinav.it"
+
+# Numeri contati sui PDF finali (13/12/2026)
+NUMERI = {
+    "schede": 143, "pagine": 432, "riquadri": "circa 2.150",
+    "fogli": 70, "esercizi": "oltre 200", "guidati": 24,
+}
 
 NAV = [
     ("index.html", "/", "Home"),
@@ -58,10 +64,27 @@ def ico(name, cls="ico"):
 # stato: app = nell'app · pronta = scheda PoliNav pronta, da caricare · parte = coperto in parte · prep = in preparazione
 # S = esercitazioni scritte previste, P = esercitazioni pratiche previste (programma 2026/27)
 MATERIE = [
+    ("STA", "Scienze e Tecnologie Applicate", [
+        ("II", [
+            ("01", "Aerostatica", "", "app"),
+            ("02", "Fluidodinamica e aerodinamica", "", "app"),
+            ("03", "Meccanica del volo", "", "app"),
+            ("04", "Il pilotaggio", "", "app"),
+            ("05", "La stabilità", "", "app"),
+            ("06", "Gli strumenti di volo", "", "app"),
+            ("07", "Decollo e atterraggio", "", "app"),
+            ("08", "Aerodinamica supersonica", "", "app"),
+            ("09", "Motori per aeromobili", "", "app"),
+            ("10", "L'elicottero", "", "app"),
+            ("11", "Fisiologia e igiene del volo", "", "app"),
+            ("12", "Storia dell'aeronautica", "", "app"),
+            ("13", "Strutture aeronautiche", "", "app"),
+        ]),
+    ]),
     ("NAV", "Scienze della Navigazione aerea", [
         ("III", [
-            ("00", "Formulari, unità di misura e conversioni, utilità", "", "app"),
-            ("01", "Aerostatica e Aerodinamica", "", "app"),
+            ("00", "Unità di misura e conversioni", "", "app"),
+            ("01", "Aerostatica, Fluidodinamica e Aerodinamica", "", "app"),
             ("02", "Mezzi di trasporto aereo", "", "app"),
             ("03", "Parti e funzioni di un aeromobile", "", "app"),
             ("04", "Strumenti di guida e pilotaggio", "", "app"),
@@ -70,69 +93,72 @@ MATERIE = [
             ("07", "Direzioni e percorsi", "SP", "app"),
             ("08", "Misura del tempo", "SP", "app"),
             ("09", "L'Atmosfera", "", "app"),
-            ("10", "Altimetria barometrica – Salita e discesa", "SP", "app"),
-            ("11", "Navigazione stimata", "SP", "app"),
+            ("10", "Altimetria barometrica - Salita e discesa", "SP", "app"),
+            ("11", "Navigazione stimata - Velocità e vento", "SP", "app"),
             ("12", "Servizi ed Enti del Traffico Aereo 1", "", "app"),
             ("13", "Fraseologia aeronautica 1", "SP", "app"),
         ]),
         ("IV", [
-            ("01", "Servizi ed Enti del Traffico Aereo 2", "", "pronta"),
-            ("02", "Organizzazione degli spazi aerei", "", "pronta"),
-            ("03", "Servizio Informazioni Aeronautiche (AIS)", "", "pronta"),
-            ("04", "Sistema di radionavigazione", "P", "prep"),
-            ("05", "Servizio di controllo di avvicinamento (APP)", "", "prep"),
-            ("06", "Circuito di attesa", "P", "prep"),
-            ("07", "Servizio delle telecomunicazioni aeronautiche", "", "prep"),
-            ("08", "Regole dell'aria e Piano di volo", "SP", "pronta"),
-            ("09", "Navigazione tattica", "SP", "pronta"),
-            ("10", "Genesi delle idrometeore", "", "prep"),
-            ("11", "L'atmosfera in movimento", "SP", "prep"),
-            ("12", "Uso delle Strip per voli VFR", "P", "prep"),
-            ("13", "Fraseologia aeronautica 2", "P", "pronta"),
+            ("01", "Servizi ed Enti del Traffico Aereo 2", "", "app"),
+            ("02", "Organizzazione degli spazi aerei", "", "app"),
+            ("03", "Servizio Informazioni Aeronautiche (AIS)", "", "app"),
+            ("04", "Sistemi di radionavigazione", "P", "app"),
+            ("05", "Servizio di controllo di avvicinamento (APP)", "", "app"),
+            ("06", "Circuito di attesa", "P", "app"),
+            ("07", "Servizio delle telecomunicazioni aeronautiche", "", "app"),
+            ("08", "Regole dell'aria e Piano di volo", "SP", "app"),
+            ("09", "Navigazione tattica", "SP", "app"),
+            ("10", "Genesi delle idrometeore", "", "app"),
+            ("11", "L'atmosfera in movimento", "SP", "app"),
+            ("12", "Uso delle Strip per voli VFR", "P", "app"),
+            ("13", "Fraseologia aeronautica 2", "P", "app"),
         ]),
         ("V", [
-            ("01", "Complementi di radionavigazione", "P", "prep"),
-            ("02", "Informazioni meteo per l'aviazione", "", "prep"),
-            ("03", "Fenomeni meteorologici pericolosi per il volo", "", "prep"),
-            ("04", "Cartografia aeronautica", "SP", "prep"),
-            ("05", "Navigazione ortodromica", "SP", "prep"),
-            ("06", "Servizio di controllo di area (ACC)", "", "prep"),
-            ("07", "Il radar nella sorveglianza del traffico aereo", "P", "prep"),
-            ("08", "Strumenti di bordo giroscopici e inerziali", "", "prep"),
-            ("09", "Navigazione satellitare", "S", "prep"),
-            ("10", "Il data link e le sue applicazioni", "", "prep"),
-            ("11", "Safety, Security e Human factors", "P", "prep"),
-            ("12", "Uso delle Strip per voli IFR", "P", "prep"),
-            ("13", "Fraseologia aeronautica 3", "P", "pronta"),
+            ("01", "Complementi di radionavigazione", "P", "app"),
+            ("02", "Informazioni meteo per l'aviazione", "", "app"),
+            ("03", "Fenomeni meteorologici pericolosi per il volo", "", "app"),
+            ("04", "Cartografia aeronautica", "SP", "app"),
+            ("05", "Navigazione ortodromica", "SP", "app"),
+            ("06", "Servizio di controllo d'area (ACC)", "", "app"),
+            ("07", "Il radar nella sorveglianza del traffico aereo", "P", "app"),
+            ("08", "Strumenti di bordo giroscopici e inerziali", "", "app"),
+            ("09", "Navigazione satellitare", "S", "app"),
+            ("10", "Il data link e le sue applicazioni", "", "app"),
+            ("11", "Safety, Security e Human factors", "P", "app"),
+            ("12", "Uso delle strip per voli IFR", "P", "app"),
+            ("13", "Fraseologia aeronautica 3", "P", "app"),
         ]),
     ]),
     ("LOG", "Logistica generale e aeroportuale", [
         ("III", [
-            ("01", "Introduzione alla Logistica", "", "pronta"),
-            ("02", "Logistica gestionale", "P", "pronta"),
-            ("03", "Logistica distributiva o dei trasporti", "", "pronta"),
-            ("04", "Componenti tecnici della Logistica", "", "pronta"),
-            ("05", "Gli operatori gestionali, amministrativi e i costi logistici", "P", "pronta"),
-            ("06", "Produttività e sicurezza", "", "prep"),
-            ("07", "Interporti, terminali intermodali, incoterms", "", "prep"),
-            ("08", "La terziarizzazione e gli aspetti legali e assicurativi della Logistica", "", "prep"),
-            ("09", "Logistica e informatica", "", "prep"),
-            ("10", "Navi e aerei per il trasporto merci e mezzi ausiliari", "P", "prep"),
+            ("01", "Introduzione alla logistica", "", "app"),
+            ("02", "Logistica gestionale", "P", "app"),
+            ("03", "Logistica dei trasporti", "", "app"),
+            ("04", "Componenti tecnici della logistica", "", "app"),
+            ("05", "Operatori gestionali e amministrativi e costi logistici", "P", "app"),
+            ("06", "Produttività e sicurezza", "", "app"),
+            ("07", "Interporti, terminali intermodali e Incoterms", "", "app"),
+            ("08", "Terziarizzazione, aspetti legali e assicurativi", "", "app"),
+            ("09", "Logistica e informatica", "", "app"),
+            ("10", "Navi e aerei per il trasporto merci e mezzi ausiliari", "P", "app"),
         ]),
         ("IV", [
-            ("01", "Aeroporti e infrastrutture", "P", "pronta"),
-            ("02", "Segnaletica e sistemi luminosi aeroportuali", "P", "pronta"),
-            ("03", "La gestione dei bagagli in ambito aeronautico", "P", "pronta"),
-            ("04", "La gestione delle merci in ambito aeronautico", "P", "pronta"),
-            ("05", "Mezzi e attrezzature", "", "parte"),
-            ("06", "Caricamento e stivaggio delle merci", "P", "parte"),
-            ("07", "La gestione dei piazzali", "", "parte"),
-            ("08", "Servizio di soccorso e lotta antincendio", "", "prep"),
-            ("09", "Ruoli e compiti del gestore aeroportuale", "", "prep"),
-            ("10", "Documentazione, responsabilità e costi del trasporto aereo", "", "prep"),
+            ("01", "Aeroporti e infrastrutture", "P", "app"),
+            ("02", "Segnaletica e sistemi luminosi aeroportuali", "P", "app"),
+            ("03", "Gestione dei bagagli in ambito aeroportuale", "P", "app"),
+            ("04", "La gestione delle merci in ambito aeronautico", "P", "app"),
+            ("05", "Mezzi, attrezzature e unità di carico", "", "app"),
+            ("06", "Caricamento e stivaggio delle merci", "P", "app"),
+            ("07", "Assistenza a terra e gestione dei piazzali", "", "app"),
+            ("08", "Soccorso, antincendio e certificazione dei prestatori", "", "app"),
+            ("09", "Ruolo e compiti del gestore aeroportuale", "", "app"),
+            ("10", "Documentazione, responsabilità e costi del trasporto aereo", "", "app"),
         ]),
     ]),
 ]
+
+# schede di teoria e pagine A3 per anno (contate sui PDF finali il 13/12/2026)
+PAGINE = {("STA", "II"): (13, 37), ("NAV", "III"): (14, 78), ("NAV", "IV"): (13, 73), ("NAV", "V"): (13, 62), ("LOG", "III"): (10, 33), ("LOG", "IV"): (10, 32)}
 
 STATI = {
     "app": ("Nell'app", "st-app"),
@@ -141,6 +167,15 @@ STATI = {
     "parte": ("In parte", "st-parte"),
     "prep": ("In preparazione", "st-prep"),
 }
+
+
+def legenda_stati():
+    usati = {a[3] for _, _, anni in MATERIE for _, args in anni for a in args}
+    desc = {"app": "disponibile nell'app", "app+": "con esercizi guidati dell'Autopilota",
+            "pronta": "scheda PoliNav prodotta, da caricare", "parte": "trattato dentro altre schede",
+            "prep": ""}
+    return " · ".join(f'<span class="etichetta {STATI[k][1]}">{STATI[k][0]}</span> {desc[k]}'
+                      for k in ["app", "app+", "pronta", "parte", "prep"] if k in usati)
 
 
 def conteggi():
@@ -237,7 +272,7 @@ def blocco_installa():
         android = f"""<div class="store">
         {ico("play", "ico grande")}
         <div><b>Android – Google Play</b>
-        <p>Pubblicazione in preparazione. Appena l'app sarà sullo store, qui troverai il link e il QR per installarla direttamente.</p>
+        <p>La prima versione è in revisione su Google Play per il test chiuso. Appena l'app sarà disponibile per tutti, qui troverai il link e il QR per installarla direttamente.</p>
         <span class="etichetta st-pronta">In arrivo su Google Play</span></div>
         <div class="qr vuoto" aria-hidden="true">QR</div>
       </div>"""
@@ -276,7 +311,7 @@ def p_home():
   <div class="wrap">
     <div>
       <h1>L'app PoliNav<br><span>per studiare il volo</span></h1>
-      <p>Schede, esercizi guidati e classi per lo studio della <b>navigazione aerea</b> e della <b>logistica aeroportuale</b> negli istituti aeronautici.</p>
+      <p>Schede, esercizi guidati e classi per lo studio della <b>navigazione aerea</b>, delle <b>scienze e tecnologie applicate</b> e della <b>logistica aeroportuale</b> negli istituti aeronautici.</p>
       <p><b>Gratuita</b>, <b>senza pubblicità</b>, in <b>fase sperimentale</b> con le prime classi.</p>
       <div class="azioni">
         <a class="pulsante arancio" href="/app">Scopri l'app</a>
@@ -290,17 +325,17 @@ def p_home():
 
 <section class="cruscotto">
   <div class="wrap">
-    <div class="dato"><b>{c['tutti']}</b><span>argomenti in programma</span></div>
-    <div class="dato"><b>{c['app']}</b><span>già nell'app (Navigazione III)</span></div>
-    <div class="dato"><b>24</b><span>esercizi guidati con Autopilota</span></div>
-    <div class="dato"><b>2</b><span>materie · 5 annualità</span></div>
+    <div class="dato"><b>{c['tutti']}</b><span>argomenti · 3 materie, dal II al V anno</span></div>
+    <div class="dato"><b>{NUMERI['schede']}</b><span>schede nell'app · {NUMERI['pagine']} pagine A3</span></div>
+    <div class="dato"><b>200+</b><span>esercizi in {NUMERI['fogli']} fogli di esercitazione</span></div>
+    <div class="dato"><b>{NUMERI['guidati']}</b><span>esercizi guidati con l'Autopilota</span></div>
   </div>
 </section>
 
 <div class="wrap corpo-pagina">
   <div class="griglia tre">
     <a class="scheda-link" href="/app">{ico("aereo", "ico grande")}<b>L'app e i suoi menu</b><span>Versione attuale, schema delle cinque schede, ruoli Torre, Comandante e Cadetto.</span></a>
-    <a class="scheda-link" href="/argomenti">{ico("libro", "ico grande")}<b>Gli argomenti</b><span>I {c['tutti']} argomenti di Navigazione e Logistica, con lo stato di ogni scheda.</span></a>
+    <a class="scheda-link" href="/argomenti">{ico("libro", "ico grande")}<b>Gli argomenti</b><span>I {c['tutti']} argomenti di Navigazione, Logistica e STA, anno per anno.</span></a>
     <a class="scheda-link" href="/rotta">{ico("radar", "ico grande")}<b>Rotta di sviluppo</b><span>Le versioni già fatte, le prossime tappe e il diario di bordo.</span></a>
     <a class="scheda-link" href="/docenti">{ico("classi", "ico grande")}<b>Docenti e studenti</b><span>Come si crea una classe e come si sale a bordo con il codice d'imbarco.</span></a>
     <a class="scheda-link" href="/domande">{ico("bandiera", "ico grande")}<b>Domande frequenti</b><span>Costi, dispositivi, dati personali, segnalazioni di errori.</span></a>
@@ -311,10 +346,11 @@ def p_home():
 
   <div class="griglia">
     {riquadro("Le materie", f'''<ul class="pulita">
+      <li><span class="sigla">STA</span>Scienze e Tecnologie Applicate – II anno</li>
       <li><span class="sigla">NAV</span>Scienze della Navigazione aerea – III, IV e V anno</li>
       <li><span class="sigla">LOG</span>Logistica generale e aeroportuale – III e IV anno</li></ul>
       <p>Per gli istituti Trasporti e Logistica, articolazione Conduzione del mezzo aereo.</p>''')}
-    {riquadro("Chi c'è dietro", f'''<p><b>Bruno Polifroni</b>, docente di Scienze della Navigazione, Struttura e Conduzione del mezzo aereo e di Logistica, pilota PPL(A).</p>
+    {riquadro("Chi c'è dietro", f'''<p><b>Bruno Polifroni</b>, docente di Scienze della Navigazione, Struttura e Conduzione del mezzo aereo, di Logistica e di Scienze e Tecnologie Applicate, pilota PPL(A).</p>
       <p>Le schede nascono dalle sue lezioni e dalle infografiche PoliNav – Flight Training Notes.</p>''')}
   </div>
 
@@ -326,7 +362,7 @@ def p_home():
 </div>
 </main>"""
     return pagina("index.html", "PoliNav – App didattica di navigazione aerea e logistica",
-                  "PoliNav è un'app didattica gratuita per lo studio della navigazione aerea e della logistica negli istituti aeronautici. In fase sperimentale, senza pubblicità.",
+                  "PoliNav è un'app didattica gratuita per lo studio della navigazione aerea, delle scienze e tecnologie applicate e della logistica negli istituti aeronautici. In fase sperimentale, senza pubblicità.",
                   corpo, "/")
 
 
@@ -339,16 +375,19 @@ def schema_menu():
             ("Avvisi: richieste d'imbarco, richieste di accesso, segnalazioni", "docenti"),
         ]),
         ("programma", "Programma", "Il piano di volo", [
-            ("Scelta della materia: Navigazione o Logistica", "tutti"),
-            ("Scelta dell'anno: III, IV, V", "tutti"),
+            ("Scelta della materia: STA, Navigazione o Logistica", "tutti"),
+            ("Scelta dell'anno: II, III, IV, V", "tutti"),
             ("Elenco degli argomenti: pronti o in arrivo", "tutti"),
             ("Pagina dell'argomento: Teoria, Esercitazioni scritte, Esercitazioni pratiche, Collegati", "tutti"),
+            ("Problemi completi e verifiche: il riepilogo di ogni anno, con le prove d'esame del V anno", "tutti"),
             ("Materiali docente", "docenti"),
-            ("Verifiche di riepilogo dell'anno", "tutti"),
+            ("Sostituisci PDF sulla scheda", "torre"),
         ]),
         ("classi", "Classi", "Gli equipaggi", [
             ("Chiedi l'imbarco con il codice della classe", "studenti"),
             ("Crea classe: nome, anno di corso, materie → codice d'imbarco", "docenti"),
+            ("Anno in corso / Archivio; su ogni classe il nome del Comandante", "docenti"),
+            ("Gestione della classe: modifica, nuovo codice, archivio e ripristino, eliminazione", "docenti"),
             ("Richieste d'imbarco: autorizza o respingi", "docenti"),
             ("Equipaggio della classe", "docenti"),
             ("Argomenti pubblicati: interruttori, Attiva tutti / Disattiva tutti", "docenti"),
@@ -364,7 +403,8 @@ def schema_menu():
             ("Piano e ruolo", "tutti"),
             ("Lingua dell'interfaccia: italiano, English o lingua del telefono", "tutti"),
             ("Segnalazioni: suggerimenti per l'app, le mie segnalazioni", "tutti"),
-            ("Segnalazioni ricevute, richieste di accesso, utenti e sospensioni", "torre"),
+            ("Accessi: in attesa, autorizzati, previsti, sospesi, rifiutati", "torre"),
+            ("Segnalazioni ricevute", "torre"),
             ("Informativa privacy e condizioni d'uso", "tutti"),
             ("Atterra ed esci · Elimina account", "tutti"),
         ]),
@@ -376,7 +416,7 @@ def schema_menu():
         li = "".join(f'<li>{html.escape(v)} <span class="tag {tag[r][1]}">{tag[r][0]}</span></li>' for v, r in voci)
         out.append(f'<div class="ramo"><div class="nodo">{ico(i)}<b>{nome}</b><small>{motto}</small></div><ul>{li}</ul></div>')
     return f"""<div class="schema">
-  <div class="radice">{ico("torre")}<b>Accesso</b><small>schermata TWR · «Decolla con Google»</small></div>
+  <div class="radice">{ico("torre")}<b>Accesso</b><small>schermata TWR · «Decolla con Google» o «Entra con email e password» · ogni nuovo account chiede l'autorizzazione alla Torre</small></div>
   <div class="rami">{''.join(out)}</div>
 </div>
 <p class="legenda"><span class="tag t-tutti">Tutti</span> tutti gli utenti · <span class="tag t-stu">Studenti</span> Cadetti · <span class="tag t-doc">Docenti</span> Comandanti e Torre · <span class="tag t-torre">Torre</span> solo amministratore</p>"""
@@ -388,16 +428,17 @@ def p_app():
 <div class="wrap">
   <div class="due-col">
     <div>
-      {riquadro("1. Versione attuale: " + VERSIONE, '''<p>La versione 0.3, chiusa l'8 dicembre 2026, aggiunge:</p>
+      {riquadro("1. Versione attuale: " + VERSIONE, f'''<p>La versione 0.4, chiusa il 13 dicembre 2026, aggiunge:</p>
         <ul>
-          <li>la <b>Home</b> dopo l'accesso, con il saluto, «Riprendi da dove eri», le scorciatoie e gli avvisi; il tasto Indietro di Android riporta sempre lì;</li>
-          <li>l'<b>accesso d'istituto</b>: chi entra con l'account della scuola attende l'approvazione della Torre;</li>
-          <li><b>Attiva tutti / Disattiva tutti</b> gli argomenti di una materia in una classe;</li>
-          <li>la <b>sospensione degli utenti</b>, con i dati conservati e la possibilità di riattivarli;</li>
-          <li>la nuova <b>icona</b>: torre di controllo, radar e aereo.</li>
+          <li><b>Accessi</b>: ogni nuovo utente chiede l'autorizzazione alla Torre; una sola schermata con le richieste in attesa e gli accessi autorizzati, previsti, sospesi e rifiutati; la Torre può prevedere un accesso in anticipo, indicando l'email;</li>
+          <li><b>Email e password</b> per chi non ha un account Google, con codice di conferma e recupero della password dimenticata;</li>
+          <li><b>Email da {EMAIL}</b>: avvisi alla Torre per richieste e segnalazioni e riepilogo serale delle segnalazioni aperte;</li>
+          <li><b>Gestione della classe</b>: modifica, nuovo codice d'imbarco, archivio e ripristino, eliminazione; su ogni classe compare il nome del Comandante;</li>
+          <li><b>Sostituisci PDF</b> sulla scheda, per la Torre; riquadri delle schede ritagliati sui pannelli, senza intestazione;</li>
+          <li>correzioni: la tastiera non copre più i campi e il codice d'imbarco non è più tagliato.</li>
         </ul>
-        <p>Restano tutte le funzioni delle versioni precedenti: classi con codice d'imbarco, pubblicazione degli argomenti per classe, esercizi guidati, segnalazioni, eliminazione dell'account dall'app.</p>
-        <div class="nota">Nell'app oggi: le <b>14 schede di teoria</b> di Navigazione III anno e <b>24 esercizi guidati</b> su Forma della Terra e coordinate geografiche.</div>''')}
+        <p><b>In arrivo:</b> le notifiche sul telefono, con la versione 0.4.0 su Google Play.</p>
+        <div class="nota">Nell'app oggi: <b>{NUMERI['schede']} schede</b> ({NUMERI['pagine']} pagine A3, {NUMERI['riquadri']} riquadri) tra teoria, esercitazioni, problemi completi, prove d'esame e attività pratiche, e <b>{NUMERI['guidati']} esercizi guidati</b> su Forma della Terra e coordinate geografiche.</div>''')}
     </div>
     <div class="centro">{telefono()}<img class="icona-app" src="/img/icona-app.png" alt="Icona dell'app PoliNav: torre di controllo, radar e aereo" width="128" height="128"></div>
   </div>
@@ -406,19 +447,20 @@ def p_app():
 
   <div class="griglia">
     {riquadro("3. I ruoli", '''<ul class="ruoli">
-      <li>{t}<div><b>Torre</b> – l'amministratore: abilita i docenti, approva gli accessi, legge le segnalazioni, carica le schede.</div></li>
+      <li>{t}<div><b>Torre</b> – l'amministratore: autorizza ogni nuovo accesso, abilita i docenti, legge le segnalazioni, carica le schede.</div></li>
       <li>{c}<div><b>Comandante</b> – il docente abilitato: crea le sue classi, autorizza gli studenti, pubblica gli argomenti al ritmo delle sue lezioni.</div></li>
       <li>{k}<div><b>Cadetto</b> – lo studente: sale a bordo della classe con il codice d'imbarco e studia gli argomenti pubblicati.</div></li></ul>'''.format(t=ico("torre", "ico grande"), c=ico("classi", "ico grande"), k=ico("aereo", "ico grande")))}
     {riquadro("4. Com'è fatto un argomento", '''<ul class="ruoli">
       <li>{l}<div><b>Teoria</b> – le schede PoliNav: pagina A3 intera con zoom e riquadri da scorrere uno alla volta.</div></li>
-      <li>{m}<div><b>Esercitazioni scritte</b> – esercizi guidati passo passo con l'Autopilota.</div></li>
-      <li>{g}<div><b>Esercitazioni pratiche</b> – simulazioni interattive (in arrivo).</div></li>
-      <li>{p}<div><b>Materiali docente</b> – visibili solo a Comandanti e Torre.</div></li></ul>'''.format(l=ico("libro", "ico grande"), m=ico("matita", "ico grande"), g=ico("gioco", "ico grande"), p=ico("lucchetto", "ico grande")))}
+      <li>{m}<div><b>Esercitazioni scritte</b> – fogli di esercitazione ed esercizi guidati passo passo con l'Autopilota.</div></li>
+      <li>{g}<div><b>Esercitazioni pratiche</b> – attività pratiche di Logistica; simulazioni interattive in arrivo.</div></li>
+      <li>{r}<div><b>Problemi completi e verifiche</b> – nel riepilogo di ogni anno: problemi completi e, al V anno, prove d'esame.</div></li>
+      <li>{p}<div><b>Materiali docente</b> – visibili solo a Comandanti e Torre.</div></li></ul>'''.format(l=ico("libro", "ico grande"), m=ico("matita", "ico grande"), g=ico("gioco", "ico grande"), p=ico("lucchetto", "ico grande"), r=ico("bandiera", "ico grande")))}
     {riquadro("5. L'Autopilota", '''<p>Gli esercizi guidati funzionano senza intelligenza artificiale: ogni indizio è preparato e approvato dal docente.</p>
       <ul><li>la risposta viene verificata e gli errori più comuni vengono riconosciuti;</li>
       <li>si possono chiedere fino a tre indizi;</li>
       <li>dopo alcuni tentativi si apre la soluzione passo passo.</li></ul>''')}
-    {riquadro("6. Segnalazioni e lingua", '''<p>Su ogni scheda e su ogni esercizio c'è il pulsante <b>Segnala</b>: un errore trovato da uno studente arriva direttamente alla Torre. Dal Profilo si possono inviare suggerimenti sull'app.</p>
+    {riquadro("6. Segnalazioni e lingua", '''<p>Su ogni scheda e su ogni esercizio c'è il pulsante <b>Segnala</b>: un errore trovato da uno studente arriva direttamente alla Torre, che riceve anche un avviso via email e, ogni sera, il riepilogo delle segnalazioni aperte. Dal Profilo si possono inviare suggerimenti sull'app.</p>
       <p>L'interfaccia è in <b>italiano</b> o in <b>inglese</b>; schede ed esercizi restano in italiano.</p>''')}
   </div>
 
@@ -443,32 +485,32 @@ def p_argomenti():
                 righe.append(f'<tr><td class="cod">{sigla}.{anno}.{n}</td><td>{html.escape(titolo)}</td>'
                              f'<td class="esx">{s}{p}</td><td><span class="etichetta {cls}">{lbl}</span></td></tr>')
             pronti = sum(1 for a in args if a[3].startswith("app"))
+            ns, np_ = PAGINE.get((sigla, anno), (None, None))
+            info = f"{ns} schede · {np_} pagine A3" if ns else f"{pronti} di {len(args)} nell'app"
             blocchi.append(f'''<section class="riquadro spazio" id="{sigla.lower()}-{anno.lower()}">
-  <h2>{sigla} · {html.escape(nome)} – {anno} anno <small>{pronti} di {len(args)} nell'app</small></h2>
+  <h2>{sigla} · {html.escape(nome)} – {anno} anno <small>{info}</small></h2>
   <div class="corpo tabella"><table>
     <colgroup><col class="c1"><col><col class="c3"><col class="c4"></colgroup>
     <thead><tr><th>Codice</th><th>Argomento</th><th>Esercitazioni</th><th>Stato</th></tr></thead>
     <tbody>{''.join(righe)}</tbody></table></div></section>''')
     indice = " · ".join(f'<a href="#{s.lower()}-{a.lower()}">{s} {a}</a>' for s, _, anni in MATERIE for a, _ in anni)
-    corpo = f"""{intestazione("ARGOMENTI", f"Il programma <span>in {c['tutti']} argomenti</span>", "Scienze della Navigazione aerea (III, IV, V anno) e Logistica (III e IV anno), con lo stato di ogni scheda PoliNav.")}
+    corpo = f"""{intestazione("ARGOMENTI", f"Il programma <span>in {c['tutti']} argomenti</span>", "Scienze e Tecnologie Applicate (II anno), Scienze della Navigazione aerea (III, IV, V anno) e Logistica (III e IV anno), con le schede PoliNav di ogni argomento.")}
 <main id="contenuto">
 <div class="wrap">
   <div class="riquadro spazio"><div class="corpo">
     <p class="indice"><b>Vai a:</b> {indice}</p>
     <p class="legenda">
-      <span class="etichetta st-app">Nell'app</span> disponibile nell'app ·
-      <span class="etichetta st-pronta">Scheda pronta</span> scheda PoliNav prodotta, da caricare ·
-      <span class="etichetta st-parte">In parte</span> trattato dentro altre schede ·
-      <span class="etichetta st-prep">In preparazione</span><br>
+      {legenda_stati()}<br>
       <span class="es">S</span> esercitazioni scritte previste · <span class="es">P</span> esercitazioni pratiche previste dal programma
     </p>
-    <p class="piccolo">Nell'app ogni docente pubblica gli argomenti per la sua classe, man mano che li spiega: gli altri restano visibili come «in arrivo».</p>
+    <p class="piccolo">Nell'app ogni docente pubblica gli argomenti per la sua classe, man mano che li spiega: gli altri restano visibili come «in arrivo».
+    Problemi completi e prove d'esame del V anno stanno in «Problemi completi e verifiche», il riepilogo di ogni anno.</p>
   </div></div>
   {''.join(blocchi)}
 </div>
 </main>"""
     return pagina("argomenti.html", "Argomenti PoliNav – Navigazione aerea e Logistica",
-                  "I 60 argomenti PoliNav di Scienze della Navigazione aerea e Logistica, per anno, con lo stato delle schede e delle esercitazioni.",
+                  "I 73 argomenti PoliNav di Scienze e Tecnologie Applicate, Scienze della Navigazione aerea e Logistica, per anno, con schede ed esercitazioni.",
                   corpo, "/argomenti")
 
 
@@ -478,18 +520,20 @@ def p_rotta():
         ("fatto", "0.2", "Rullaggio", "Classi per anno scolastico, docenti abilitati, imbarco con codice e conferme, pubblicazione degli argomenti per classe, esercizi guidati con l'Autopilota, segnalazioni."),
         ("fatto", "0.2.3", "Verso lo store", "Accesso con Google con scelta dell'account, eliminazione dell'account dall'app, aggiornamenti senza reinstallare."),
         ("fatto", "0.3", "Home", "Home dopo l'accesso, accesso d'istituto approvato dalla Torre, attivazione in blocco degli argomenti, sospensione degli utenti, nuova icona."),
-        ("corso", "", "Prove con le classi", "Giro di prova con studenti e docenti, notifiche sul telefono, pubblicazione su Google Play."),
+        ("fatto", "0.4", "Accessi e classi", "Richieste di accesso alla Torre per ogni nuovo utente, accessi previsti, email e password, email da info@polinav.it, gestione e archivio delle classi, Sostituisci PDF; caricate tutte le 143 schede, STA compresa."),
+        ("corso", "", "Google Play e prove con le classi", "Test chiuso su Google Play in revisione, versione 0.4.0 con le notifiche sul telefono, giro di prova con studenti e docenti."),
         ("poi", "", "Decollo e salita", "Missioni e consegne, quiz, calendario e promemoria; esercizi guidati estesi a tutti gli argomenti."),
         ("poi", "", "Crociera", "Calcolatori della Cassetta e simulazioni interattive: strip VFR, piano di volo, carico e centraggio, segnaletica aeroportuale."),
         ("poi", "", "Fraseologia e meteo", "Fraseologia aeronautica con audio, lettura di METAR e TAF."),
         ("poi", "", "iPhone", "Versione per iOS: in costruzione."),
-        ("poi", "1.0", "Atterraggio", "Contenuti estesi a tutti gli anni, stabilità, promozione delle classi a fine anno scolastico."),
+        ("poi", "1.0", "Atterraggio", "Stabilità, promozione delle classi a fine anno scolastico, esercizi guidati e simulazioni per tutti gli argomenti."),
     ]
     stato = {"fatto": ("Fatto", "st-app"), "corso": ("In corso", "st-pronta"), "poi": ("Prossima tappa", "st-prep")}
     li = "".join(f'''<li class="{k}"><div class="punto"></div><div class="testo">
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("13 dicembre 2026", "Caricate nell'app tutte le 143 schede finite, STA del II anno compreso. Versione 0.4, parti 1 e 2. Attive le email da info@polinav.it. Nella scheda III.00 due pagine nuove sul regolo circolare (Jeppesen CR-3/CR-5)."),
         ("8 dicembre 2026", "Prima prova completa su un telefono Android: accesso con Google riuscito. Caricate le 14 schede di teoria di Navigazione III. Chiusa la versione 0.3. Online il sito polinav.it."),
         ("6 dicembre 2026", "Accesso con Google («Decolla con Google»)."),
         ("3 dicembre 2026", "Il server dell'app è online."),
@@ -523,14 +567,15 @@ def p_docenti():
   <div class="griglia">
     {riquadro("Per i docenti (Comandanti)", f'''<ol class="passi">
       <li>Scrivi a <a href="mailto:{EMAIL}">{EMAIL}</a> dal tuo indirizzo istituzionale.</li>
-      <li>La Torre ti abilita come <b>Comandante</b>.</li>
-      <li>Entra nell'app con <b>Decolla con Google</b>, usando l'account abilitato.</li>
+      <li>La Torre ti abilita come <b>Comandante</b> e può inserire la tua email tra gli <b>accessi previsti</b>: così al primo accesso entri subito.</li>
+      <li>Entra nell'app con <b>Decolla con Google</b> oppure con <b>email e password</b>, usando l'indirizzo abilitato.</li>
       <li>In <b>Classi</b> crea la classe (nome, anno di corso, materie): ricevi un <b>codice d'imbarco</b> da dare agli studenti, anche alla lavagna.</li>
       <li>Autorizza le <b>richieste d'imbarco</b> che arrivano.</li>
       <li>Pubblica gli argomenti man mano che li spieghi, uno alla volta o tutti insieme.</li></ol>''')}
     {riquadro("Per gli studenti (Cadetti)", f'''<ol class="passi">
-      <li>Installa l'app: durante la prova la ricevi tramite il tuo docente, poi basterà Google Play.</li>
-      <li>Entra con <b>Decolla con Google</b>, con l'account che ti indica il docente (di solito quello della scuola).</li>
+      <li>Installa l'app: durante la prova si installa su invito, poi basterà Google Play.</li>
+      <li>Entra con <b>Decolla con Google</b>, con l'account che ti indica il docente (di solito quello della scuola), oppure con <b>email e password</b>: ti arriva un codice di conferma via email.</li>
+      <li>Al primo accesso la tua richiesta va alla Torre: attendi l'autorizzazione.</li>
       <li>In <b>Classi</b> tocca <b>Chiedi l'imbarco</b> e scrivi il codice della classe.</li>
       <li>Quando il docente ti autorizza, in <b>Programma</b> trovi gli argomenti pubblicati per la tua classe.</li>
       <li>Hai trovato un errore? Tocca <b>Segnala</b> sulla scheda o sull'esercizio.</li></ol>''')}
@@ -547,10 +592,11 @@ def p_domande():
     qa = [
         ("Che cos'è PoliNav?", "Un'app didattica per lo studio della navigazione aerea e della logistica negli istituti aeronautici: schede di teoria, esercizi guidati e classi gestite dai docenti. Le schede nascono dalle infografiche PoliNav – Flight Training Notes."),
         ("Quanto costa?", "Niente. L'app è gratuita perché è in fase sperimentale, e non contiene pubblicità."),
-        ("Chi può usarla?", f"Durante la prova, le classi e i docenti che partecipano alla sperimentazione. Se sei un docente e vuoi provarla con le tue classi, scrivi a <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
+        ("Chi può usarla?", f"Durante la prova, le classi e i docenti che partecipano alla sperimentazione: ogni nuovo account viene autorizzato dalla Torre. Se sei un docente e vuoi provarla con le tue classi, scrivi a <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
         ("Su quali telefoni funziona?", "Su Android. È in costruzione anche la versione per iPhone e iPad (iOS)."),
-        ("Quando sarà su Google Play?", "La pubblicazione è in preparazione. Appena l'app sarà sullo store, il link e il QR per installarla compariranno su questo sito."),
-        ("Come si entra?", "Con il proprio account Google, toccando «Decolla con Google». A ogni accesso l'app chiede quale account usare."),
+        ("Quando sarà su Google Play?", "La prima versione è in revisione su Google Play per il test chiuso. Appena l'app sarà disponibile per tutti, il link e il QR per installarla compariranno su questo sito."),
+        ("Come si entra?", "Con il proprio account Google, toccando «Decolla con Google» (l'app chiede ogni volta quale account usare), oppure, per chi non ha un account Google, con «Entra con email e password»: un codice di conferma arriva via email e la password dimenticata si può recuperare."),
+        ("Riceverò email da PoliNav?", f"Solo da <a href=\"mailto:{EMAIL}\">{EMAIL}</a> e solo quando servono: il codice di conferma per chi entra con email e password e il recupero della password dimenticata."),
         ("Che cos'è l'Autopilota?", "È la guida degli esercizi: verifica la risposta, riconosce gli errori più comuni, offre fino a tre indizi e, dopo alcuni tentativi, mostra la soluzione passo passo. Non usa intelligenza artificiale: gli indizi sono scritti e approvati dal docente."),
         ("Ho trovato un errore in una scheda. Cosa faccio?", f"Tocca <b>Segnala</b> sulla scheda o sull'esercizio. In alternativa scrivi a <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
         ("In che lingua è l'app?", "L'interfaccia è in italiano o in inglese, a scelta nel Profilo. Schede ed esercizi sono in italiano."),

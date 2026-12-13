@@ -8,7 +8,7 @@ Il codice dell'app è in un repository separato e privato.
 |---|---|---|
 | `/` | `index.html` | Home: presentazione, numeri, installazione (Google Play / iOS), materie, contatti |
 | `/app` | `app.html` | Versione attuale, schema dei menu, ruoli, struttura degli argomenti, Autopilota |
-| `/argomenti` | `argomenti.html` | I 60 argomenti NAV/LOG con lo stato delle schede |
+| `/argomenti` | `argomenti.html` | I 73 argomenti STA/NAV/LOG con lo stato delle schede |
 | `/rotta` | `rotta.html` | Versioni fatte, prossime tappe, diario di bordo |
 | `/docenti` | `docenti.html` | Come funzionano classi e codice d'imbarco |
 | `/domande` | `domande.html` | Domande frequenti |
@@ -21,8 +21,8 @@ Le sei pagine principali, `404.html`, `sitemap.xml` e `robots.txt` sono generate
     python3 strumenti/genera_sito.py .
 
 - **Google Play**: quando l'app è pubblicata, impostare `PLAY_URL` e rilanciare: compaiono il pulsante e il QR (`img/qr-google-play.svg`, serve `pip install segno`).
-- **Versione e data**: `VERSIONE` e `AGGIORNATO`.
-- **Stato degli argomenti**: elenco `MATERIE` (`app`, `pronta`, `parte`, `prep`).
+- **Versione, data e numeri**: `VERSIONE`, `AGGIORNATO`, `NUMERI` (schede, pagine, esercizi).
+- **Argomenti**: elenco `MATERIE` (titoli come in `backend/data/programma.json` dell'app; stati `app`, `app+`, `pronta`, `parte`, `prep`) e `PAGINE` (schede e pagine A3 per anno).
 
 Il sito non usa cookie, servizi esterni né moduli: solo pagine statiche, nei limiti di GitHub Pages
 (sito ≤ 1 GB, file ≤ 100 MB, niente dati riservati: il repository è pubblico).

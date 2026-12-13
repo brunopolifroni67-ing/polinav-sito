@@ -216,7 +216,7 @@ def pagina(file, titolo, descrizione, corpo, canon):
 <header class="testata">
   <div class="wrap">
     <a class="marchio" href="/">
-      <img src="/img/apple-touch-icon.png" alt="">
+      <img src="/img/ritratto-testata.png" alt="">
       <span><b>Poli<span>Nav</span></b><small>FLIGHT TRAINING NOTES</small></span>
     </a>
     <nav aria-label="Menu principale">{voci}</nav>

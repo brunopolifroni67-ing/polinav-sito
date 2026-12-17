@@ -16,15 +16,15 @@ import html
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 
 # ---------------------------------------------------------------- impostazioni
-AGGIORNATO = "16 dicembre 2026"
+AGGIORNATO = "17 dicembre 2026"
 VERSIONE = "0.4"
 PLAY_URL = None  # es. "https://play.google.com/store/apps/details?id=it.polinav.app"
 EMAIL = "info@polinav.it"
 
 # Numeri contati sui PDF finali (13/12/2026)
 NUMERI = {
-    "schede": 143, "pagine": 432, "riquadri": "circa 2.150",
-    "fogli": 70, "esercizi": "oltre 200", "guidati": 24,
+    "schede": 145, "pagine": 436, "riquadri": "circa 2.150",
+    "fogli": 70, "esercizi": "oltre 200", "guidati": 48,
 }
 
 NAV = [
@@ -136,11 +136,11 @@ MATERIE = [
             ("02", "Logistica gestionale", "P", "app"),
             ("03", "Logistica dei trasporti", "", "app"),
             ("04", "Componenti tecnici della logistica", "", "app"),
-            ("05", "Operatori gestionali e amministrativi e costi logistici", "P", "app"),
-            ("06", "Produttività e sicurezza", "", "app"),
-            ("07", "Interporti, terminali intermodali e Incoterms", "", "app"),
+            ("05", "Operatori gestionali e amministrativi e costi logistici", "P", "app+"),
+            ("06", "Produttività e sicurezza", "", "app+"),
+            ("07", "Interporti, terminali intermodali e Incoterms", "", "app+"),
             ("08", "Terziarizzazione, aspetti legali e assicurativi", "", "app"),
-            ("09", "Logistica e informatica", "", "app"),
+            ("09", "Logistica e informatica", "", "app+"),
             ("10", "Navi e aerei per il trasporto merci e mezzi ausiliari", "P", "app"),
         ]),
         ("IV", [
@@ -153,13 +153,13 @@ MATERIE = [
             ("07", "Assistenza a terra e gestione dei piazzali", "", "app"),
             ("08", "Soccorso, antincendio e certificazione dei prestatori", "", "app"),
             ("09", "Ruolo e compiti del gestore aeroportuale", "", "app"),
-            ("10", "Documentazione, responsabilità e costi del trasporto aereo", "", "app"),
+            ("10", "Documentazione, responsabilità e costi del trasporto aereo", "", "app+"),
         ]),
     ]),
 ]
 
 # schede di teoria e pagine A3 per anno (contate sui PDF finali il 13/12/2026)
-PAGINE = {("STA", "II"): (13, 37), ("NAV", "III"): (14, 78), ("NAV", "IV"): (13, 73), ("NAV", "V"): (13, 62), ("LOG", "III"): (10, 33), ("LOG", "IV"): (10, 32)}
+PAGINE = {("STA", "II"): (13, 37), ("NAV", "III"): (16, 82), ("NAV", "IV"): (13, 73), ("NAV", "V"): (13, 62), ("LOG", "III"): (10, 33), ("LOG", "IV"): (10, 32)}
 
 STATI = {
     "app": ("Nell'app", "st-app"),
@@ -398,7 +398,7 @@ def schema_menu():
             ("Alfabeto fonetico ICAO", "tutti"),
             ("Conversioni di unità di misura", "tutti"),
             ("Formulari", "tutti"),
-            ("Calcolatori (ora UTC, QNH e quota, vento): in arrivo", "tutti"),
+            ("Calcolatori: coordinate, lossodromia, ortodromia, vento, quote, orari, carburante, carico e centraggio", "tutti"),
         ]),
         ("profilo", "Profilo", "La licenza di volo", [
             ("Piano e ruolo", "tutti"),
@@ -432,14 +432,14 @@ def p_app():
       {riquadro("1. Versione attuale: " + VERSIONE, f'''<p>La versione 0.4 è su Google Play (test chiuso) dal 16 dicembre 2026 e si aggiorna da sola. Contiene:</p>
         <ul>
           <li><b>Notifiche sul telefono</b>: richieste di accesso, segnalazioni prese in carico e risolte, passaggi d'anno;</li>
-          <li><b>Calcolatori</b> nella Cassetta, con «Mostra i passaggi»: coordinate, lossodromia, ortodromia (sfera ed ellissoide WGS-84), vento, salita e discesa, velocità, altimetria, orari, carburante e PNR, conversioni; il docente può spegnerli durante le verifiche;</li>
+          <li><b>Calcolatori</b> nella Cassetta, con «Mostra i passaggi»: coordinate, lossodromia, ortodromia (sfera ed ellissoide WGS-84), vento, salita e discesa, velocità, altimetria, orari, carburante e PNR, <b>carico e centraggio</b> con il diagramma dell'inviluppo, conversioni; il docente può spegnerli durante le verifiche;</li>
           <li><b>Cerca</b> in tutta l'app, anche nel testo delle schede, e <b>Glossario delle sigle</b>;</li>
-          <li>schede che si aprono subito e si possono <b>salvare sul telefono</b> per leggerle senza rete;</li>
+          <li>schede che si aprono subito e si possono <b>salvare sul telefono</b> per leggerle senza rete, una alla volta o tutte quelle di un argomento;</li>
           <li><b>Passaggio d'anno</b> della classe, chiesto dal docente e approvato dalla Torre;</li>
           <li><b>Accessi</b> autorizzati dalla Torre, <b>email e password</b> per chi non ha un account Google, gestione completa delle classi.</li>
         </ul>
         <p>Come si usa, passo passo: <a href="/manuale">manuale d'uso</a>.</p>
-        <div class="nota">Nell'app oggi: <b>{NUMERI['schede']} schede</b> ({NUMERI['pagine']} pagine A3, {NUMERI['riquadri']} riquadri) tra teoria, esercitazioni, problemi completi, prove d'esame e attività pratiche, e <b>{NUMERI['guidati']} esercizi guidati</b> su Forma della Terra e coordinate geografiche.</div>''')}
+        <div class="nota">Nell'app oggi: <b>{NUMERI['schede']} schede</b> ({NUMERI['pagine']} pagine A3, {NUMERI['riquadri']} riquadri) tra teoria, esercitazioni, problemi completi, prove d'esame e attività pratiche, e <b>{NUMERI['guidati']} esercizi guidati</b>: coordinate geografiche (Navigazione) e scorte, costi, Incoterms e trasporto aereo (Logistica). Altri 91 esercizi guidati di Navigazione del III e IV anno sono in revisione.</div>''')}
     </div>
     <div class="centro">{telefono()}<img class="icona-app" src="/img/icona-app.png" alt="Icona dell'app PoliNav: torre di controllo, radar e aereo" width="128" height="128"></div>
   </div>
@@ -522,9 +522,10 @@ def p_rotta():
         ("fatto", "0.2.3", "Verso lo store", "Accesso con Google con scelta dell'account, eliminazione dell'account dall'app, aggiornamenti senza reinstallare."),
         ("fatto", "0.3", "Home", "Home dopo l'accesso, accesso d'istituto approvato dalla Torre, attivazione in blocco degli argomenti, sospensione degli utenti, nuova icona."),
         ("fatto", "0.4", "Accessi e classi", "Richieste di accesso alla Torre per ogni nuovo utente, accessi previsti, email e password, email da info@polinav.it, gestione e archivio delle classi, Sostituisci PDF; caricate tutte le 143 schede, STA compresa."),
-        ("corso", "", "Google Play e prove con le classi", "Test chiuso su Google Play in revisione, versione 0.4.0 con le notifiche sul telefono, giro di prova con studenti e docenti."),
+        ("fatto", "0.4.x", "Aggiornamenti al volo", "Anteprime immediate, schede da salvare sul telefono (anche tutte insieme), calcolatori con «Mostra i passaggi» compreso carico e centraggio, passaggio d'anno delle classi, glossario e ricerca, esercizi guidati di Logistica."),
+        ("corso", "", "Google Play e prove con le classi", "Test chiuso su Google Play attivo: dal 17 dicembre 12 tester, 14 giorni prima di chiedere la pubblicazione. Giro di prova con studenti e docenti."),
         ("poi", "", "Decollo e salita", "Missioni e consegne, quiz, calendario e promemoria; esercizi guidati estesi a tutti gli argomenti."),
-        ("poi", "", "Crociera", "Calcolatori della Cassetta e simulazioni interattive: strip VFR, piano di volo, carico e centraggio, segnaletica aeroportuale."),
+        ("poi", "", "Crociera", "Simulazioni interattive: strip VFR, piano di volo, segnaletica aeroportuale."),
         ("poi", "", "Fraseologia e meteo", "Fraseologia aeronautica con audio, lettura di METAR e TAF."),
         ("poi", "", "iPhone", "Versione per iOS: in costruzione."),
         ("poi", "1.0", "Atterraggio", "Stabilità, promozione delle classi a fine anno scolastico, esercizi guidati e simulazioni per tutti gli argomenti."),
@@ -534,6 +535,8 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("17 dicembre 2026", "Raggiunti i 12 tester del test chiuso su Google Play. Nuove schede III.00.02 «Il plotter PJ-1» e III.00.03 «Il regolo CR-3», con le foto degli strumenti. Calcolatore di carico e centraggio, 24 esercizi guidati di Logistica, «Scarica tutte» le schede di un argomento."),
+        ("16 dicembre 2026", "Versione 0.4.0 su Google Play (test chiuso). Aggiornamenti al volo 0.4.1–0.4.4: anteprime immediate, schede salvate sul telefono, calcolatori, passaggio d'anno, glossario e ricerca. Online il manuale d'uso."),
         ("13 dicembre 2026", "Caricate nell'app tutte le 143 schede finite, STA del II anno compreso. Versione 0.4, parti 1 e 2. Attive le email da info@polinav.it. Nella scheda III.00 due pagine nuove sul regolo circolare (Jeppesen CR-3/CR-5)."),
         ("8 dicembre 2026", "Prima prova completa su un telefono Android: accesso con Google riuscito. Caricate le 14 schede di teoria di Navigazione III. Chiusa la versione 0.3. Online il sito polinav.it."),
         ("6 dicembre 2026", "Accesso con Google («Decolla con Google»)."),
@@ -659,12 +662,13 @@ def p_manuale():
         <li><b>Riquadri</b>: la scheda A3 divisa nei suoi pannelli, da scorrere uno alla volta: la lettura più comoda sul telefono;</li>
         <li><b>Pagina intera</b>: tocca una pagina per ingrandirla; con due dita si fa lo zoom, con un doppio tocco si ingrandisce;</li>
         <li>la scheda compare subito con un'anteprima che diventa nitida in un attimo;</li>
-        <li><b>Salva per leggerla senza rete</b>: la scheda resta sul telefono e si apre anche in volo o senza campo (Home → Schede salvate);</li>
+        <li><b>Salva per leggerla senza rete</b>: la scheda resta sul telefono e si apre anche in volo o senza campo (Home → Schede salvate); in ogni argomento <b>Scarica tutte</b> salva insieme tutte le sue schede. Le copie si aggiornano quando la scheda cambia e si cancellano se per 14 giorni l'app non si collega;</li>
         <li><b>Segnala un errore o un suggerimento</b>: arriva direttamente alla Torre, e ricevi una notifica quando viene preso in carico e risolto.</li></ul>"""),
-        passo("Esercizi guidati con l'Autopilota", [("08-esercizi-guidati", "Le serie di esercizi guidati")], """<p>Ogni serie propone esercizi da risolvere passo passo: l'app verifica la risposta, riconosce gli errori più comuni, offre fino a tre <b>indizi</b> e, dopo alcuni tentativi, la <b>soluzione</b> completa. Gli indizi sono scritti dal docente: nessuna intelligenza artificiale.</p>"""),
+        passo("Esercizi guidati con l'Autopilota", [("08-esercizi-guidati", "Le serie di esercizi guidati")], """<p>Ogni serie propone esercizi da risolvere passo passo: l'app verifica la risposta, riconosce gli errori più comuni, offre fino a tre <b>indizi</b> e, dopo alcuni tentativi, la <b>soluzione</b> completa. Gli indizi sono scritti dal docente: nessuna intelligenza artificiale.</p>
+        <p>Negli esercizi più lunghi si inseriscono più risultati (per esempio rotta, distanza e tempo di volo), ognuno con la sua tolleranza. Ci sono esercizi guidati di Navigazione e di Logistica: scorte, costi, Incoterms, peso tassabile.</p>"""),
         passo("Cassetta: glossario e calcolatori", [("09-cassetta", "La Cassetta degli attrezzi"), ("10-glossario", "Glossario delle sigle"), ("11-calcolatori", "I calcolatori")], """<ul>
         <li><b>Glossario delle sigle</b>: QNH, TAS, VOR, METAR e molte altre, con la forma inglese e il significato;</li>
-        <li><b>Calcolatori</b>: differenza di coordinate, lossodromia (piccole e lunghe distanze, sfera ed ellissoide WGS-84, con e senza vento), ortodromia con vertice e waypoint, vento, salita e discesa, velocità e atmosfera, altimetria e livelli, orari, carburante e PNR, conversioni;</li>
+        <li><b>Calcolatori</b>: differenza di coordinate, lossodromia (piccole e lunghe distanze, sfera ed ellissoide WGS-84, con e senza vento), ortodromia con vertice e waypoint, vento, salita e discesa, velocità e atmosfera, altimetria e livelli, orari, carburante e PNR, <b>carico e centraggio</b> (con il diagramma dell'inviluppo), conversioni;</li>
         <li>alfabeto ICAO, conversioni rapide e formulari.</li></ul>
         <p>Angoli sempre in gradi, primi e secondi; distanze in NM, quote in ft. Durante una verifica il Comandante può spegnere i calcolatori alla classe.</p>"""),
         passo("Un calcolatore da vicino", [("12-calcolatore-vento", "Il vento con «Mostra i passaggi»")], """<p>I risultati compaiono mentre scrivi i dati. <b>Mostra i passaggi</b> riporta le formule nello stesso ordine degli esercizi, con i numeri: serve a capire e a controllare lo svolgimento, non solo il risultato.</p>"""),

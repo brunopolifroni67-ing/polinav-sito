@@ -25,7 +25,7 @@ EMAIL = "info@polinav.it"
 NUMERI = {
     "schede": 145, "pagine": 436, "riquadri": "circa 2.150",
     "fogli": 70, "esercizi": "oltre 200",
-    "guidati": 157, "guidati_ok": 24, "guidati_rev": 133,   # esercizi guidati: in tutto, approvati, in revisione
+    "guidati": 157, "guidati_ok": 157, "guidati_rev": 0,   # esercizi guidati: in tutto, approvati, in revisione
 }
 
 NAV = [
@@ -91,12 +91,12 @@ MATERIE = [
             ("03", "Parti e funzioni di un aeromobile", "", "app"),
             ("04", "Strumenti di guida e pilotaggio", "", "app"),
             ("05", "Pesi e baricentro: il carico dell'aeromobile", "SP", "app"),
-            ("06", "La Terra: forma, reticolato e coordinate", "SP", "app"),
-            ("07", "Orientarsi: nord, rotte e lossodromia", "SP", "app"),
-            ("08", "Il tempo in volo: LMT, ZT e UTC", "SP", "app"),
-            ("09", "L'atmosfera e l'aria tipo ISA", "", "app"),
-            ("10", "Altimetro e quote: salita e discesa", "SP", "app"),
-            ("11", "Velocità e vento: la navigazione stimata", "SP", "app"),
+            ("06", "La Terra: forma, reticolato e coordinate", "SP", "app+"),
+            ("07", "Orientarsi: nord, rotte e lossodromia", "SP", "app+"),
+            ("08", "Il tempo in volo: LMT, ZT e UTC", "SP", "app+"),
+            ("09", "L'atmosfera e l'aria tipo ISA", "", "app+"),
+            ("10", "Altimetro e quote: salita e discesa", "SP", "app+"),
+            ("11", "Velocità e vento: la navigazione stimata", "SP", "app+"),
             ("12", "Il traffico aereo 1: servizi ed enti ATS", "", "app"),
             ("13", "Parlare in radio 1: fraseologia", "SP", "app"),
         ]),
@@ -108,8 +108,8 @@ MATERIE = [
             ("05", "L'avvicinamento: servizio APP e procedure", "", "app"),
             ("06", "Circuito di attesa", "P", "app"),
             ("07", "Le telecomunicazioni aeronautiche: reti e servizi", "", "app"),
-            ("08", "Volare secondo le regole: SERA e piano di volo", "SP", "app"),
-            ("09", "Intercetti, raggio d'azione e PNR", "SP", "app"),
+            ("08", "Volare secondo le regole: SERA e piano di volo", "SP", "app+"),
+            ("09", "Intercetti, raggio d'azione e PNR", "SP", "app+"),
             ("10", "Nubi, pioggia e ghiaccio: come nascono le idrometeore", "", "app"),
             ("11", "Venti, fronti e masse d'aria", "SP", "app"),
             ("12", "Uso delle Strip per voli VFR", "P", "app"),
@@ -117,14 +117,14 @@ MATERIE = [
         ]),
         ("V", [
             ("01", "Complementi di radionavigazione", "P", "app"),
-            ("02", "METAR, TAF e carte: il meteo per il volo", "", "app"),
+            ("02", "METAR, TAF e carte: il meteo per il volo", "", "app+"),
             ("03", "Meteo pericoloso: temporali, turbolenza e ghiaccio", "", "app"),
-            ("04", "Le carte aeronautiche: Mercatore, Lambert e polari", "SP", "app"),
-            ("05", "Il cerchio massimo: rotte ortodromiche", "SP", "app"),
+            ("04", "Le carte aeronautiche: Mercatore, Lambert e polari", "SP", "app+"),
+            ("05", "Il cerchio massimo: rotte ortodromiche", "SP", "app+"),
             ("06", "Il controllo in rotta: ACC e separazioni", "", "app"),
             ("07", "Radar primario e secondario nel controllo", "P", "app"),
             ("08", "Giroscopi e piattaforme inerziali", "", "app"),
-            ("09", "Navigazione satellitare", "S", "app"),
+            ("09", "Navigazione satellitare", "S", "app+"),
             ("10", "Data link: CPDLC, ADS e ACARS", "", "app"),
             ("11", "Safety, Security e Human factors", "P", "app"),
             ("12", "Uso delle strip per voli IFR", "P", "app"),
@@ -330,7 +330,7 @@ def p_home():
     <div class="dato"><b>{c['tutti']}</b><span>argomenti · 3 materie, dal II al V anno</span></div>
     <div class="dato"><b>{NUMERI['schede']}</b><span>schede nell'app · {NUMERI['pagine']} pagine A3</span></div>
     <div class="dato"><b>200+</b><span>esercizi in {NUMERI['fogli']} fogli di esercitazione</span></div>
-    <div class="dato"><b>{NUMERI['guidati']}</b><span>esercizi guidati con l'Autopilota ({NUMERI['guidati_rev']} in revisione)</span></div>
+    <div class="dato"><b>{NUMERI['guidati']}</b><span>esercizi guidati con l'Autopilota</span></div>
   </div>
 </section>
 
@@ -444,7 +444,7 @@ def p_app():
           <li><b>segnalazioni</b> con risposta in due momenti: «presa in carico» e «risolta».</li>
         </ul>
         <p>Come si usa, passo passo: <a href="/manuale">manuale d'uso</a>.</p>
-        <div class="nota">Nell'app oggi: <b>{NUMERI['schede']} schede</b> ({NUMERI['pagine']} pagine A3, {NUMERI['riquadri']} riquadri) tra teoria, esercitazioni, problemi completi, prove d'esame e attività pratiche, e <b>{NUMERI['guidati_ok']} esercizi guidati</b> di Logistica: scorte, costi, Incoterms e trasporto aereo. Altri {NUMERI['guidati_rev']} esercizi guidati di Navigazione (III, IV e V anno), rinnovati il 20 dicembre 2026 con dati e scenari nuovi, sono in revisione.</div>''')}
+        <div class="nota">Nell'app oggi: <b>{NUMERI['schede']} schede</b> ({NUMERI['pagine']} pagine A3, {NUMERI['riquadri']} riquadri) tra teoria, esercitazioni, problemi completi, prove d'esame e attività pratiche, e <b>{NUMERI['guidati_ok']} esercizi guidati</b>: Navigazione del III, IV e V anno (coordinate, lossodromia, orari, atmosfera e Mach, altimetria, vento, pianificazione VFR, intercetti e PNR, carte, ortodromia, satelliti, METAR e TAF) e Logistica (scorte, costi, Incoterms, trasporto aereo).</div>''')}
     </div>
     <div class="centro">{telefono()}<img class="icona-app" src="/img/icona-app.png" alt="Icona dell'app PoliNav: torre di controllo, radar e aereo" width="128" height="128"></div>
   </div>
@@ -540,7 +540,7 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
-        ("20 dicembre 2026", "Contenuti rinnovati: titoli nuovi per 54 argomenti di Navigazione, Logistica e STA, schede controllate e aggiornate, esercizi con dati e scenari nuovi (aeroporti del Sud, aerei reali). 133 esercizi guidati di Navigazione, anche del V anno, in revisione. Formulario di navigazione nell'app (rev. 1.3), con le tavole VIII, IX e X ricalcolate."),
+        ("20 dicembre 2026", "Contenuti rinnovati: titoli nuovi per 54 argomenti di Navigazione, Logistica e STA, schede controllate e aggiornate, esercizi con dati e scenari nuovi (aeroporti del Sud, aerei reali). 133 esercizi guidati di Navigazione, anche del V anno, approvati. Formulario di navigazione nell'app (rev. 1.3), con le tavole VIII, IX e X ricalcolate."),
         ("18 dicembre 2026", "Aggiornamento al volo 0.4.11: pulsante Ruota per la pagina intera, classi condivise con un collega, segnalazioni con risposta in due momenti."),
         ("17 dicembre 2026", "Raggiunti i 12 tester del test chiuso su Google Play. Nuove schede III.00.02 «Il plotter PJ-1» e III.00.03 «Il regolo CR-3», con le foto degli strumenti. Calcolatore di carico e centraggio, 24 esercizi guidati di Logistica, «Scarica tutte» le schede di un argomento."),
         ("16 dicembre 2026", "Versione 0.4.0 su Google Play (test chiuso). Aggiornamenti al volo 0.4.1–0.4.4: anteprime immediate, schede salvate sul telefono, calcolatori, passaggio d'anno, glossario e ricerca. Online il manuale d'uso."),
@@ -680,7 +680,7 @@ def p_manuale():
         </ul>"""),
         passo("Segnalare un errore", [("17-segnala", "Segnalare un errore o un suggerimento")], """<p>Su ogni scheda e su ogni esercizio guidato c'è <b>Segnala</b>: scegli Errore, Suggerimento o Altro, descrivi in poche parole e invia. La segnalazione arriva alla Torre con il riferimento preciso; ricevi una notifica quando viene presa in carico e quando è risolta. Le tue segnalazioni sono in Profilo → Le mie segnalazioni.</p>"""),
         passo("Esercizi guidati con l'Autopilota", [("08-esercizi-guidati", "Le serie di esercizi guidati"), ("08b-esercizio", "Un esercizio con più risultati")], """<p>Ogni serie propone esercizi da risolvere passo passo: l'app verifica la risposta, riconosce gli errori più comuni, offre gli <b>indizi</b> uno alla volta e, dopo alcuni tentativi, la <b>soluzione</b> completa. Gli indizi sono scritti dal docente: nessuna intelligenza artificiale.</p>
-        <p>Negli esercizi più lunghi si inseriscono più risultati (per esempio rotta, distanza e tempo di volo), ognuno con la sua tolleranza. Ci sono esercizi guidati di Logistica (scorte, costi, Incoterms, peso tassabile) e, in arrivo dopo la revisione, di Navigazione per il III, IV e V anno.</p>
+        <p>Negli esercizi più lunghi si inseriscono più risultati (per esempio rotta, distanza e tempo di volo), ognuno con la sua tolleranza. Ci sono esercizi guidati di Navigazione per il III, IV e V anno e di Logistica (scorte, costi, Incoterms, peso tassabile).</p>
         <ol><li>leggi il testo e scrivi i risultati (decimali con la virgola, orari come 14:33:18, durate come 1h05m44s);</li>
         <li>tocca <b>Verifica</b>: ogni campo diventa verde se è giusto, altrimenti compare un consiglio mirato;</li>
         <li><b>Chiedi un indizio</b> quando sei bloccato: fino a tre, uno alla volta;</li>

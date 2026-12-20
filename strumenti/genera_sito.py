@@ -16,15 +16,16 @@ import html
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 
 # ---------------------------------------------------------------- impostazioni
-AGGIORNATO = "17 dicembre 2026"
+AGGIORNATO = "20 dicembre 2026"
 VERSIONE = "0.4"
 PLAY_URL = None  # es. "https://play.google.com/store/apps/details?id=it.polinav.app"
 EMAIL = "info@polinav.it"
 
-# Numeri contati sui PDF finali (13/12/2026)
+# Numeri contati sui PDF finali (20/12/2026: 143 schede in «Corso PoliNav» + III.00.02 plotter e III.00.03 regolo)
 NUMERI = {
     "schede": 145, "pagine": 436, "riquadri": "circa 2.150",
-    "fogli": 70, "esercizi": "oltre 200", "guidati": 48,
+    "fogli": 70, "esercizi": "oltre 200",
+    "guidati": 157, "guidati_ok": 24, "guidati_rev": 133,   # esercizi guidati: in tutto, approvati, in revisione
 }
 
 NAV = [
@@ -67,81 +68,81 @@ def ico(name, cls="ico"):
 MATERIE = [
     ("STA", "Scienze e Tecnologie Applicate", [
         ("II", [
-            ("01", "Aerostatica", "", "app"),
-            ("02", "Fluidodinamica e aerodinamica", "", "app"),
-            ("03", "Meccanica del volo", "", "app"),
-            ("04", "Il pilotaggio", "", "app"),
-            ("05", "La stabilità", "", "app"),
-            ("06", "Gli strumenti di volo", "", "app"),
-            ("07", "Decollo e atterraggio", "", "app"),
-            ("08", "Aerodinamica supersonica", "", "app"),
-            ("09", "Motori per aeromobili", "", "app"),
-            ("10", "L'elicottero", "", "app"),
-            ("11", "Fisiologia e igiene del volo", "", "app"),
-            ("12", "Storia dell'aeronautica", "", "app"),
-            ("13", "Strutture aeronautiche", "", "app"),
+            ("01", "Galleggiare nell'aria: Archimede, palloni e dirigibili", "", "app"),
+            ("02", "L'aria in movimento: Bernoulli, profili e portanza", "", "app"),
+            ("03", "Le forze in volo: potenza, salita, planata e virata", "", "app"),
+            ("04", "Ai comandi: cloche, pedali e circuito di traffico", "", "app"),
+            ("05", "Equilibrio in volo: stabilità e baricentro", "", "app"),
+            ("06", "Leggere il volo: altimetro, anemometro e giroscopi", "", "app"),
+            ("07", "Partire e arrivare: decollo, atterraggio e carrelli", "", "app"),
+            ("08", "Oltre il suono: Mach, onde d'urto e bang", "", "app"),
+            ("09", "La spinta: pistoni, eliche e motori a getto", "", "app"),
+            ("10", "Volare in verticale: rotore, comandi e autorotazione", "", "app"),
+            ("11", "Il corpo in volo: ossigeno, sensi e accelerazioni", "", "app"),
+            ("12", "Breve storia del volo: da Leonardo allo spazio", "", "app"),
+            ("13", "Lo scheletro dell'aereo: travi, semiguscio e fatica", "", "app"),
         ]),
     ]),
     ("NAV", "Scienze della Navigazione aerea", [
         ("III", [
             ("00", "Unità di misura e conversioni", "", "app"),
             ("01", "Aerostatica, Fluidodinamica e Aerodinamica", "", "app"),
-            ("02", "Mezzi di trasporto aereo", "", "app"),
+            ("02", "Gli aeromobili: categorie e impieghi", "", "app"),
             ("03", "Parti e funzioni di un aeromobile", "", "app"),
             ("04", "Strumenti di guida e pilotaggio", "", "app"),
-            ("05", "Carico e centraggio di un aeromobile", "SP", "app"),
-            ("06", "Forma della Terra e coordinate geografiche", "SP", "app+"),
-            ("07", "Direzioni e percorsi", "SP", "app"),
-            ("08", "Misura del tempo", "SP", "app"),
-            ("09", "L'Atmosfera", "", "app"),
-            ("10", "Altimetria barometrica - Salita e discesa", "SP", "app"),
-            ("11", "Navigazione stimata - Velocità e vento", "SP", "app"),
-            ("12", "Servizi ed Enti del Traffico Aereo 1", "", "app"),
-            ("13", "Fraseologia aeronautica 1", "SP", "app"),
+            ("05", "Pesi e baricentro: il carico dell'aeromobile", "SP", "app"),
+            ("06", "La Terra: forma, reticolato e coordinate", "SP", "app"),
+            ("07", "Orientarsi: nord, rotte e lossodromia", "SP", "app"),
+            ("08", "Il tempo in volo: LMT, ZT e UTC", "SP", "app"),
+            ("09", "L'atmosfera e l'aria tipo ISA", "", "app"),
+            ("10", "Altimetro e quote: salita e discesa", "SP", "app"),
+            ("11", "Velocità e vento: la navigazione stimata", "SP", "app"),
+            ("12", "Il traffico aereo 1: servizi ed enti ATS", "", "app"),
+            ("13", "Parlare in radio 1: fraseologia", "SP", "app"),
         ]),
         ("IV", [
-            ("01", "Servizi ed Enti del Traffico Aereo 2", "", "app"),
-            ("02", "Organizzazione degli spazi aerei", "", "app"),
-            ("03", "Servizio Informazioni Aeronautiche (AIS)", "", "app"),
-            ("04", "Sistemi di radionavigazione", "P", "app"),
-            ("05", "Servizio di controllo di avvicinamento (APP)", "", "app"),
+            ("01", "Il traffico aereo 2: servizi ed enti ATS", "", "app"),
+            ("02", "Gli spazi aerei: classi, regioni e rotte", "", "app"),
+            ("03", "AIS: AIP, NOTAM e informazioni aeronautiche", "", "app"),
+            ("04", "Radioaiuti: NDB, VOR, DME e ILS", "P", "app"),
+            ("05", "L'avvicinamento: servizio APP e procedure", "", "app"),
             ("06", "Circuito di attesa", "P", "app"),
-            ("07", "Servizio delle telecomunicazioni aeronautiche", "", "app"),
-            ("08", "Regole dell'aria e Piano di volo", "SP", "app"),
-            ("09", "Navigazione tattica", "SP", "app"),
-            ("10", "Genesi delle idrometeore", "", "app"),
-            ("11", "L'atmosfera in movimento", "SP", "app"),
+            ("07", "Le telecomunicazioni aeronautiche: reti e servizi", "", "app"),
+            ("08", "Volare secondo le regole: SERA e piano di volo", "SP", "app"),
+            ("09", "Intercetti, raggio d'azione e PNR", "SP", "app"),
+            ("10", "Nubi, pioggia e ghiaccio: come nascono le idrometeore", "", "app"),
+            ("11", "Venti, fronti e masse d'aria", "SP", "app"),
             ("12", "Uso delle Strip per voli VFR", "P", "app"),
-            ("13", "Fraseologia aeronautica 2", "P", "app"),
+            ("13", "Parlare in radio 2: fraseologia", "P", "app"),
         ]),
         ("V", [
             ("01", "Complementi di radionavigazione", "P", "app"),
-            ("02", "Informazioni meteo per l'aviazione", "", "app"),
-            ("03", "Fenomeni meteorologici pericolosi per il volo", "", "app"),
-            ("04", "Cartografia aeronautica", "SP", "app"),
-            ("05", "Navigazione ortodromica", "SP", "app"),
-            ("06", "Servizio di controllo d'area (ACC)", "", "app"),
-            ("07", "Il radar nella sorveglianza del traffico aereo", "P", "app"),
-            ("08", "Strumenti di bordo giroscopici e inerziali", "", "app"),
+            ("02", "METAR, TAF e carte: il meteo per il volo", "", "app"),
+            ("03", "Meteo pericoloso: temporali, turbolenza e ghiaccio", "", "app"),
+            ("04", "Le carte aeronautiche: Mercatore, Lambert e polari", "SP", "app"),
+            ("05", "Il cerchio massimo: rotte ortodromiche", "SP", "app"),
+            ("06", "Il controllo in rotta: ACC e separazioni", "", "app"),
+            ("07", "Radar primario e secondario nel controllo", "P", "app"),
+            ("08", "Giroscopi e piattaforme inerziali", "", "app"),
             ("09", "Navigazione satellitare", "S", "app"),
-            ("10", "Il data link e le sue applicazioni", "", "app"),
+            ("10", "Data link: CPDLC, ADS e ACARS", "", "app"),
             ("11", "Safety, Security e Human factors", "P", "app"),
             ("12", "Uso delle strip per voli IFR", "P", "app"),
-            ("13", "Fraseologia aeronautica 3", "P", "app"),
+            ("13", "Parlare in radio 3: fraseologia", "P", "app"),
         ]),
     ]),
     ("LOG", "Logistica generale e aeroportuale", [
         ("III", [
-            ("01", "Introduzione alla logistica", "", "app"),
-            ("02", "Logistica gestionale", "P", "app"),
-            ("03", "Logistica dei trasporti", "", "app"),
-            ("04", "Componenti tecnici della logistica", "", "app"),
-            ("05", "Operatori gestionali e amministrativi e costi logistici", "P", "app+"),
-            ("06", "Produttività e sicurezza", "", "app+"),
-            ("07", "Interporti, terminali intermodali e Incoterms", "", "app+"),
-            ("08", "Terziarizzazione, aspetti legali e assicurativi", "", "app"),
-            ("09", "Logistica e informatica", "", "app+"),
-            ("10", "Navi e aerei per il trasporto merci e mezzi ausiliari", "P", "app"),
+            ("01", "Che cos'è la logistica: storia e definizioni", "", "app"),
+            ("02", "Magazzino e scorte: la logistica dei materiali", "P", "app"),
+            ("03", "Spedire le merci: sistemi e scelta del trasporto", "", "app"),
+            ("04", "Mezzi, imballaggi e pallet", "", "app"),
+            ("05", "Chi fa la logistica: operatori e costi", "P", "app+"),
+            ("06", "Lavorare bene e sicuri: produttività e prevenzione", "", "app+"),
+            ("07", "Nodi intermodali e Incoterms", "", "app+"),
+            ("08", "Affidare la logistica: outsourcing, contratti e assicurazioni", "", "app"),
+            ("09", "Logistica digitale: codifica, tracciabilità e gestionali", "", "app+"),
+            ("10", "Navi e aerei cargo: mezzi e unità di carico", "P", "app"),
         ]),
         ("IV", [
             ("01", "Aeroporti e infrastrutture", "P", "app"),
@@ -153,7 +154,7 @@ MATERIE = [
             ("07", "Assistenza a terra e gestione dei piazzali", "", "app"),
             ("08", "Soccorso, antincendio e certificazione dei prestatori", "", "app"),
             ("09", "Ruolo e compiti del gestore aeroportuale", "", "app"),
-            ("10", "Documentazione, responsabilità e costi del trasporto aereo", "", "app+"),
+            ("10", "AWB, responsabilità e tariffe del cargo aereo", "", "app+"),
         ]),
     ]),
 ]
@@ -296,7 +297,7 @@ def telefono():
   <div class="schermo">
     <div class="tw">{ico("radar", "ico mini")} TWR · 118.700 MHz · ONLINE</div>
     <div class="saluto"><img src="/img/bruno-polinav.jpg" alt=""><div><b>Buongiorno, Luca</b><span class="ruolo">Cadetto</span><span class="piano">Piano Scuola</span></div></div>
-    <div class="riprendi"><small>RIPRENDI DA DOVE ERI</small><b>Direzioni e percorsi</b><em>Scheda · NAV.III.07</em><span class="vai">▶ Continua</span></div>
+    <div class="riprendi"><small>RIPRENDI DA DOVE ERI</small><b>Orientarsi: nord, rotte e lossodromia</b><em>Scheda · NAV.III.07</em><span class="vai">▶ Continua</span></div>
     <div class="scorciatoie"><span>{ico("programma")}Programma</span><span>{ico("cassetta")}Cassetta</span><span>{ico("classi")}Classi</span><span>{ico("profilo")}Profilo</span></div>
     <div class="barra">{barra}</div>
   </div>
@@ -329,7 +330,7 @@ def p_home():
     <div class="dato"><b>{c['tutti']}</b><span>argomenti · 3 materie, dal II al V anno</span></div>
     <div class="dato"><b>{NUMERI['schede']}</b><span>schede nell'app · {NUMERI['pagine']} pagine A3</span></div>
     <div class="dato"><b>200+</b><span>esercizi in {NUMERI['fogli']} fogli di esercitazione</span></div>
-    <div class="dato"><b>{NUMERI['guidati']}</b><span>esercizi guidati con l'Autopilota</span></div>
+    <div class="dato"><b>{NUMERI['guidati']}</b><span>esercizi guidati con l'Autopilota ({NUMERI['guidati_rev']} in revisione)</span></div>
   </div>
 </section>
 
@@ -436,10 +437,13 @@ def p_app():
           <li><b>Cerca</b> in tutta l'app, anche nel testo delle schede, e <b>Glossario delle sigle</b>;</li>
           <li>schede che si aprono subito e si possono <b>salvare sul telefono</b> per leggerle senza rete, una alla volta o tutte quelle di un argomento;</li>
           <li><b>Passaggio d'anno</b> della classe, chiesto dal docente e approvato dalla Torre;</li>
-          <li><b>Accessi</b> autorizzati dalla Torre, <b>email e password</b> per chi non ha un account Google, gestione completa delle classi.</li>
+          <li><b>Accessi</b> autorizzati dalla Torre, <b>email e password</b> per chi non ha un account Google, gestione completa delle classi;</li>
+          <li>pulsante <b>Ruota</b> per leggere la pagina intera in orizzontale;</li>
+          <li><b>classi condivise</b> con un collega (ITP, sostegno…), che gestisce imbarchi, pubblicazioni e calcolatori;</li>
+          <li><b>segnalazioni</b> con risposta in due momenti: «presa in carico» e «risolta».</li>
         </ul>
         <p>Come si usa, passo passo: <a href="/manuale">manuale d'uso</a>.</p>
-        <div class="nota">Nell'app oggi: <b>{NUMERI['schede']} schede</b> ({NUMERI['pagine']} pagine A3, {NUMERI['riquadri']} riquadri) tra teoria, esercitazioni, problemi completi, prove d'esame e attività pratiche, e <b>{NUMERI['guidati']} esercizi guidati</b>: coordinate geografiche (Navigazione) e scorte, costi, Incoterms e trasporto aereo (Logistica). Altri 91 esercizi guidati di Navigazione del III e IV anno sono in revisione.</div>''')}
+        <div class="nota">Nell'app oggi: <b>{NUMERI['schede']} schede</b> ({NUMERI['pagine']} pagine A3, {NUMERI['riquadri']} riquadri) tra teoria, esercitazioni, problemi completi, prove d'esame e attività pratiche, e <b>{NUMERI['guidati_ok']} esercizi guidati</b> di Logistica: scorte, costi, Incoterms e trasporto aereo. Altri {NUMERI['guidati_rev']} esercizi guidati di Navigazione (III, IV e V anno), rinnovati il 20 dicembre 2026 con dati e scenari nuovi, sono in revisione.</div>''')}
     </div>
     <div class="centro">{telefono()}<img class="icona-app" src="/img/icona-app.png" alt="Icona dell'app PoliNav: torre di controllo, radar e aereo" width="128" height="128"></div>
   </div>
@@ -535,6 +539,8 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("20 dicembre 2026", "Contenuti rinnovati: titoli nuovi per 54 argomenti di Navigazione, Logistica e STA, schede controllate e aggiornate, esercizi con dati e scenari nuovi (aeroporti del Sud, aerei reali). 133 esercizi guidati di Navigazione, anche del V anno, in revisione."),
+        ("18 dicembre 2026", "Aggiornamento al volo 0.4.11: pulsante Ruota per la pagina intera, classi condivise con un collega, segnalazioni con risposta in due momenti."),
         ("17 dicembre 2026", "Raggiunti i 12 tester del test chiuso su Google Play. Nuove schede III.00.02 «Il plotter PJ-1» e III.00.03 «Il regolo CR-3», con le foto degli strumenti. Calcolatore di carico e centraggio, 24 esercizi guidati di Logistica, «Scarica tutte» le schede di un argomento."),
         ("16 dicembre 2026", "Versione 0.4.0 su Google Play (test chiuso). Aggiornamenti al volo 0.4.1–0.4.4: anteprime immediate, schede salvate sul telefono, calcolatori, passaggio d'anno, glossario e ricerca. Online il manuale d'uso."),
         ("13 dicembre 2026", "Caricate nell'app tutte le 143 schede finite, STA del II anno compreso. Versione 0.4, parti 1 e 2. Attive le email da info@polinav.it. Nella scheda III.00 due pagine nuove sul regolo circolare (Jeppesen CR-3/CR-5)."),
@@ -667,13 +673,13 @@ def p_manuale():
         <p>In cima all'argomento, <b>Scarica tutte</b> salva sul telefono tutte le sue schede in una volta, per studiarle senza rete: l'app dice quante sono già salvate e quanto spazio occupano. Meglio farlo con il Wi-Fi.</p>"""),
         passo("Leggere una scheda", [("05-scheda-riquadri", "Riquadri da scorrere"), ("06-scheda-pagina", "Pagina intera"), ("07-scheda-zoom", "Ingrandimento")], """<ul>
         <li><b>Riquadri</b>: la scheda A3 divisa nei suoi pannelli, da scorrere uno alla volta: la lettura più comoda sul telefono;</li>
-        <li><b>Pagina intera</b>: tocca una pagina per ingrandirla; con due dita si fa lo zoom, con un doppio tocco si ingrandisce;</li>
+        <li><b>Pagina intera</b>: tocca una pagina per ingrandirla; con due dita si fa lo zoom, con un doppio tocco si ingrandisce; il pulsante <b>Ruota</b> la mostra in orizzontale, basta girare il telefono;</li>
         <li>la scheda compare subito con un'anteprima che diventa nitida in un attimo;</li>
         <li><b>Salva per leggerla senza rete</b>: la scheda resta sul telefono e si apre anche in volo o senza campo (Home → Schede salvate); in ogni argomento <b>Scarica tutte</b> salva insieme tutte le sue schede. Le copie si aggiornano quando la scheda cambia e si cancellano se per 14 giorni l'app non si collega;</li>
         </ul>"""),
         passo("Segnalare un errore", [("17-segnala", "Segnalare un errore o un suggerimento")], """<p>Su ogni scheda e su ogni esercizio guidato c'è <b>Segnala</b>: scegli Errore, Suggerimento o Altro, descrivi in poche parole e invia. La segnalazione arriva alla Torre con il riferimento preciso; ricevi una notifica quando viene presa in carico e quando è risolta. Le tue segnalazioni sono in Profilo → Le mie segnalazioni.</p>"""),
-        passo("Esercizi guidati con l'Autopilota", [("08-esercizi-guidati", "Le serie di esercizi guidati"), ("08b-esercizio", "Un esercizio con più risultati")], """<p>Ogni serie propone esercizi da risolvere passo passo: l'app verifica la risposta, riconosce gli errori più comuni, offre fino a tre <b>indizi</b> e, dopo alcuni tentativi, la <b>soluzione</b> completa. Gli indizi sono scritti dal docente: nessuna intelligenza artificiale.</p>
-        <p>Negli esercizi più lunghi si inseriscono più risultati (per esempio rotta, distanza e tempo di volo), ognuno con la sua tolleranza. Ci sono esercizi guidati di Navigazione e di Logistica: scorte, costi, Incoterms, peso tassabile.</p>
+        passo("Esercizi guidati con l'Autopilota", [("08-esercizi-guidati", "Le serie di esercizi guidati"), ("08b-esercizio", "Un esercizio con più risultati")], """<p>Ogni serie propone esercizi da risolvere passo passo: l'app verifica la risposta, riconosce gli errori più comuni, offre gli <b>indizi</b> uno alla volta e, dopo alcuni tentativi, la <b>soluzione</b> completa. Gli indizi sono scritti dal docente: nessuna intelligenza artificiale.</p>
+        <p>Negli esercizi più lunghi si inseriscono più risultati (per esempio rotta, distanza e tempo di volo), ognuno con la sua tolleranza. Ci sono esercizi guidati di Logistica (scorte, costi, Incoterms, peso tassabile) e, in arrivo dopo la revisione, di Navigazione per il III, IV e V anno.</p>
         <ol><li>leggi il testo e scrivi i risultati (decimali con la virgola, orari come 14:33:18, durate come 1h05m44s);</li>
         <li>tocca <b>Verifica</b>: ogni campo diventa verde se è giusto, altrimenti compare un consiglio mirato;</li>
         <li><b>Chiedi un indizio</b> quando sei bloccato: fino a tre, uno alla volta;</li>
@@ -694,7 +700,7 @@ def p_manuale():
         <p>Nel <b>Profilo</b>: piano, lingua dell'interfaccia (italiano o inglese), notifiche, suggerimenti per l'app, le mie segnalazioni, informativa privacy, uscita ed eliminazione dell'account.</p>"""),
     )
     comandante = (
-        passo("Le classi", [("20-classi", "Le classi del docente")], """<p>In <b>Classi</b> il Comandante crea le sue classi (nome, anno, materie) e ne vede gli imbarchi da autorizzare. Le classi dell'anno scolastico in corso sono in primo piano; quelle passate sono nell'Archivio.</p>"""),
+        passo("Le classi", [("20-classi", "Le classi del docente")], """<p>In <b>Classi</b> il Comandante crea le sue classi (nome, anno, materie) e ne vede gli imbarchi da autorizzare. Le classi dell'anno scolastico in corso sono in primo piano; quelle passate sono nell'Archivio. Una classe si può <b>condividere</b> con un collega (ITP, sostegno…), che gestisce imbarchi, pubblicazioni e calcolatori.</p>"""),
         passo("La scheda della classe", [("21-classe", "Codice d'imbarco"), ("22-classe-calcolatori", "Calcolatori e richieste d'imbarco")], """<ul>
         <li><b>Codice d'imbarco</b> da dare agli studenti (si può rigenerare);</li>
         <li><b>Calcolatori dei Cadetti</b>: spegnili durante una verifica per 1 ora, 2 ore o finché non li riaccendi;</li>
@@ -709,7 +715,7 @@ def p_manuale():
     torre = (
         passo("Home della Torre", [("30-home-torre", "Avvisi della Torre")], """<p>Gli <b>avvisi</b> portano direttamente alle richieste di accesso, agli imbarchi da confermare, ai passaggi d'anno da approvare e alle segnalazioni da leggere. Per ognuno arriva anche una notifica sul telefono.</p>"""),
         passo("Accessi e segnalazioni", [("31-accessi", "Richieste di accesso"), ("32-segnalazioni", "Segnalazioni ricevute")], """<p><b>Accessi</b>: richieste in attesa, accessi autorizzati, previsti (si può autorizzare in anticipo un'email), sospesi e rifiutati. Sospendendo un docente si sospendono anche i suoi studenti.</p>
-        <p><b>Segnalazioni</b>: errori e suggerimenti con la scheda o l'esercizio di riferimento; segnandole «letta» o «risolta», chi ha segnalato riceve una notifica.</p>"""),
+        <p><b>Segnalazioni</b>: errori e suggerimenti con la scheda o l'esercizio di riferimento; la risposta arriva in due momenti, «presa in carico» e «risolta», ognuno con il suo messaggio e una notifica a chi ha segnalato.</p>"""),
         passo("Passaggi d'anno e schede", [("33-passaggi", "Approvare un passaggio d'anno"), ("34-strumenti-torre", "Strumenti della Torre su una scheda")], """<p><b>Passaggi d'anno</b>: approva o no le richieste dei Comandanti, con una nota facoltativa.</p>
         <p>Su ogni scheda, gli <b>Strumenti Torre</b>: riquadri automatici o a griglia, titolo, argomenti collegati, <b>Sostituisci PDF</b> (la scheda resta la stessa, con le sue segnalazioni) ed eliminazione.</p>"""),
     )

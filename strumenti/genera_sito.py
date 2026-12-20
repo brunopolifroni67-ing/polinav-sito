@@ -434,7 +434,8 @@ def p_app():
         <ul>
           <li><b>Notifiche sul telefono</b>: richieste di accesso, segnalazioni prese in carico e risolte, passaggi d'anno;</li>
           <li><b>Calcolatori</b> nella Cassetta, con «Mostra i passaggi»: coordinate, lossodromia, ortodromia (sfera ed ellissoide WGS-84), vento, salita e discesa, velocità, altimetria, orari, carburante e PNR, <b>carico e centraggio</b> con il diagramma dell'inviluppo, conversioni; il docente può spegnerli durante le verifiche;</li>
-          <li><b>Cerca</b> in tutta l'app, anche nel testo delle schede, e <b>Glossario delle sigle</b>;</li>
+          <li><b>Formulario di navigazione</b> nella Cassetta, per argomento, collegato ai calcolatori;</li>
+          <li><b>Cerca</b> in tutta l'app, anche nel testo delle schede e nel formulario, e <b>Glossario delle sigle</b>;</li>
           <li>schede che si aprono subito e si possono <b>salvare sul telefono</b> per leggerle senza rete, una alla volta o tutte quelle di un argomento;</li>
           <li><b>Passaggio d'anno</b> della classe, chiesto dal docente e approvato dalla Torre;</li>
           <li><b>Accessi</b> autorizzati dalla Torre, <b>email e password</b> per chi non ha un account Google, gestione completa delle classi;</li>
@@ -539,7 +540,7 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
-        ("20 dicembre 2026", "Contenuti rinnovati: titoli nuovi per 54 argomenti di Navigazione, Logistica e STA, schede controllate e aggiornate, esercizi con dati e scenari nuovi (aeroporti del Sud, aerei reali). 133 esercizi guidati di Navigazione, anche del V anno, in revisione."),
+        ("20 dicembre 2026", "Contenuti rinnovati: titoli nuovi per 54 argomenti di Navigazione, Logistica e STA, schede controllate e aggiornate, esercizi con dati e scenari nuovi (aeroporti del Sud, aerei reali). 133 esercizi guidati di Navigazione, anche del V anno, in revisione. Formulario di navigazione nell'app (rev. 1.3), con le tavole VIII, IX e X ricalcolate."),
         ("18 dicembre 2026", "Aggiornamento al volo 0.4.11: pulsante Ruota per la pagina intera, classi condivise con un collega, segnalazioni con risposta in due momenti."),
         ("17 dicembre 2026", "Raggiunti i 12 tester del test chiuso su Google Play. Nuove schede III.00.02 «Il plotter PJ-1» e III.00.03 «Il regolo CR-3», con le foto degli strumenti. Calcolatore di carico e centraggio, 24 esercizi guidati di Logistica, «Scarica tutte» le schede di un argomento."),
         ("16 dicembre 2026", "Versione 0.4.0 su Google Play (test chiuso). Aggiornamenti al volo 0.4.1–0.4.4: anteprime immediate, schede salvate sul telefono, calcolatori, passaggio d'anno, glossario e ricerca. Online il manuale d'uso."),
@@ -685,7 +686,8 @@ def p_manuale():
         <li><b>Chiedi un indizio</b> quando sei bloccato: fino a tre, uno alla volta;</li>
         <li>dopo alcuni tentativi, o dopo tutti gli indizi, si apre la <b>soluzione passo passo</b>.</li></ol>
         <p>Nessun voto: gli esercizi servono ad allenarsi.</p>"""),
-        passo("Cassetta: glossario e calcolatori", [("09-cassetta", "La Cassetta degli attrezzi"), ("10-glossario", "Glossario delle sigle"), ("11-calcolatori", "I calcolatori")], """<ul>
+        passo("Cassetta: formulario, glossario e calcolatori", [("09-cassetta", "La Cassetta degli attrezzi"), ("10-glossario", "Glossario delle sigle"), ("11-calcolatori", "I calcolatori")], """<ul>
+        <li><b>Formulario di navigazione</b>: le formule del corso, una sezione per argomento con la notazione usata in classe; si cerca, si filtra per anno, si ingrandisce e porta al calcolatore giusto. È in costruzione e si aggiorna da solo;</li>
         <li><b>Glossario delle sigle</b>: QNH, TAS, VOR, METAR e molte altre, con la forma inglese e il significato;</li>
         <li><b>Calcolatori</b>: differenza di coordinate, lossodromia (piccole e lunghe distanze, sfera ed ellissoide WGS-84, con e senza vento), ortodromia con vertice e waypoint, vento, salita e discesa, velocità e atmosfera, altimetria e livelli, orari, carburante e PNR, <b>carico e centraggio</b> (con il diagramma dell'inviluppo), conversioni;</li>
         <li>alfabeto ICAO, conversioni rapide e formulari.</li></ul>

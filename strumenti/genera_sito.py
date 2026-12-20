@@ -351,7 +351,7 @@ def p_home():
       <li><span class="sigla">STA</span>Scienze e Tecnologie Applicate – II anno</li>
       <li><span class="sigla">NAV</span>Scienze della Navigazione aerea – III, IV e V anno</li>
       <li><span class="sigla">LOG</span>Logistica generale e aeroportuale – III e IV anno</li></ul>
-      <p>Per gli istituti Trasporti e Logistica, articolazione Conduzione del mezzo aereo.</p>''')}
+      <p>Per gli istituti Trasporti e Logistica, articolazione «Conduzione del mezzo», opzione «Conduzione del mezzo aereo»: l'indirizzo aeronautico.</p>''')}
     {riquadro("Chi c'è dietro", f'''<p><b>Bruno Polifroni</b>, docente di Scienze della Navigazione, Struttura e Conduzione del mezzo aereo, di Logistica e di Scienze e Tecnologie Applicate, pilota PPL(A).</p>
       <p>Le schede nascono dalle sue lezioni e dalle infografiche PoliNav – Flight Training Notes.</p>''')}
   </div>

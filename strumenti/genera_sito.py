@@ -540,6 +540,7 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("21 dicembre 2026", "Aggiornamento al volo 0.4.14, dalle segnalazioni dei tester: negli esercizi guidati pedici e apici veri (GMT del TOC, φ e λ dei punti, grandezze di salita e discesa) e tastiera che non copre più il campo della risposta. Glossario: definizioni di BKN e FEW riscritte."),
         ("20 dicembre 2026", "Contenuti rinnovati: titoli nuovi per 54 argomenti di Navigazione, Logistica e STA, schede controllate e aggiornate, esercizi con dati e scenari nuovi (aeroporti del Sud, aerei reali). 133 esercizi guidati di Navigazione, anche del V anno, approvati. Formulario di navigazione nell'app (rev. 1.3), con le tavole VIII, IX e X ricalcolate."),
         ("18 dicembre 2026", "Aggiornamento al volo 0.4.11: pulsante Ruota per la pagina intera, classi condivise con un collega, segnalazioni con risposta in due momenti."),
         ("17 dicembre 2026", "Raggiunti i 12 tester del test chiuso su Google Play. Nuove schede III.00.02 «Il plotter PJ-1» e III.00.03 «Il regolo CR-3», con le foto degli strumenti. Calcolatore di carico e centraggio, 24 esercizi guidati di Logistica, «Scarica tutte» le schede di un argomento."),

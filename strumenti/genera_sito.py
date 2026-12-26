@@ -16,7 +16,7 @@ import html
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 
 # ---------------------------------------------------------------- impostazioni
-AGGIORNATO = "20 dicembre 2026"
+AGGIORNATO = "26 dicembre 2026"
 VERSIONE = "0.4"
 PLAY_URL = None  # es. "https://play.google.com/store/apps/details?id=it.polinav.app"
 EMAIL = "info@polinav.it"
@@ -439,7 +439,7 @@ def p_app():
           <li>schede che si aprono subito e si possono <b>salvare sul telefono</b> per leggerle senza rete, una alla volta o tutte quelle di un argomento;</li>
           <li><b>Passaggio d'anno</b> della classe, chiesto dal docente e approvato dalla Torre;</li>
           <li><b>Accessi</b> autorizzati dalla Torre, <b>email e password</b> per chi non ha un account Google, gestione completa delle classi;</li>
-          <li>pulsante <b>Ruota</b> per leggere la pagina intera in orizzontale;</li>
+          <li>pagina intera in orizzontale girando il telefono, con il pulsante <b>Ruota</b> per tenerla ferma;</li>
           <li><b>classi condivise</b> con un collega (ITP, sostegno…), che gestisce imbarchi, pubblicazioni e calcolatori;</li>
           <li><b>segnalazioni</b> con risposta in due momenti: «presa in carico» e «risolta».</li>
         </ul>
@@ -540,6 +540,7 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("26 dicembre 2026", "Aggiornamento al volo 0.4.15: con una pagina aperta lo schermo ruota davvero girando il telefono. Preparato il codice della versione per iPhone e iPad."),
         ("21 dicembre 2026", "Aggiornamento al volo 0.4.14, dalle segnalazioni dei tester: negli esercizi guidati pedici e apici veri (GMT del TOC, φ e λ dei punti, grandezze di salita e discesa) e tastiera che non copre più il campo della risposta. Glossario: definizioni di BKN e FEW riscritte."),
         ("20 dicembre 2026", "Contenuti rinnovati: titoli nuovi per 54 argomenti di Navigazione, Logistica e STA, schede controllate e aggiornate, esercizi con dati e scenari nuovi (aeroporti del Sud, aerei reali). 133 esercizi guidati di Navigazione, anche del V anno, approvati. Formulario di navigazione nell'app (rev. 1.3), con le tavole VIII, IX e X ricalcolate."),
         ("18 dicembre 2026", "Aggiornamento al volo 0.4.11: pulsante Ruota per la pagina intera, classi condivise con un collega, segnalazioni con risposta in due momenti."),
@@ -675,7 +676,7 @@ def p_manuale():
         <p>In cima all'argomento, <b>Scarica tutte</b> salva sul telefono tutte le sue schede in una volta, per studiarle senza rete: l'app dice quante sono già salvate e quanto spazio occupano. Meglio farlo con il Wi-Fi.</p>"""),
         passo("Leggere una scheda", [("05-scheda-riquadri", "Riquadri da scorrere"), ("06-scheda-pagina", "Pagina intera"), ("07-scheda-zoom", "Ingrandimento")], """<ul>
         <li><b>Riquadri</b>: la scheda A3 divisa nei suoi pannelli, da scorrere uno alla volta: la lettura più comoda sul telefono;</li>
-        <li><b>Pagina intera</b>: tocca una pagina per ingrandirla; con due dita si fa lo zoom, con un doppio tocco si ingrandisce; il pulsante <b>Ruota</b> la mostra in orizzontale, basta girare il telefono;</li>
+        <li><b>Pagina intera</b>: tocca una pagina per ingrandirla; con due dita si fa lo zoom, con un doppio tocco si ingrandisce; gira il telefono e lo schermo ruota da solo; il pulsante <b>Ruota</b> la tiene ferma in orizzontale o in verticale;</li>
         <li>la scheda compare subito con un'anteprima che diventa nitida in un attimo;</li>
         <li><b>Salva per leggerla senza rete</b>: la scheda resta sul telefono e si apre anche in volo o senza campo (Home → Schede salvate); in ogni argomento <b>Scarica tutte</b> salva insieme tutte le sue schede. Le copie si aggiornano quando la scheda cambia e si cancellano se per 14 giorni l'app non si collega;</li>
         </ul>"""),

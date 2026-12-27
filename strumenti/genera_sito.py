@@ -399,7 +399,7 @@ def schema_menu():
             ("Alfabeto fonetico ICAO", "tutti"),
             ("Conversioni di unità di misura", "tutti"),
             ("Formulari", "tutti"),
-            ("Calcolatori: coordinate, lossodromia, ortodromia, vento, quote, orari, carburante, carico e centraggio", "tutti"),
+            ("Calcolatori: coordinate, lossodromia, latitudini crescenti, ortodromia, vento, quote, orari, carburante, carico e centraggio", "tutti"),
         ]),
         ("profilo", "Profilo", "La licenza di volo", [
             ("Piano e ruolo", "tutti"),
@@ -433,7 +433,7 @@ def p_app():
       {riquadro("1. Versione attuale: " + VERSIONE, f'''<p>La versione 0.4 è su Google Play (test chiuso) dal 16 dicembre 2026 e si aggiorna da sola. Contiene:</p>
         <ul>
           <li><b>Notifiche sul telefono</b>: richieste di accesso, segnalazioni prese in carico e risolte, passaggi d'anno;</li>
-          <li><b>Calcolatori</b> nella Cassetta, con «Mostra i passaggi»: coordinate, lossodromia, ortodromia (sfera ed ellissoide WGS-84), vento, salita e discesa, velocità, altimetria, orari, carburante e PNR, <b>carico e centraggio</b> con il diagramma dell'inviluppo, conversioni; il docente può spegnerli durante le verifiche;</li>
+          <li><b>Calcolatori</b> nella Cassetta, con «Mostra i passaggi»: coordinate, lossodromia (lunghe distanze su sfera ed ellissoide di Hayford), <b>latitudini crescenti</b> (gli stessi numeri delle tavole XI e XII del formulario), ortodromia (sfera ed ellissoide WGS-84), vento, salita e discesa, velocità, altimetria, orari, carburante e PNR, <b>carico e centraggio</b> con il diagramma dell'inviluppo, conversioni; il docente può spegnerli durante le verifiche;</li>
           <li><b>Formulario di navigazione</b> nella Cassetta, per argomento, collegato ai calcolatori;</li>
           <li><b>Cerca</b> in tutta l'app, anche nel testo delle schede e nel formulario, e <b>Glossario delle sigle</b>;</li>
           <li>schede che si aprono subito e si possono <b>salvare sul telefono</b> per leggerle senza rete, una alla volta o tutte quelle di un argomento;</li>
@@ -540,6 +540,7 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("27 dicembre 2026", "Aggiornamento al volo 0.4.16: nuovo calcolatore «Latitudini crescenti» (sfera ed ellissoide di Hayford); la lossodromia sulle lunghe distanze usa Hayford, come il formulario. Formulario rev. 1.4 con l'appendice «Tavole»: tavole XI e XII delle latitudini crescenti, passo 1′ da 0° a 80°, calcolate con le formule."),
         ("26 dicembre 2026", "Aggiornamento al volo 0.4.15: con una pagina aperta lo schermo ruota davvero girando il telefono. Preparato il codice della versione per iPhone e iPad."),
         ("21 dicembre 2026", "Aggiornamento al volo 0.4.14, dalle segnalazioni dei tester: negli esercizi guidati pedici e apici veri (GMT del TOC, φ e λ dei punti, grandezze di salita e discesa) e tastiera che non copre più il campo della risposta. Glossario: definizioni di BKN e FEW riscritte."),
         ("20 dicembre 2026", "Contenuti rinnovati: titoli nuovi per 54 argomenti di Navigazione, Logistica e STA, schede controllate e aggiornate, esercizi con dati e scenari nuovi (aeroporti del Sud, aerei reali). 133 esercizi guidati di Navigazione, anche del V anno, approvati. Formulario di navigazione nell'app (rev. 1.3), con le tavole VIII, IX e X ricalcolate."),
@@ -691,7 +692,7 @@ def p_manuale():
         passo("Cassetta: formulario, glossario e calcolatori", [("09-cassetta", "La Cassetta degli attrezzi"), ("10-glossario", "Glossario delle sigle"), ("11-calcolatori", "I calcolatori")], """<ul>
         <li><b>Formulario di navigazione</b>: le formule del corso, una sezione per argomento con la notazione usata in classe; si cerca, si filtra per anno, si ingrandisce e porta al calcolatore giusto. È in costruzione e si aggiorna da solo;</li>
         <li><b>Glossario delle sigle</b>: QNH, TAS, VOR, METAR e molte altre, con la forma inglese e il significato;</li>
-        <li><b>Calcolatori</b>: differenza di coordinate, lossodromia (piccole e lunghe distanze, sfera ed ellissoide WGS-84, con e senza vento), ortodromia con vertice e waypoint, vento, salita e discesa, velocità e atmosfera, altimetria e livelli, orari, carburante e PNR, <b>carico e centraggio</b> (con il diagramma dell'inviluppo), conversioni;</li>
+        <li><b>Calcolatori</b>: differenza di coordinate, lossodromia (piccole e lunghe distanze, sfera ed ellissoide di Hayford, con e senza vento), <b>latitudini crescenti</b> (φ → φc sulla sfera e sull'ellissoide di Hayford, con la differenza: gli stessi numeri delle tavole XI e XII del formulario), ortodromia con vertice e waypoint, vento, salita e discesa, velocità e atmosfera, altimetria e livelli, orari, carburante e PNR, <b>carico e centraggio</b> (con il diagramma dell'inviluppo), conversioni;</li>
         <li>alfabeto ICAO, conversioni rapide e formulari.</li></ul>
         <p>Angoli sempre in gradi, primi e secondi; distanze in NM, quote in ft. Durante una verifica il Comandante può spegnere i calcolatori alla classe.</p>"""),
         passo("Un calcolatore da vicino", [("12-calcolatore-vento", "Il vento con «Mostra i passaggi»")], """<p>I risultati compaiono mentre scrivi i dati. <b>Mostra i passaggi</b> riporta le formule nello stesso ordine degli esercizi, con i numeri: serve a capire e a controllare lo svolgimento, non solo il risultato.</p>"""),

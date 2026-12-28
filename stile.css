@@ -71,6 +71,7 @@ footer{background:var(--navy);color:#cfd8ea;font-size:14px;padding:22px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
 footer a{color:#fff}
 footer .destra{margin-left:auto}
+footer .nota-piede{flex-basis:100%;margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#b8c4dc}
 
 @media (max-width:760px){
   .apertura .wrap{grid-template-columns:1fr;text-align:center}

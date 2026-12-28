@@ -231,8 +231,10 @@ def pagina(file, titolo, descrizione, corpo, canon):
     <a href="/privacy">Privacy</a>
     <a href="/termini">Condizioni d'uso</a>
     <a href="/elimina-account">Elimina account</a>
+    <a href="/note-legali">Note legali</a>
     <a href="mailto:{EMAIL}">{EMAIL}</a>
     <span class="destra">Nessun cookie, nessun tracciamento · aggiornato {'l’' if AGGIORNATO.split()[0] in ('8', '11') else 'il '}{AGGIORNATO}</span>
+    <p class="nota-piede">Strumento didattico: non usare per pianificare o condurre voli reali; fanno fede AIP, manuali di volo e strumenti approvati. Contenuti originali PoliNav: vietata la riproduzione, anche parziale, senza autorizzazione scritta (<a href="/note-legali">note legali</a>).</p>
   </div>
 </footer>
 </body>
@@ -757,6 +759,34 @@ def p_manuale():
                   corpo, "/manuale")
 
 
+def p_note_legali():
+    corpo = f"""{intestazione("NOTE LEGALI", "Avvertenze e <span>diritti</span>", "Che cosa è PoliNav, come si possono usare i suoi contenuti e come chiedere un'autorizzazione.")}
+<main id="contenuto">
+<div class="wrap stretto documento">
+  <h2>Uno strumento di studio</h2>
+  <p>PoliNav (app e sito) è uno strumento didattico per le classi dell'indirizzo aeronautico. Schede, esercizi guidati, tavole, formulario e calcolatori servono a studiare e a esercitarsi: <b>non vanno usati per pianificare o condurre un volo reale</b>. Per il volo fanno fede soltanto le pubblicazioni ufficiali (AIP, NOTAM, normativa in vigore), i manuali di volo degli aeromobili e gli strumenti approvati.</p>
+  <p>Correggiamo gli errori appena ci vengono segnalati, ma i contenuti sono offerti senza garanzia di completezza o di assenza di errori.</p>
+
+  <h2>Contenuti originali</h2>
+  <p>Schede, esercizi e loro svolgimenti, tavole, formulario, grafica, testi, schermate e codice di PoliNav sono opera originale di Bruno Polifroni, © 2026, salvo dove indicato diversamente. Abbiamo scritto, disegnato e calcolato da noi ogni contenuto, rifacendo da zero dati, tracce, tavole e figure, proprio per rispettare il lavoro di autori ed editori.</p>
+  <p><b>Chiediamo a tutti lo stesso rispetto.</b> Non è consentito copiare, riprodurre, pubblicare, distribuire o modificare i contenuti di PoliNav, anche in parte e anche gratuitamente, senza autorizzazione scritta. Resta libero:</p>
+  <ul>
+    <li>l'uso personale di studio, nell'app e sul sito;</li>
+    <li>l'uso in classe da parte dei docenti abilitati in PoliNav, con i propri studenti;</li>
+    <li>la citazione di brevi parti con l'indicazione della fonte «PoliNav – polinav.it», nei limiti previsti dalla legge sul diritto d'autore.</li>
+  </ul>
+  <p>Per ogni altro uso, per esempio pubblicare una scheda o una tavola su un altro sito, in un libro o in un corso, scrivi a <a href="mailto:{EMAIL}">{EMAIL}</a>: valutiamo volentieri ogni richiesta.</p>
+
+  <h2>Contenuti di terzi</h2>
+  <p>Le tracce ministeriali degli esami di Stato sono atti ufficiali; i loro svolgimenti in PoliNav sono originali. I marchi citati (per esempio nomi di strumenti o di aeromobili) appartengono ai rispettivi titolari e sono usati solo per identificarli.</p>
+  <p>Se ritieni che un contenuto di PoliNav violi un tuo diritto, scrivi a <a href="mailto:{EMAIL}">{EMAIL}</a> indicando di quale contenuto si tratta: lo verifichiamo subito e, se serve, lo correggiamo o lo togliamo.</p>
+
+  <p class="piccolo">Per l'uso dell'app valgono anche le <a href="/termini">Condizioni d'uso</a> e l'<a href="/privacy">Informativa sulla privacy</a>.</p>
+</div>
+</main>"""
+    return pagina("note-legali.html", "PoliNav – Note legali", "Avvertenze sull'uso didattico di PoliNav e diritti sui contenuti originali.", corpo, "/note-legali")
+
+
 def p_404():
     corpo = f"""{intestazione("ERRORE 404", "Fuori <span>rotta</span>", "La pagina che cerchi non esiste o è stata spostata.")}
 <main id="contenuto"><div class="wrap stretto"><div class="collegamenti">
@@ -777,8 +807,9 @@ if __name__ == "__main__":
     scrivi("docenti.html", p_docenti())
     scrivi("domande.html", p_domande())
     scrivi("manuale.html", p_manuale())
+    scrivi("note-legali.html", p_note_legali())
     scrivi("404.html", p_404())
-    urls = ["/", "/app", "/argomenti", "/rotta", "/docenti", "/manuale", "/domande", "/privacy", "/termini", "/elimina-account"]
+    urls = ["/", "/app", "/argomenti", "/rotta", "/docenti", "/manuale", "/domande", "/privacy", "/termini", "/elimina-account", "/note-legali"]
     scrivi("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
            + "".join(f"  <url><loc>https://polinav.it{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     scrivi("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://polinav.it/sitemap.xml\n")

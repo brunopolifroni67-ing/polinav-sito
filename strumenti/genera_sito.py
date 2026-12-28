@@ -32,10 +32,33 @@ NAV = [
     ("index.html", "/", "Home"),
     ("app.html", "/app", "L'app"),
     ("argomenti.html", "/argomenti", "Argomenti"),
+    ("video.html", "/video", "Video"),
     ("rotta.html", "/rotta", "Rotta"),
     ("docenti.html", "/docenti", "Docenti e studenti"),
     ("manuale.html", "/manuale", "Manuale"),
     ("domande.html", "/domande", "Domande"),
+]
+
+# ---------------------------------------------------------------- video
+# file = nome comune di video/<file>.mp4 (1280x720), .jpg (copertina) e .vtt (sottotitoli); pubblico = compare sul sito
+VIDEO = [
+    ("Tempo e aria", [
+        ("III.08", "01", "Il Sole è un orologio", "2:20", "iii08-01", "La Terra gira di 15° all'ora: così si passa dalla longitudine all'ora locale LMT.", False),
+        ("III.08", "02", "Zulu: un'ora sola per tutti", "2:18", "iii08-02", "Fusi orari, ZT e UTC, seguendo un volo che cambia fuso.", False),
+        ("III.09", "01", "Salendo, l'aria si dirada", "2:16", "iii09-01", "Temperatura, pressione e densità dell'aria tipo ISA, con un pacchetto di patatine.", False),
+        ("III.09", "02", "Perché col caldo serve più pista", "2:12", "iii09-02", "La quota di densità, vista dal decollo di un C172 in inverno e in agosto.", False),
+    ]),
+    ("Quote", [
+        ("III.10", "01", "Un aereo, tre quote", "2:22", "iii10-01", "QNH, QFE e QNE: la finestrella dell'altimetro gira e la lettura cambia.", False),
+        ("III.10", "02", "Dal QNH al livello di volo", "2:31", "iii10-02", "Altitudine e livello di transizione, salendo e scendendo.", False),
+        ("III.10", "03", "Quando comincio a scendere?", "2:20", "iii10-03", "Prima il tempo, poi la distanza: come si trova il TOD.", False),
+    ]),
+    ("Velocità e vento", [
+        ("III.11", "01", "Perché l'aereo non va dove punta il muso", "2:03", "iii11-01", "La deriva e la correzione di deriva, da Reggio Calabria a Lamezia Terme.", True),
+        ("III.11", "02", "Tre velocità per un solo aereo", "2:19", "iii11-02", "IAS, CAS e TAS: la lancetta è una, le velocità sono tre.", True),
+        ("III.11", "03", "Il triangolo del vento, freccia per freccia", "2:32", "iii11-03", "Prua e velocità al suolo con matita, righello e compasso.", True),
+        ("III.11 e NAV.III.00.03", "04", "Il regolo CR-3 in tre minuti", "2:33", "iii11-04", "Lo stesso volo del video precedente, risolto con il regolo circolare.", True),
+    ]),
 ]
 
 # ---------------------------------------------------------------- icone (SVG)
@@ -319,6 +342,7 @@ def p_home():
       <p><b>Gratuita</b>, <b>senza pubblicità</b>, in <b>fase sperimentale</b> con le prime classi.</p>
       <div class="azioni">
         <a class="pulsante arancio" href="/app">Scopri l'app</a>
+        <a class="pulsante chiaro" href="/video">Guarda i video</a>
         <a class="pulsante chiaro" href="/argomenti">Gli argomenti</a>
       </div>
       <span class="badge">✈ Versione {VERSIONE} · in prova su Android, iPhone e iPad</span>
@@ -337,6 +361,15 @@ def p_home():
 </section>
 
 <div class="wrap corpo-pagina">
+  <section class="evidenza">
+    <a class="copertina" href="/video#iii11-01" aria-label="Guarda il video: Perché l'aereo non va dove punta il muso"><img src="/video/iii11-01.jpg" alt="" width="1280" height="720">{ico("play", "ico")}</a>
+    <div>
+      <p class="occhiello">NOVITÀ</p>
+      <h2>I primi video di PoliNav</h2>
+      <p>Due minuti, un'idea sola: perché l'aereo non va dove punta il muso, le tre velocità, il triangolo del vento con matita e compasso, il regolo CR-3. Si guardano qui; schede ed esercizi per provare sono nell'app.</p>
+      <div class="azioni"><a class="pulsante arancio" href="/video">Guarda i video</a><a class="pulsante" href="/app">Scopri l'app</a></div>
+    </div>
+  </section>
   <div class="griglia tre">
     <a class="scheda-link" href="/app">{ico("aereo", "ico grande")}<b>L'app e i suoi menu</b><span>Versione attuale, schema delle cinque schede, ruoli Torre, Comandante e Cadetto.</span></a>
     <a class="scheda-link" href="/argomenti">{ico("libro", "ico grande")}<b>Gli argomenti</b><span>I {c['tutti']} argomenti di Navigazione, Logistica e STA, anno per anno.</span></a>
@@ -480,6 +513,12 @@ def p_app():
                   corpo, "/app")
 
 
+def video_di(sigla, anno, n):
+    """Rimando ai video pubblici di un argomento, nella tabella degli argomenti."""
+    k = [v for _, g in VIDEO for v in g if v[6] and sigla == "NAV" and v[0].split(" ")[0] == f"{anno}.{n}"]
+    return f' <a class="convideo" href="/video#{k[0][4]}">▶ {len(k)} video</a>' if k else ""
+
+
 def p_argomenti():
     c = conteggi()
     blocchi = []
@@ -490,7 +529,7 @@ def p_argomenti():
                 lbl, cls = STATI[st]
                 s = '<span class="es" title="Esercitazioni scritte">S</span>' if "S" in es else ""
                 p = '<span class="es" title="Esercitazioni pratiche">P</span>' if "P" in es else ""
-                righe.append(f'<tr><td class="cod">{sigla}.{anno}.{n}</td><td>{html.escape(titolo)}</td>'
+                righe.append(f'<tr><td class="cod">{sigla}.{anno}.{n}</td><td>{html.escape(titolo)}{video_di(sigla, anno, n)}</td>'
                              f'<td class="esx">{s}{p}</td><td><span class="etichetta {cls}">{lbl}</span></td></tr>')
             pronti = sum(1 for a in args if a[3].startswith("app"))
             ns, np_ = PAGINE.get((sigla, anno), (None, None))
@@ -542,6 +581,7 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("28 dicembre 2026", "Nuova pagina «Video»: i primi quattro video animati di Navigazione del III anno, dedicati a velocità e vento. Due minuti ciascuno, con sottotitoli e un esercizio finale."),
         ("28 dicembre 2026", "Aggiornamento al volo 0.4.17: per la Torre, il pulsante «Assegna classe» accanto a ogni studente già autorizzato."),
         ("28 dicembre 2026", "Nuovi contenuti di Navigazione: al V anno la scheda V.09.02 «Procedure RNAV e RNP» (8 pagine, con Malpensa, Bergamo e Reggio Calabria) e due fogli di esercizi svolti, «Anticipo di virata su waypoint fly-by» e «Rateo di discesa e tempo sul finale RNP». Aggiornate anche V.09 e le schede sulle strip IV.12 e V.12, con la strip arancione dei veicoli sull’area di manovra."),
         ("28 dicembre 2026", "PoliNav arriva su iPhone e iPad: versione di prova approvata da Apple per TestFlight, con accesso Google, Apple o email e password."),
@@ -768,7 +808,7 @@ def p_note_legali():
   <p>Correggiamo gli errori appena ci vengono segnalati, ma i contenuti sono offerti senza garanzia di completezza o di assenza di errori.</p>
 
   <h2>Contenuti originali</h2>
-  <p>Schede, esercizi e loro svolgimenti, tavole, formulario, grafica, testi, schermate e codice di PoliNav sono opera originale di Bruno Polifroni, © 2026, salvo dove indicato diversamente. Abbiamo scritto, disegnato e calcolato da noi ogni contenuto, rifacendo da zero dati, tracce, tavole e figure, proprio per rispettare il lavoro di autori ed editori.</p>
+  <p>Schede, video, esercizi e loro svolgimenti, tavole, formulario, grafica, testi, schermate e codice di PoliNav sono opera originale di Bruno Polifroni, © 2026, salvo dove indicato diversamente. Abbiamo scritto, disegnato e calcolato da noi ogni contenuto, rifacendo da zero dati, tracce, tavole e figure, proprio per rispettare il lavoro di autori ed editori.</p>
   <p><b>Chiediamo a tutti lo stesso rispetto.</b> Non è consentito copiare, riprodurre, pubblicare, distribuire o modificare i contenuti di PoliNav, anche in parte e anche gratuitamente, senza autorizzazione scritta. Resta libero:</p>
   <ul>
     <li>l'uso personale di studio, nell'app e sul sito;</li>
@@ -787,6 +827,36 @@ def p_note_legali():
     return pagina("note-legali.html", "PoliNav – Note legali", "Avvertenze sull'uso didattico di PoliNav e diritti sui contenuti originali.", corpo, "/note-legali")
 
 
+NUM_LETTERE = {1: "Un", 2: "Due", 3: "Tre", 4: "Quattro", 5: "Cinque", 6: "Sei", 7: "Sette", 8: "Otto", 9: "Nove", 10: "Dieci"}
+
+
+def p_video():
+    n = sum(v[6] for _, g in VIDEO for v in g)
+    gruppi = ""
+    for titolo, g in VIDEO:
+        carte = "".join(f'''<article class="video" id="{f}">
+      <video controls controlslist="nodownload" preload="none" playsinline width="1280" height="720" poster="/video/{f}.jpg" aria-label="{html.escape(t)}">
+        <source src="/video/{f}.mp4" type="video/mp4">
+        <track kind="subtitles" src="/video/{f}.vtt" srclang="it" label="Italiano">
+        Il tuo browser non mostra i video.
+      </video>
+      <div class="testo"><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p>
+      <p class="piccolo">{f"{dur} · " if dur else ""}Nell'app: <a href="/app">scheda NAV.{sch}</a> ed esercizi guidati</p></div></article>''' for sch, num, t, dur, f, d, pub in g if pub)
+        if carte:
+            gruppi += f'<h2 class="gruppo-video">{html.escape(titolo)}</h2><div class="griglia video-griglia">{carte}</div>'
+    corpo = f"""{intestazione("I VIDEO DI POLINAV", "Un'idea sola, <span>due minuti</span>", f"{NUM_LETTERE.get(n, n)} brevi video animati di Scienze della Navigazione, III anno. Accompagnano le schede: ogni video finisce con un esercizio da provare.")}
+<main id="contenuto"><div class="wrap">
+  {gruppi}
+  <section class="nellapp">
+    <div><h2>Il resto è nell'app</h2>
+    <p>Questi video sono un assaggio. Nell'<b>app PoliNav</b> trovi le schede a cui si riferiscono, gli esercizi guidati con l'Autopilota per provare subito e i calcolatori. Gli altri video del III anno, su tempo, atmosfera, quote e rotte, arriveranno lì, accanto alle schede, per chi ha accesso.</p></div>
+    <div class="azioni"><a class="pulsante arancio" href="/app">Scopri l'app</a><a class="pulsante chiaro" href="/docenti">Per docenti e classi</a></div>
+  </section>
+  <p class="piccolo spazio">I video partono solo quando premi il pulsante e stanno su questo sito: niente cookie, niente tracciamento. Testi controllati e approvati da Bruno Polifroni; la voce e il ritratto sono i suoi, riprodotti con strumenti di intelligenza artificiale. Sono materiale didattico: non usarli per la navigazione. Jeppesen e CR-3 sono marchi di Jeppesen; PoliNav non è affiliato a Jeppesen.</p>
+</div></main>"""
+    return pagina("video.html", "PoliNav – I video", "Brevi video animati di Scienze della Navigazione aerea. Due minuti, un'idea sola, un esercizio finale.", corpo, "/video")
+
+
 def p_404():
     corpo = f"""{intestazione("ERRORE 404", "Fuori <span>rotta</span>", "La pagina che cerchi non esiste o è stata spostata.")}
 <main id="contenuto"><div class="wrap stretto"><div class="collegamenti">
@@ -803,13 +873,14 @@ if __name__ == "__main__":
     scrivi("index.html", p_home())
     scrivi("app.html", p_app())
     scrivi("argomenti.html", p_argomenti())
+    scrivi("video.html", p_video())
     scrivi("rotta.html", p_rotta())
     scrivi("docenti.html", p_docenti())
     scrivi("domande.html", p_domande())
     scrivi("manuale.html", p_manuale())
     scrivi("note-legali.html", p_note_legali())
     scrivi("404.html", p_404())
-    urls = ["/", "/app", "/argomenti", "/rotta", "/docenti", "/manuale", "/domande", "/privacy", "/termini", "/elimina-account", "/note-legali"]
+    urls = ["/", "/app", "/argomenti", "/video", "/rotta", "/docenti", "/manuale", "/domande", "/privacy", "/termini", "/elimina-account", "/note-legali"]
     scrivi("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
            + "".join(f"  <url><loc>https://polinav.it{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     scrivi("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://polinav.it/sitemap.xml\n")

@@ -540,6 +540,7 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("28 dicembre 2026", "Aggiornamento al volo 0.4.17: per la Torre, il pulsante «Assegna classe» accanto a ogni studente già autorizzato."),
         ("28 dicembre 2026", "Nuovi contenuti di Navigazione: al V anno la scheda V.09.02 «Procedure RNAV e RNP» (8 pagine, con Malpensa, Bergamo e Reggio Calabria) e due fogli di esercizi svolti, «Anticipo di virata su waypoint fly-by» e «Rateo di discesa e tempo sul finale RNP». Aggiornate anche V.09 e le schede sulle strip IV.12 e V.12, con la strip arancione dei veicoli sull’area di manovra."),
         ("28 dicembre 2026", "PoliNav arriva su iPhone e iPad: versione di prova approvata da Apple per TestFlight, con accesso Google, Apple o email e password."),
         ("27 dicembre 2026", "Aggiornamento al volo 0.4.16: nuovo calcolatore «Latitudini crescenti» (sfera ed ellissoide di Hayford); la lossodromia sulle lunghe distanze usa Hayford, come il formulario. Formulario rev. 1.4 con l'appendice «Tavole»: tavole XI e XII delle latitudini crescenti, passo 1′ da 0° a 80°, calcolate con le formule."),
@@ -723,6 +724,7 @@ def p_manuale():
     torre = (
         passo("Home della Torre", [("30-home-torre", "Avvisi della Torre")], """<p>Gli <b>avvisi</b> portano direttamente alle richieste di accesso, agli imbarchi da confermare, ai passaggi d'anno da approvare e alle segnalazioni da leggere. Per ognuno arriva anche una notifica sul telefono.</p>"""),
         passo("Accessi e segnalazioni", [("31-accessi", "Richieste di accesso"), ("32-segnalazioni", "Segnalazioni ricevute")], """<p><b>Accessi</b>: richieste in attesa, accessi autorizzati, previsti (si può autorizzare in anticipo un'email), sospesi e rifiutati. Sospendendo un docente si sospendono anche i suoi studenti.</p>
+        <p>Negli autorizzati, <b>Assegna classe</b> (o <b>Cambia classe</b>) inserisce uno studente in una classe o lo sposta, senza codice d'imbarco. Chi non ne ha ancora una ha l'etichetta «Senza classe».</p>
         <p><b>Segnalazioni</b>: errori e suggerimenti con la scheda o l'esercizio di riferimento; la risposta arriva in due momenti, «presa in carico» e «risolta», ognuno con il suo messaggio e una notifica a chi ha segnalato.</p>"""),
         passo("Passaggi d'anno e schede", [("33-passaggi", "Approvare un passaggio d'anno"), ("34-strumenti-torre", "Strumenti della Torre su una scheda")], """<p><b>Passaggi d'anno</b>: approva o no le richieste dei Comandanti, con una nota facoltativa.</p>
         <p>Su ogni scheda, gli <b>Strumenti Torre</b>: riquadri automatici o a griglia, titolo, argomenti collegati, <b>Sostituisci PDF</b> (la scheda resta la stessa, con le sue segnalazioni) ed eliminazione.</p>"""),

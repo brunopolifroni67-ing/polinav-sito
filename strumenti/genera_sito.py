@@ -660,6 +660,7 @@ def p_manuale():
         <li><b>Decolla con Google</b>: con l'account Google del telefono (anche quello d'istituto);</li>
         <li><b>Entra con email e password</b>: per chi non ha un account Google. Con <b>Nuovo account</b> si sceglie la password e arriva un codice di conferma via email; con <b>Password dimenticata?</b> se ne imposta una nuova con un codice.</li>
         <li><b>Accedi con Apple</b>: solo su iPhone e iPad.</li></ul>
+        <p><b>Studenti</b>: chi ha un account Google della scuola entri con quello, anche su iPhone e iPad. Se si entra con Apple e si nasconde l'email, la Torre non può riconoscere l'istituto.</p>
         <p>Al primo accesso la richiesta arriva alla <b>Torre</b>, che la autorizza: appena autorizzato ricevi una notifica.</p>"""),
         passo("3. Salire a bordo della classe", [("15-imbarco", "Imbarco con il codice della classe")], """<p>Lo studente inserisce il <b>codice d'imbarco</b> di 6 lettere che gli dà il docente (Classi → codice). La richiesta va al Comandante della classe e, se serve, alla Torre per la conferma finale. Poi si vedono gli argomenti che il docente pubblica.</p>
         <p>Nella stessa schermata si vede lo stato delle richieste («In attesa del docente», «In attesa della Torre») e con <b>Ricontrolla</b> si aggiorna senza uscire.</p>

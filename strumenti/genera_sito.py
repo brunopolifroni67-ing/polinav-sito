@@ -23,8 +23,8 @@ EMAIL = "info@polinav.it"
 
 # Numeri contati sui PDF finali (20/12/2026: 143 schede in «Corso PoliNav» + III.00.02 plotter e III.00.03 regolo)
 NUMERI = {
-    "schede": 145, "pagine": 436, "riquadri": "circa 2.150",
-    "fogli": 70, "esercizi": "oltre 200",
+    "schede": 148, "pagine": 447, "riquadri": "circa 2.200",
+    "fogli": 72, "esercizi": "oltre 200",
     "guidati": 157, "guidati_ok": 157, "guidati_rev": 0,   # esercizi guidati: in tutto, approvati, in revisione
 }
 
@@ -160,7 +160,7 @@ MATERIE = [
 ]
 
 # schede di teoria e pagine A3 per anno (contate sui PDF finali il 13/12/2026)
-PAGINE = {("STA", "II"): (13, 37), ("NAV", "III"): (16, 82), ("NAV", "IV"): (13, 73), ("NAV", "V"): (13, 62), ("LOG", "III"): (10, 33), ("LOG", "IV"): (10, 32)}
+PAGINE = {("STA", "II"): (13, 37), ("NAV", "III"): (16, 82), ("NAV", "IV"): (13, 74), ("NAV", "V"): (14, 70), ("LOG", "III"): (10, 33), ("LOG", "IV"): (10, 32)}
 
 STATI = {
     "app": ("Nell'app", "st-app"),
@@ -540,6 +540,7 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("28 dicembre 2026", "Nuovi contenuti di Navigazione: al V anno la scheda V.09.02 «Procedure RNAV e RNP» (8 pagine, con Malpensa, Bergamo e Reggio Calabria) e due fogli di esercizi svolti, «Anticipo di virata su waypoint fly-by» e «Rateo di discesa e tempo sul finale RNP». Aggiornate anche V.09 e le schede sulle strip IV.12 e V.12, con la strip arancione dei veicoli sull’area di manovra."),
         ("28 dicembre 2026", "PoliNav arriva su iPhone e iPad: versione di prova approvata da Apple per TestFlight, con accesso Google, Apple o email e password."),
         ("27 dicembre 2026", "Aggiornamento al volo 0.4.16: nuovo calcolatore «Latitudini crescenti» (sfera ed ellissoide di Hayford); la lossodromia sulle lunghe distanze usa Hayford, come il formulario. Formulario rev. 1.4 con l'appendice «Tavole»: tavole XI e XII delle latitudini crescenti, passo 1′ da 0° a 80°, calcolate con le formule."),
         ("26 dicembre 2026", "Aggiornamento al volo 0.4.15: con una pagina aperta lo schermo ruota davvero girando il telefono. Preparato il codice della versione per iPhone e iPad."),

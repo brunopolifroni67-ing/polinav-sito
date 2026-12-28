@@ -16,7 +16,7 @@ import html
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 
 # ---------------------------------------------------------------- impostazioni
-AGGIORNATO = "26 dicembre 2026"
+AGGIORNATO = "28 dicembre 2026"
 VERSIONE = "0.4"
 PLAY_URL = None  # es. "https://play.google.com/store/apps/details?id=it.polinav.app"
 EMAIL = "info@polinav.it"
@@ -232,7 +232,7 @@ def pagina(file, titolo, descrizione, corpo, canon):
     <a href="/termini">Condizioni d'uso</a>
     <a href="/elimina-account">Elimina account</a>
     <a href="mailto:{EMAIL}">{EMAIL}</a>
-    <span class="destra">Nessun cookie, nessun tracciamento · aggiornato l'{AGGIORNATO}</span>
+    <span class="destra">Nessun cookie, nessun tracciamento · aggiornato {'l’' if AGGIORNATO.split()[0] in ('8', '11') else 'il '}{AGGIORNATO}</span>
   </div>
 </footer>
 </body>
@@ -280,9 +280,9 @@ def blocco_installa():
       </div>"""
     ios = f"""<div class="store">
         {ico("mela", "ico grande")}
-        <div><b>iPhone – App Store</b>
-        <p>È in costruzione anche la versione per iPhone e iPad (iOS). Ne daremo notizia su questo sito.</p>
-        <span class="etichetta st-prep">In costruzione</span></div>
+        <div><b>iPhone e iPad – App Store</b>
+        <p>PoliNav è in <b>prova</b> con TestFlight, l'app gratuita di Apple per le versioni in anteprima (iOS o iPadOS 16.4 o successivo). Per partecipare chiedi al tuo docente o scrivi a {EMAIL}. Appena sarà sull'App Store, qui troverai il link.</p>
+        <span class="etichetta st-pronta">In prova con TestFlight</span></div>
       </div>"""
     return f"""<div class="installa">{android}{ios}</div>
     <p class="piccolo">Il sito non distribuisce file di installazione: l'app si installa solo dagli store ufficiali.</p>"""
@@ -319,7 +319,7 @@ def p_home():
         <a class="pulsante arancio" href="/app">Scopri l'app</a>
         <a class="pulsante chiaro" href="/argomenti">Gli argomenti</a>
       </div>
-      <span class="badge">✈ Versione {VERSIONE} · in prova su Android</span>
+      <span class="badge">✈ Versione {VERSIONE} · in prova su Android, iPhone e iPad</span>
     </div>
     <img class="ritratto" src="/img/bruno-polinav.jpg" alt="L'istruttore PoliNav">
   </div>
@@ -418,14 +418,14 @@ def schema_menu():
         li = "".join(f'<li>{html.escape(v)} <span class="tag {tag[r][1]}">{tag[r][0]}</span></li>' for v, r in voci)
         out.append(f'<div class="ramo"><div class="nodo">{ico(i)}<b>{nome}</b><small>{motto}</small></div><ul>{li}</ul></div>')
     return f"""<div class="schema">
-  <div class="radice">{ico("torre")}<b>Accesso</b><small>schermata TWR · «Decolla con Google» o «Entra con email e password» · ogni nuovo account chiede l'autorizzazione alla Torre</small></div>
+  <div class="radice">{ico("torre")}<b>Accesso</b><small>schermata TWR · «Decolla con Google», «Entra con email e password» o, su iPhone e iPad, «Accedi con Apple» · ogni nuovo account chiede l'autorizzazione alla Torre</small></div>
   <div class="rami">{''.join(out)}</div>
 </div>
 <p class="legenda"><span class="tag t-tutti">Tutti</span> tutti gli utenti · <span class="tag t-stu">Studenti</span> Cadetti · <span class="tag t-doc">Docenti</span> Comandanti e Torre · <span class="tag t-torre">Torre</span> solo amministratore</p>"""
 
 
 def p_app():
-    corpo = f"""{intestazione("L'APP", "PoliNav <span>versione " + VERSIONE + "</span>", "In prova su Android con le prime classi. Gratuita, senza pubblicità, in fase sperimentale.")}
+    corpo = f"""{intestazione("L'APP", "PoliNav <span>versione " + VERSIONE + "</span>", "In prova su Android, iPhone e iPad. Gratuita, senza pubblicità, in fase sperimentale.")}
 <main id="contenuto">
 <div class="wrap">
   <div class="due-col">
@@ -532,7 +532,7 @@ def p_rotta():
         ("poi", "", "Decollo e salita", "Missioni e consegne, quiz, calendario e promemoria; esercizi guidati estesi a tutti gli argomenti."),
         ("poi", "", "Crociera", "Simulazioni interattive: strip VFR, piano di volo, segnaletica aeroportuale."),
         ("poi", "", "Fraseologia e meteo", "Fraseologia aeronautica con audio, lettura di METAR e TAF."),
-        ("poi", "", "iPhone", "Versione per iOS: in costruzione."),
+        ("corso", "", "iPhone e iPad", "In prova con TestFlight dal 28 dicembre 2026; poi la pubblicazione sull'App Store."),
         ("poi", "1.0", "Atterraggio", "Stabilità, promozione delle classi a fine anno scolastico, esercizi guidati e simulazioni per tutti gli argomenti."),
     ]
     stato = {"fatto": ("Fatto", "st-app"), "corso": ("In corso", "st-pronta"), "poi": ("Prossima tappa", "st-prep")}
@@ -540,6 +540,7 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("28 dicembre 2026", "PoliNav arriva su iPhone e iPad: versione di prova approvata da Apple per TestFlight, con accesso Google, Apple o email e password."),
         ("27 dicembre 2026", "Aggiornamento al volo 0.4.16: nuovo calcolatore «Latitudini crescenti» (sfera ed ellissoide di Hayford); la lossodromia sulle lunghe distanze usa Hayford, come il formulario. Formulario rev. 1.4 con l'appendice «Tavole»: tavole XI e XII delle latitudini crescenti, passo 1′ da 0° a 80°, calcolate con le formule."),
         ("26 dicembre 2026", "Aggiornamento al volo 0.4.15: con una pagina aperta lo schermo ruota davvero girando il telefono. Preparato il codice della versione per iPhone e iPad."),
         ("21 dicembre 2026", "Aggiornamento al volo 0.4.14, dalle segnalazioni dei tester: negli esercizi guidati pedici e apici veri (GMT del TOC, φ e λ dei punti, grandezze di salita e discesa) e tastiera che non copre più il campo della risposta. Glossario: definizioni di BKN e FEW riscritte."),
@@ -607,9 +608,9 @@ def p_domande():
         ("Che cos'è PoliNav?", "Un'app didattica per lo studio della navigazione aerea e della logistica negli istituti aeronautici: schede di teoria, esercizi guidati e classi gestite dai docenti. Le schede nascono dalle infografiche PoliNav – Flight Training Notes."),
         ("Quanto costa?", "Niente. L'app è gratuita perché è in fase sperimentale, e non contiene pubblicità."),
         ("Chi può usarla?", f"Durante la prova, le classi e i docenti che partecipano alla sperimentazione: ogni nuovo account viene autorizzato dalla Torre. Se sei un docente e vuoi provarla con le tue classi, scrivi a <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
-        ("Su quali telefoni funziona?", "Su Android. È in costruzione anche la versione per iPhone e iPad (iOS)."),
+        ("Su quali telefoni funziona?", "Su Android e, in prova con TestFlight, su iPhone e iPad con iOS o iPadOS 16.4 o successivo."),
         ("Quando sarà su Google Play?", "La prima versione è in revisione su Google Play per il test chiuso. Appena l'app sarà disponibile per tutti, il link e il QR per installarla compariranno su questo sito."),
-        ("Come si entra?", "Con il proprio account Google, toccando «Decolla con Google» (l'app chiede ogni volta quale account usare), oppure, per chi non ha un account Google, con «Entra con email e password»: un codice di conferma arriva via email e la password dimenticata si può recuperare."),
+        ("Come si entra?", "Con il proprio account Google, toccando «Decolla con Google» (l'app chiede ogni volta quale account usare), oppure, per chi non ha un account Google, con «Entra con email e password» (su iPhone e iPad anche con «Accedi con Apple»): un codice di conferma arriva via email e la password dimenticata si può recuperare."),
         ("Riceverò email da PoliNav?", f"Solo da <a href=\"mailto:{EMAIL}\">{EMAIL}</a> e solo quando servono: il codice di conferma per chi entra con email e password e il recupero della password dimenticata."),
         ("Che cos'è l'Autopilota?", "È la guida degli esercizi: verifica la risposta, riconosce gli errori più comuni, offre fino a tre indizi e, dopo alcuni tentativi, mostra la soluzione passo passo. Non usa intelligenza artificiale: gli indizi sono scritti e approvati dal docente."),
         ("Ho trovato un errore in una scheda. Cosa faccio?", f"Tocca <b>Segnala</b> sulla scheda o sull'esercizio. In alternativa scrivi a <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
@@ -648,14 +649,15 @@ def p_manuale():
               ("torre", "Per la Torre (amministrazione)"), ("consigli", "Consigli e problemi frequenti")]
     voci = "".join(f'<a href="#{a}">{t}</a>' for a, t in indice)
     primi = (
-        passo("1. Installare l'app", [], f"""<p>PoliNav è per Android ed è in <b>test chiuso</b> su Google Play: per installarla bisogna essere nell'elenco dei tester.</p>
+        passo("1. Installare l'app", [], f"""<p>Su <b>Android</b> PoliNav è in <b>test chiuso</b> su Google Play: per installarla bisogna essere nell'elenco dei tester. Su <b>iPhone e iPad</b> è in prova con TestFlight (iOS o iPadOS 16.4 o successivo): serve il link d'invito del docente.</p>
         <ol><li>Chiedi al tuo docente (o scrivi a <a href="mailto:{EMAIL}">{EMAIL}</a>) di essere aggiunto ai tester, indicando l'account Google del telefono.</li>
         <li>Apri dal telefono il link d'invito che ricevi e tocca <b>Diventa un tester</b>.</li>
         <li>Installa PoliNav dal Play Store, con lo stesso account Google.</li></ol>
         <p class="piccolo">Se il Play Store dice «Elemento non trovato», di solito il telefono usa un account Google diverso da quello comunicato: controlla l'immagine del profilo in alto a destra nel Play Store.</p>"""),
         passo("2. Entrare", [("01-accesso", "La schermata di accesso"), ("01b-accesso-email", "Email e password")], """<ul>
         <li><b>Decolla con Google</b>: con l'account Google del telefono (anche quello d'istituto);</li>
-        <li><b>Entra con email e password</b>: per chi non ha un account Google. Con <b>Nuovo account</b> si sceglie la password e arriva un codice di conferma via email; con <b>Password dimenticata?</b> se ne imposta una nuova con un codice.</li></ul>
+        <li><b>Entra con email e password</b>: per chi non ha un account Google. Con <b>Nuovo account</b> si sceglie la password e arriva un codice di conferma via email; con <b>Password dimenticata?</b> se ne imposta una nuova con un codice.</li>
+        <li><b>Accedi con Apple</b>: solo su iPhone e iPad.</li></ul>
         <p>Al primo accesso la richiesta arriva alla <b>Torre</b>, che la autorizza: appena autorizzato ricevi una notifica.</p>"""),
         passo("3. Salire a bordo della classe", [("15-imbarco", "Imbarco con il codice della classe")], """<p>Lo studente inserisce il <b>codice d'imbarco</b> di 6 lettere che gli dà il docente (Classi → codice). La richiesta va al Comandante della classe e, se serve, alla Torre per la conferma finale. Poi si vedono gli argomenti che il docente pubblica.</p>
         <p>Nella stessa schermata si vede lo stato delle richieste («In attesa del docente», «In attesa della Torre») e con <b>Ricontrolla</b> si aggiorna senza uscire.</p>

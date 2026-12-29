@@ -25,6 +25,7 @@ AGGIORNATO = "29 dicembre 2026"
 VERSIONE = "0.4"
 PLAY_URL = None  # es. "https://play.google.com/store/apps/details?id=it.polinav.app"
 EMAIL = "info@polinav.it"
+WEB_URL = "https://polinav-api-648195146927.europe-west1.run.app/"  # PoliNav dal browser: polinav.it/pc porta qui
 
 # Numeri contati sui PDF finali (20/12/2026: 143 schede in «Corso PoliNav» + III.00.02 plotter e III.00.03 regolo)
 NUMERI = {
@@ -95,6 +96,7 @@ def ico(name, cls="ico"):
         "play": '<path d="M5 3.5v17l15-8.5z"/>',
         "posta": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/>',
         "bandiera": '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+        "schermo": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
         "lucchetto": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     }
     return (f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
@@ -260,7 +262,7 @@ def pagina(file, titolo, descrizione, corpo, canon):
       <img src="/img/ritratto-testata.png" alt="">
       <span><b>Poli<span>Nav</span></b><small>FLIGHT TRAINING NOTES</small></span>
     </a>
-    <nav aria-label="Menu principale">{voci}</nav>
+    <nav aria-label="Menu principale">{voci}<a class="entra" href="/pc">Entra</a></nav>
   </div>
 </header>
 {corpo}
@@ -296,7 +298,7 @@ def riquadro(titolo, corpo, cls=""):
 
 
 # ---------------------------------------------------------------- Google Play / iOS
-def blocco_installa():
+def blocco_installa(computer=True):
     if PLAY_URL:
         try:
             import segno
@@ -325,8 +327,15 @@ def blocco_installa():
         <p>PoliNav è in <b>prova</b> con TestFlight, l'app gratuita di Apple per le versioni in anteprima (iOS o iPadOS 16.4 o successivo). Per partecipare chiedi al tuo docente o scrivi a {EMAIL}. Appena sarà sull'App Store, qui troverai il link.</p>
         <span class="etichetta st-pronta">In prova con TestFlight</span></div>
       </div>"""
-    return f"""<div class="installa">{android}{ios}</div>
-    <p class="piccolo">Il sito non distribuisce file di installazione: l'app si installa solo dagli store ufficiali.</p>"""
+    pc = f"""<div class="store">
+        {ico("schermo", "ico grande")}
+        <div><b>Computer – Chrome o Edge</b>
+        <p>Niente da scaricare: apri <a href="/pc">polinav.it/pc</a>, entra con lo stesso account del telefono, poi <b>Profilo → Installa su questo computer</b>. PoliNav avrà la sua icona e si aggiornerà da sola. <a href="/manuale#computer">Come si fa, passo passo</a>.</p>
+        <span class="etichetta st-pronta">In prova, prima per i docenti</span></div>
+        <a class="pulsante arancio" href="/pc">Apri PoliNav</a>
+      </div>"""
+    return f"""<div class="installa">{android}{ios}{pc if computer else ""}</div>
+    <p class="piccolo">Il sito non distribuisce file di installazione: sui telefoni l'app si installa dagli store ufficiali, sul computer dal browser.</p>"""
 
 
 # ---------------------------------------------------------------- telefono illustrativo
@@ -361,7 +370,7 @@ def p_home():
         <a class="pulsante chiaro" href="/video">Guarda i video</a>
         <a class="pulsante chiaro" href="/argomenti">Gli argomenti</a>
       </div>
-      <span class="badge">✈ Versione {VERSIONE} · in prova su Android, iPhone e iPad</span>
+      <span class="badge">✈ Versione {VERSIONE} · in prova su Android, iPhone, iPad e computer</span>
     </div>
     <img class="ritratto" src="/img/bruno-polinav.jpg" alt="L'istruttore PoliNav">
   </div>
@@ -476,14 +485,15 @@ def schema_menu():
 
 
 def p_app():
-    corpo = f"""{intestazione("L'APP", "PoliNav <span>versione " + VERSIONE + "</span>", "In prova su Android, iPhone e iPad. Gratuita, senza pubblicità, in fase sperimentale.")}
+    corpo = f"""{intestazione("L'APP", "PoliNav <span>versione " + VERSIONE + "</span>", "In prova su Android, iPhone, iPad e computer. Gratuita, senza pubblicità, in fase sperimentale.")}
 <main id="contenuto">
 <div class="wrap">
   <div class="due-col">
     <div>
       {riquadro("1. Versione attuale: " + VERSIONE, f'''<p>La versione 0.4 è su Google Play (test chiuso) dal 16 dicembre 2026 e si aggiorna da sola. Contiene:</p>
         <ul>
-          <li><b>Video nelle schede</b>: brevi video animati che si aprono alla pagina giusta, con sottotitoli e l'esercizio finale da provare con l'Autopilota (per ora su Android);</li>
+          <li><b>Video nelle schede</b>: brevi video animati che si aprono alla pagina giusta, con sottotitoli e l'esercizio finale da provare con l'Autopilota (per ora su Android e dal computer);</li>
+          <li><b>PoliNav sul computer</b>: la stessa app da Chrome o Edge, su <a href="/pc">polinav.it/pc</a>, da installare con la sua icona;</li>
           <li><b>Notifiche sul telefono</b>: richieste di accesso, segnalazioni prese in carico e risolte, passaggi d'anno;</li>
           <li><b>Calcolatori</b> nella Cassetta, con «Mostra i passaggi»: coordinate, lossodromia (lunghe distanze su sfera ed ellissoide di Hayford), <b>latitudini crescenti</b> (gli stessi numeri delle tavole XI e XII del formulario), ortodromia (sfera ed ellissoide WGS-84), vento, salita e discesa, velocità, altimetria, orari, carburante e PNR, <b>carico e centraggio</b> con il diagramma dell'inviluppo, conversioni; il docente può spegnerli durante le verifiche;</li>
           <li><b>Formulario di navigazione</b> nella Cassetta, per argomento, collegato ai calcolatori;</li>
@@ -594,6 +604,7 @@ def p_rotta():
         ("poi", "", "Decollo e salita", "Missioni e consegne, quiz, calendario e promemoria; esercizi guidati estesi a tutti gli argomenti."),
         ("poi", "", "Crociera", "Simulazioni interattive: strip VFR, piano di volo, segnaletica aeroportuale."),
         ("poi", "", "Fraseologia e meteo", "Fraseologia aeronautica con audio, lettura di METAR e TAF."),
+        ("corso", "0.4.21", "PoliNav sul computer", "La stessa app da Chrome o Edge, da installare con la sua icona. In prova dal 29 dicembre 2026: prima i docenti, poi tutti."),
         ("corso", "", "iPhone e iPad", "In prova con TestFlight dal 28 dicembre 2026; poi la pubblicazione sull'App Store."),
         ("poi", "1.0", "Atterraggio", "Stabilità, promozione delle classi a fine anno scolastico, esercizi guidati e simulazioni per tutti gli argomenti."),
     ]
@@ -602,6 +613,7 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("29 dicembre 2026", "PoliNav arriva sul computer: si apre da polinav.it/pc con Chrome o Edge, con lo stesso account del telefono, e si installa con la sua icona. In prova, prima per i docenti. Con l'aggiornamento 0.4.21 la ricerca segue subito le schede sostituite e i titoli hanno la punteggiatura giusta."),
         ("29 dicembre 2026", "Manuale d'uso rifatto: tutte le funzioni dell'app, con 40 schermate nuove, i video, il formulario, le classi condivise e una tabella dalla A alla Z. Si scarica anche in PDF, sempre aggiornato insieme al sito."),
         ("29 dicembre 2026", "Nove nuovi video animati nell'app, dentro la scheda IV.09: moto relativo, intercetti con e senza vento, raggio d'azione e punto di non ritorno, base mobile, punto critico e ricerca in mare a quadrato crescente. Con loro nove esercizi guidati: ora sono 177."),
         ("28 dicembre 2026", "Aggiornamenti al volo 0.4.18 e 0.4.19: i video si aprono direttamente dalle schede, alla pagina giusta, e il Programma dice quali argomenti ne hanno. Alla fine di ogni video, «Prova l'esercizio» o «Torna alla scheda»."),
@@ -676,7 +688,8 @@ def p_domande():
         ("Che cos'è PoliNav?", "Un'app didattica per lo studio della navigazione aerea e della logistica negli istituti aeronautici: schede di teoria, esercizi guidati e classi gestite dai docenti. Le schede nascono dalle infografiche PoliNav – Flight Training Notes."),
         ("Quanto costa?", "Niente. L'app è gratuita perché è in fase sperimentale, e non contiene pubblicità."),
         ("Chi può usarla?", f"Durante la prova, le classi e i docenti che partecipano alla sperimentazione: ogni nuovo account viene autorizzato dalla Torre. Se sei un docente e vuoi provarla con le tue classi, scrivi a <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
-        ("Su quali telefoni funziona?", "Su Android e, in prova con TestFlight, su iPhone e iPad con iOS o iPadOS 16.4 o successivo."),
+        ("Su quali dispositivi funziona?", "Su Android; in prova con TestFlight, su iPhone e iPad con iOS o iPadOS 16.4 o successivo; in prova anche sul computer, dal browser."),
+        ("Come si usa sul computer?", "Apri <a href=\"/pc\">polinav.it/pc</a> con Chrome o Edge ed entra con lo stesso account del telefono. Poi, da Profilo → «Installa su questo computer», PoliNav prende la sua icona come un programma. È in prova e si apre un po' alla volta, prima ai docenti. <a href=\"/manuale#computer\">Istruzioni complete</a>."),
         ("Quando sarà su Google Play?", "Su Google Play c'è già, ma in test chiuso: la installa chi è nell'elenco dei tester. Appena l'app sarà disponibile per tutti, il link e il QR per installarla compariranno su questo sito."),
         ("Come si entra?", "Con il proprio account Google, toccando «Decolla con Google» (l'app chiede ogni volta quale account usare), oppure, per chi non ha un account Google, con «Entra con email e password» (su iPhone e iPad anche con «Accedi con Apple»): un codice di conferma arriva via email e la password dimenticata si può recuperare."),
         ("Riceverò email da PoliNav?", f"Solo da <a href=\"mailto:{EMAIL}\">{EMAIL}</a> e solo quando servono: il codice di conferma per chi entra con email e password e il recupero della password dimenticata."),
@@ -702,8 +715,9 @@ def p_domande():
 # ---------------------------------------------------------------- manuale d'uso (dal 16/12/2026)
 # Schermate catturate dall'app con dati di esempio inventati: polinav-app/tools/e2e/cattura_manuale.py
 def fig(nome, didascalia):
-    return (f'<figure class="schermata"><img src="/img/manuale/{nome}.jpg" alt="{html.escape(didascalia)}" '
-            f'width="300" height="650" loading="lazy"><figcaption>{didascalia}</figcaption></figure>')
+    larga = manuale.larga(nome)
+    return (f'<figure class="schermata{" larga" if larga else ""}"><img src="/img/manuale/{nome}.jpg" alt="{html.escape(didascalia)}" '
+            f'width="{1280 if larga else 300}" height="{800 if larga else 650}" loading="lazy"><figcaption>{didascalia}</figcaption></figure>')
 
 
 def passo(titolo, figure, testo, ancora=""):
@@ -800,6 +814,21 @@ def p_video():
     return pagina("video.html", "PoliNav – I video", "Brevi video animati di Scienze della Navigazione aerea. Due minuti, un'idea sola, un esercizio finale.", corpo, "/video")
 
 
+def p_pc():
+    """polinav.it/pc: l'indirizzo da dare. Dal computer porta subito a PoliNav; dal telefono spiega che c'è l'app."""
+    vai = f"""<script>if(!/Android|iPhone|iPod/i.test(navigator.userAgent))location.replace({WEB_URL!r})</script>"""
+    corpo = f"""{vai}
+{intestazione("ENTRA", "Entra in <span>PoliNav</span>", "Lo stesso account, dal telefono e dal computer.")}
+<main id="contenuto"><div class="wrap">
+  {riquadro("Dal telefono", "<p>PoliNav ha la sua app: aprila dalla sua icona. Legge le schede anche senza rete e ti manda le notifiche. Se non l'hai ancora, ecco come si installa.</p>" + blocco_installa(False))}
+  <section class="scarica spazio">
+    <div><h2>Dal computer</h2><p>Apri <b>polinav.it/pc</b> con Chrome o Edge: PoliNav parte da sola. Se resti su questa pagina, usa il pulsante.</p></div>
+    <a class="pulsante arancio" href="{WEB_URL}">Apri PoliNav</a>
+  </section>
+</div></main>"""
+    return pagina("pc.html", "PoliNav dal computer", "Apri PoliNav dal computer con Chrome o Edge: niente da scaricare, stesso account del telefono.", corpo, "/pc")
+
+
 def p_404():
     corpo = f"""{intestazione("ERRORE 404", "Fuori <span>rotta</span>", "La pagina che cerchi non esiste o è stata spostata.")}
 <main id="contenuto"><div class="wrap stretto"><div class="collegamenti">
@@ -822,8 +851,9 @@ if __name__ == "__main__":
     scrivi("domande.html", p_domande())
     scrivi("manuale.html", p_manuale(*manuale.crea_pdf(OUT, AGGIORNATO, EMAIL)))
     scrivi("note-legali.html", p_note_legali())
+    scrivi("pc.html", p_pc())
     scrivi("404.html", p_404())
-    urls = ["/", "/app", "/argomenti", "/video", "/rotta", "/docenti", "/manuale", "/domande", "/privacy", "/termini", "/elimina-account", "/note-legali"]
+    urls = ["/", "/app", "/argomenti", "/video", "/rotta", "/docenti", "/manuale", "/domande", "/pc", "/privacy", "/termini", "/elimina-account", "/note-legali"]
     scrivi("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
            + "".join(f"  <url><loc>https://polinav.it{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     scrivi("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://polinav.it/sitemap.xml\n")

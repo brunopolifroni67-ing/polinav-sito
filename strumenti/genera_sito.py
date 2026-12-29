@@ -8,10 +8,15 @@ NON vengono toccate (rimandano ai testi ufficiali sul server dell'app).
 
 Per pubblicare il link di Google Play: impostare PLAY_URL e rilanciare.
 Il QR viene creato in img/qr-google-play.svg (serve: pip install segno).
+
+Il manuale d'uso sta in manuale.py: da lì nascono insieme la pagina /manuale e il PDF /manuale-polinav.pdf
+(serve: pip install playwright pypdf, con Chromium).
 """
 import os
 import sys
 import html
+
+import manuale
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 
@@ -597,6 +602,7 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("29 dicembre 2026", "Manuale d'uso rifatto: tutte le funzioni dell'app, con 40 schermate nuove, i video, il formulario, le classi condivise e una tabella dalla A alla Z. Si scarica anche in PDF, sempre aggiornato insieme al sito."),
         ("29 dicembre 2026", "Nove nuovi video animati nell'app, dentro la scheda IV.09: moto relativo, intercetti con e senza vento, raggio d'azione e punto di non ritorno, base mobile, punto critico e ricerca in mare a quadrato crescente. Con loro nove esercizi guidati: ora sono 177."),
         ("28 dicembre 2026", "Aggiornamenti al volo 0.4.18 e 0.4.19: i video si aprono direttamente dalle schede, alla pagina giusta, e il Programma dice quali argomenti ne hanno. Alla fine di ogni video, «Prova l'esercizio» o «Torna alla scheda»."),
         ("28 dicembre 2026", "Nuova pagina «Video»: i primi quattro video animati di Navigazione del III anno, dedicati a velocità e vento. Due minuti ciascuno, con sottotitoli e un esercizio finale."),
@@ -706,114 +712,33 @@ def passo(titolo, figure, testo, ancora=""):
             f'<div class="figure">{figs}</div></section>')
 
 
-def p_manuale():
-    indice = [("primi-passi", "Primi passi"), ("cadetto", "Per i Cadetti (studenti)"), ("comandante", "Per i Comandanti (docenti)"),
-              ("torre", "Per la Torre (amministrazione)"), ("consigli", "Consigli e problemi frequenti")]
-    voci = "".join(f'<a href="#{a}">{t}</a>' for a, t in indice)
-    primi = (
-        passo("1. Installare l'app", [], f"""<p>Su <b>Android</b> PoliNav è in <b>test chiuso</b> su Google Play: per installarla bisogna essere nell'elenco dei tester. Su <b>iPhone e iPad</b> è in prova con TestFlight (iOS o iPadOS 16.4 o successivo): serve il link d'invito del docente.</p>
-        <ol><li>Chiedi al tuo docente (o scrivi a <a href="mailto:{EMAIL}">{EMAIL}</a>) di essere aggiunto ai tester, indicando l'account Google del telefono.</li>
-        <li>Apri dal telefono il link d'invito che ricevi e tocca <b>Diventa un tester</b>.</li>
-        <li>Installa PoliNav dal Play Store, con lo stesso account Google.</li></ol>
-        <p class="piccolo">Se il Play Store dice «Elemento non trovato», di solito il telefono usa un account Google diverso da quello comunicato: controlla l'immagine del profilo in alto a destra nel Play Store.</p>"""),
-        passo("2. Entrare", [("01-accesso", "La schermata di accesso"), ("01b-accesso-email", "Email e password")], """<ul>
-        <li><b>Decolla con Google</b>: con l'account Google del telefono (anche quello d'istituto);</li>
-        <li><b>Entra con email e password</b>: per chi non ha un account Google. Con <b>Nuovo account</b> si sceglie la password e arriva un codice di conferma via email; con <b>Password dimenticata?</b> se ne imposta una nuova con un codice.</li>
-        <li><b>Accedi con Apple</b>: solo su iPhone e iPad.</li></ul>
-        <p><b>Studenti</b>: chi ha un account Google della scuola entri con quello, anche su iPhone e iPad. Se si entra con Apple e si nasconde l'email, la Torre non può riconoscere l'istituto.</p>
-        <p>Al primo accesso la richiesta arriva alla <b>Torre</b>, che la autorizza: appena autorizzato ricevi una notifica.</p>"""),
-        passo("3. Salire a bordo della classe", [("15-imbarco", "Imbarco con il codice della classe")], """<p>Lo studente inserisce il <b>codice d'imbarco</b> di 6 lettere che gli dà il docente (Classi → codice). La richiesta va al Comandante della classe e, se serve, alla Torre per la conferma finale. Poi si vedono gli argomenti che il docente pubblica.</p>
-        <p>Nella stessa schermata si vede lo stato delle richieste («In attesa del docente», «In attesa della Torre») e con <b>Ricontrolla</b> si aggiorna senza uscire.</p>
-        <p>Il docente, invece, entra come <b>Comandante</b>: lo abilita la Torre indicando la sua email.</p>"""),
-        passo("4. I piani", [], """<ul>
-        <li><b>Base</b>: gli argomenti liberi, gli strumenti della Cassetta e le funzioni dell'app;</li>
-        <li><b>Scuola</b>: per i docenti e per gli studenti dell'istituto, gratuito, dopo l'approvazione della Torre; vale fino all'estate dell'anno del diploma;</li>
-        <li><b>Completo</b>: tutti gli argomenti, quando la classe ha la licenza completa.</li></ul>
-        <p>Il piano in uso e la sua scadenza si leggono nel <b>Profilo</b>. Un argomento del piano Completo, per chi non ce l'ha, compare con il lucchetto.</p>"""),
-    )
-    cadetto = (
-        passo("Home", [("02-home-cadetto", "Home del Cadetto")], """<ul>
-        <li><b>Cerca</b>: argomenti, schede (anche nel testo delle pagine), sigle e calcolatori;</li>
-        <li><b>Riprendi da dove eri</b>: l'ultima scheda o l'ultimo esercizio aperto;</li>
-        <li>le scorciatoie verso Programma, Classi, Cassetta e Profilo, e gli <b>avvisi</b>.</li></ul>
-        <p>Dopo ogni aggiornamento compare una volta il foglio <b>Novità della versione</b>.</p>"""),
-        passo("Programma e argomenti", [("03-programma", "Il Programma per materia e anno"), ("04-argomento", "Un argomento: teoria ed esercitazioni")], """<p>Il <b>Programma</b> elenca gli argomenti per materia e anno. Quelli ancora «in arrivo» non sono stati pubblicati dal docente per la tua classe.</p>
-        <p>Dentro ogni argomento: <b>Teoria</b> (le schede PoliNav), <b>Esercitazioni scritte</b> (fogli ed esercizi guidati) ed <b>Esercitazioni pratiche</b>.</p>
-        <p>In cima all'argomento, <b>Scarica tutte</b> salva sul telefono tutte le sue schede in una volta, per studiarle senza rete: l'app dice quante sono già salvate e quanto spazio occupano. Meglio farlo con il Wi-Fi.</p>"""),
-        passo("Leggere una scheda", [("05-scheda-riquadri", "Riquadri da scorrere"), ("06-scheda-pagina", "Pagina intera"), ("07-scheda-zoom", "Ingrandimento")], """<ul>
-        <li><b>Riquadri</b>: la scheda A3 divisa nei suoi pannelli, da scorrere uno alla volta: la lettura più comoda sul telefono;</li>
-        <li><b>Pagina intera</b>: tocca una pagina per ingrandirla; con due dita si fa lo zoom, con un doppio tocco si ingrandisce; gira il telefono e lo schermo ruota da solo; il pulsante <b>Ruota</b> la tiene ferma in orizzontale o in verticale;</li>
-        <li>la scheda compare subito con un'anteprima che diventa nitida in un attimo;</li>
-        <li><b>Salva per leggerla senza rete</b>: la scheda resta sul telefono e si apre anche in volo o senza campo (Home → Schede salvate); in ogni argomento <b>Scarica tutte</b> salva insieme tutte le sue schede. Le copie si aggiornano quando la scheda cambia e si cancellano se per 14 giorni l'app non si collega;</li>
-        </ul>"""),
-        passo("Segnalare un errore", [("17-segnala", "Segnalare un errore o un suggerimento")], """<p>Su ogni scheda e su ogni esercizio guidato c'è <b>Segnala</b>: scegli Errore, Suggerimento o Altro, descrivi in poche parole e invia. La segnalazione arriva alla Torre con il riferimento preciso; ricevi una notifica quando viene presa in carico e quando è risolta. Le tue segnalazioni sono in Profilo → Le mie segnalazioni.</p>"""),
-        passo("Esercizi guidati con l'Autopilota", [("08-esercizi-guidati", "Le serie di esercizi guidati"), ("08b-esercizio", "Un esercizio con più risultati")], """<p>Ogni serie propone esercizi da risolvere passo passo: l'app verifica la risposta, riconosce gli errori più comuni, offre gli <b>indizi</b> uno alla volta e, dopo alcuni tentativi, la <b>soluzione</b> completa. Gli indizi sono scritti dal docente: nessuna intelligenza artificiale.</p>
-        <p>Negli esercizi più lunghi si inseriscono più risultati (per esempio rotta, distanza e tempo di volo), ognuno con la sua tolleranza. Ci sono esercizi guidati di Navigazione per il III, IV e V anno e di Logistica (scorte, costi, Incoterms, peso tassabile).</p>
-        <ol><li>leggi il testo e scrivi i risultati (decimali con la virgola, orari come 14:33:18, durate come 1h05m44s);</li>
-        <li>tocca <b>Verifica</b>: ogni campo diventa verde se è giusto, altrimenti compare un consiglio mirato;</li>
-        <li><b>Chiedi un indizio</b> quando sei bloccato: fino a tre, uno alla volta;</li>
-        <li>dopo alcuni tentativi, o dopo tutti gli indizi, si apre la <b>soluzione passo passo</b>.</li></ol>
-        <p>Nessun voto: gli esercizi servono ad allenarsi.</p>"""),
-        passo("Cassetta: formulario, glossario e calcolatori", [("09-cassetta", "La Cassetta degli attrezzi"), ("10-glossario", "Glossario delle sigle"), ("11-calcolatori", "I calcolatori")], """<ul>
-        <li><b>Formulario di navigazione</b>: le formule del corso, una sezione per argomento con la notazione usata in classe; si cerca, si filtra per anno, si ingrandisce e porta al calcolatore giusto. È in costruzione e si aggiorna da solo;</li>
-        <li><b>Glossario delle sigle</b>: QNH, TAS, VOR, METAR e molte altre, con la forma inglese e il significato;</li>
-        <li><b>Calcolatori</b>: differenza di coordinate, lossodromia (piccole e lunghe distanze, sfera ed ellissoide di Hayford, con e senza vento), <b>latitudini crescenti</b> (φ → φc sulla sfera e sull'ellissoide di Hayford, con la differenza: gli stessi numeri delle tavole XI e XII del formulario), ortodromia con vertice e waypoint, vento, salita e discesa, velocità e atmosfera, altimetria e livelli, orari, carburante e PNR, <b>carico e centraggio</b> (con il diagramma dell'inviluppo), conversioni;</li>
-        <li>alfabeto ICAO, conversioni rapide e formulari.</li></ul>
-        <p>Angoli sempre in gradi, primi e secondi; distanze in NM, quote in ft. Durante una verifica il Comandante può spegnere i calcolatori alla classe.</p>"""),
-        passo("Un calcolatore da vicino", [("12-calcolatore-vento", "Il vento con «Mostra i passaggi»")], """<p>I risultati compaiono mentre scrivi i dati. <b>Mostra i passaggi</b> riporta le formule nello stesso ordine degli esercizi, con i numeri: serve a capire e a controllare lo svolgimento, non solo il risultato.</p>"""),
-        passo("Carico e centraggio", [("12b-centraggio", "Foglio di carico e inviluppo")], """<p>Il calcolatore usa il Cessna 172S della scheda III.05: si inseriscono le masse sui sedili e nei bagagliai e i litri di carburante (imbarcato e consumato). L'app dà massa e baricentro al decollo e all'atterraggio, il foglio di carico con i momenti e il <b>diagramma dell'inviluppo</b> con i punti D e A. Se qualcosa supera i limiti (MTOM, baricentro, bagagliai, serbatoi) compare un avviso.</p>"""),
-        passo("Schede salvate e notifiche", [], """<ul>
-        <li><b>Home → Schede salvate</b>: l'elenco delle schede sul telefono, con lo spazio occupato; da lì si aprono senza rete e si tolgono una alla volta o tutte;</li>
-        <li>le copie si aggiornano quando il docente cambia la scheda e si cancellano se per 14 giorni l'app non si collega, oppure se la scheda non è più disponibile per te;</li>
-        <li><b>notifiche</b> sul telefono: accesso autorizzato, segnalazioni prese in carico e risolte (per i docenti anche i passaggi d'anno). Si attivano da Profilo → Notifiche.</li></ul>"""),
-        passo("Cerca e Profilo", [("13-cerca", "La ricerca"), ("14-profilo", "Il Profilo")], """<p><b>Cerca</b> trova sigle, calcolatori, argomenti e schede; dalle pagine trovate si apre la scheda proprio lì.</p>
-        <p>Nel <b>Profilo</b>: piano, lingua dell'interfaccia (italiano o inglese), notifiche, suggerimenti per l'app, le mie segnalazioni, informativa privacy, uscita ed eliminazione dell'account.</p>"""),
-    )
-    comandante = (
-        passo("Le classi", [("20-classi", "Le classi del docente")], """<p>In <b>Classi</b> il Comandante crea le sue classi (nome, anno, materie) e ne vede gli imbarchi da autorizzare. Le classi dell'anno scolastico in corso sono in primo piano; quelle passate sono nell'Archivio. Una classe si può <b>condividere</b> con un collega (ITP, sostegno…), che gestisce imbarchi, pubblicazioni e calcolatori.</p>"""),
-        passo("La scheda della classe", [("21-classe", "Codice d'imbarco"), ("22-classe-calcolatori", "Calcolatori e richieste d'imbarco")], """<ul>
-        <li><b>Codice d'imbarco</b> da dare agli studenti (si può rigenerare);</li>
-        <li><b>Calcolatori dei Cadetti</b>: spegnili durante una verifica per 1 ora, 2 ore o finché non li riaccendi;</li>
-        <li><b>Richieste d'imbarco</b> da autorizzare o respingere, ed <b>Equipaggio</b>.</li></ul>"""),
-        passo("Esercizi da approvare", [("26-esercizi-proposta", "Serie con esercizi da approvare")], """<p>Il Comandante vede anche gli esercizi guidati non ancora approvati, con l'etichetta <b>Da approvare</b>: può provarli come uno studente e segnalare errori prima che diventino visibili alle classi.</p>"""),
-        passo("Pubblicare gli argomenti", [("23-classe-argomenti", "Argomenti pubblicati")], """<p>Gli studenti vedono solo gli argomenti che il docente attiva, al ritmo delle sue lezioni. <b>Attiva tutti</b> e <b>Disattiva tutti</b> agiscono su un'intera materia.</p>"""),
-        passo("Gestione e passaggio d'anno", [("24-classe-gestione", "Gestione della classe"), ("25-passaggio", "Passaggio all'anno successivo")], """<ul>
-        <li><b>Passaggio d'anno</b>: crea la classe dell'anno successivo (es. 3B → 4B) con i Cadetti scelti, già a bordo. Il Comandante invia la richiesta e la Torre la approva; arriva una notifica a entrambi;</li>
-        <li>le materie che non proseguono non passano: <b>Logistica non c'è al V anno</b> e i suoi argomenti non restano consultabili; gli argomenti delle materie che proseguono restano;</li>
-        <li><b>Modifica</b> nome, anno e materie; <b>Archivia</b> (si può ripristinare) o <b>Elimina</b> la classe: gli studenti restano iscritti all'app.</li></ul>"""),
-    )
-    torre = (
-        passo("Home della Torre", [("30-home-torre", "Avvisi della Torre")], """<p>Gli <b>avvisi</b> portano direttamente alle richieste di accesso, agli imbarchi da confermare, ai passaggi d'anno da approvare e alle segnalazioni da leggere. Per ognuno arriva anche una notifica sul telefono.</p>"""),
-        passo("Accessi e segnalazioni", [("31-accessi", "Richieste di accesso"), ("32-segnalazioni", "Segnalazioni ricevute")], """<p><b>Accessi</b>: richieste in attesa, accessi autorizzati, previsti (si può autorizzare in anticipo un'email), sospesi e rifiutati. Sospendendo un docente si sospendono anche i suoi studenti.</p>
-        <p>Negli autorizzati, <b>Assegna classe</b> (o <b>Cambia classe</b>) inserisce uno studente in una classe o lo sposta, senza codice d'imbarco. Chi non ne ha ancora una ha l'etichetta «Senza classe».</p>
-        <p><b>Segnalazioni</b>: errori e suggerimenti con la scheda o l'esercizio di riferimento; la risposta arriva in due momenti, «presa in carico» e «risolta», ognuno con il suo messaggio e una notifica a chi ha segnalato.</p>"""),
-        passo("Passaggi d'anno e schede", [("33-passaggi", "Approvare un passaggio d'anno"), ("34-strumenti-torre", "Strumenti della Torre su una scheda")], """<p><b>Passaggi d'anno</b>: approva o no le richieste dei Comandanti, con una nota facoltativa.</p>
-        <p>Su ogni scheda, gli <b>Strumenti Torre</b>: riquadri automatici o a griglia, titolo, argomenti collegati, <b>Sostituisci PDF</b> (la scheda resta la stessa, con le sue segnalazioni) ed eliminazione.</p>"""),
-    )
-    consigli = """<div class="faq">
-      <details><summary>Non ricevo le notifiche</summary><p>Profilo → Notifiche deve essere «Attive»; se il telefono le ha bloccate, il pulsante apre le impostazioni del telefono.</p></details>
-      <details><summary>Non vedo un argomento</summary><p>Il docente non l'ha ancora pubblicato per la tua classe, oppure non sei ancora a bordo: controlla in Classi lo stato della richiesta d'imbarco.</p></details>
-      <details><summary>I calcolatori sono spenti</summary><p>Il Comandante li ha spenti per una verifica: si riaccendono da soli all'ora indicata oppure quando li riaccende lui.</p></details>
-      <details><summary>Una scheda salvata sul telefono è sparita</summary><p>Le copie si cancellano quando esci dall'account, quando la scheda non è più disponibile per la tua classe e se per 14 giorni l'app non riesce a collegarsi: basta riscaricarle con la rete.</p></details>
-      <details><summary>Ho cambiato telefono</summary><p>Installa PoliNav e rientra con lo stesso account (Google o email e password): ritrovi classi e piano. Le schede salvate vanno riscaricate.</p></details>
-      <details><summary>Non ho un account Google</summary><p>Usa «Entra con email e password» → Nuovo account: arriva un codice di conferma via email.</p></details>
-      <details><summary>All'avvio non c'è rete</summary><p>L'app resta aperta con il tuo account: le schede salvate si leggono lo stesso. Il resto si aggiorna appena torna la rete.</p></details>
-      <details><summary>L'app non si aggiorna</summary><p>Molti aggiornamenti arrivano da soli all'apertura dell'app; quelli più grandi passano dal Play Store (Gestisci app e dispositivo → Aggiornamenti disponibili).</p></details>
-    </div>"""
-    corpo = f"""{intestazione("MANUALE", "Manuale <span>d'uso</span>", "Le funzioni principali dell'app, aggiornate alla versione " + VERSIONE + ". Le schermate usano nomi e dati di esempio.")}
+def p_manuale(pagine, peso):
+    """Il testo sta in manuale.py, comune alla pagina e al PDF; `pagine` e `peso` sono quelli del PDF appena fatto."""
+    mega = f"{peso / 1e6:.1f}".replace(".", ",")
+    caps = manuale.capitoli(EMAIL)
+    voci = "".join(f'<a href="#{a}">{t}</a>' for a, t, _, _ in caps) + '<a href="#consigli">Problemi frequenti</a><a href="#funzioni">Tutte le funzioni A–Z</a>'
+    testo = "".join(f'''<h2 class="capitolo" id="{a}">{t}</h2>
+  <p class="intro">{html.escape(intro)}</p>{"".join(passo(s, figure, corpo, b) for b, s, figure, corpo in passi)}''' for a, t, intro, passi in caps)
+    faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(r)}</p></details>" for q, r in manuale.FAQ)
+    righe = "".join(f'<tr><td><a href="#{a}">{html.escape(f)}</a></td><td>{html.escape(d)}</td><td>{c}</td></tr>' for f, d, c, a in manuale.FUNZIONI)
+    corpo = f"""{intestazione("MANUALE", "Manuale <span>d'uso</span>", "Tutte le funzioni dell'app, aggiornate alla versione " + manuale.VERSIONE_APP + ". Le schermate usano nomi e dati inventati.")}
 <main id="contenuto">
 <div class="wrap manuale">
+  <section class="scarica">
+    <div><h2>Il manuale in PDF</h2><p>Lo stesso testo, da tenere sul telefono o da stampare: {pagine} pagine A4, {mega} MB. Aggiornato il {AGGIORNATO}, insieme a questa pagina.</p></div>
+    <a class="pulsante arancio" href="/{manuale.NOME_PDF}" download>Scarica il PDF</a>
+  </section>
   <nav class="indice" aria-label="Indice del manuale">{voci}</nav>
-  <h2 class="capitolo" id="primi-passi">Primi passi</h2>{"".join(primi)}
-  <h2 class="capitolo" id="cadetto">Per i Cadetti (studenti)</h2>{"".join(cadetto)}
-  <h2 class="capitolo" id="comandante">Per i Comandanti (docenti)</h2>{"".join(comandante)}
-  <h2 class="capitolo" id="torre">Per la Torre (amministrazione)</h2>{"".join(torre)}
-  <h2 class="capitolo" id="consigli">Consigli e problemi frequenti</h2>{consigli}
+  {testo}
+  <h2 class="capitolo" id="consigli">Problemi frequenti</h2><div class="faq">{faq}</div>
+  <h2 class="capitolo" id="funzioni">Tutte le funzioni, dalla A alla Z</h2>
+  <p class="intro">Tocca una funzione per leggere come si usa. La Torre può fare anche ciò che è segnato «Comandante».</p>
+  <div class="tabella-funzioni"><table><thead><tr><th>Funzione</th><th>Dove</th><th>Chi</th></tr></thead><tbody>{righe}</tbody></table></div>
   <p class="piccolo">Non trovi una risposta? Scrivi a <a href="mailto:{EMAIL}">{EMAIL}</a> oppure usa Profilo → Suggerimenti per l'app.</p>
 </div>
 </main>"""
     return pagina("manuale.html", "Manuale d'uso dell'app PoliNav",
-                  "Come si usa l'app PoliNav: accesso, piani, schede e schede salvate, esercizi guidati, calcolatori e carico e centraggio, glossario, ricerca, classi, passaggio d'anno, accessi e segnalazioni.",
+                  "Tutte le funzioni dell'app PoliNav, con le schermate e il PDF da scaricare: accesso, schede, video, esercizi guidati, calcolatori, formulario, classi, passaggio d'anno e segnalazioni.",
                   corpo, "/manuale")
 
 
@@ -895,7 +820,7 @@ if __name__ == "__main__":
     scrivi("rotta.html", p_rotta())
     scrivi("docenti.html", p_docenti())
     scrivi("domande.html", p_domande())
-    scrivi("manuale.html", p_manuale())
+    scrivi("manuale.html", p_manuale(*manuale.crea_pdf(OUT, AGGIORNATO, EMAIL)))
     scrivi("note-legali.html", p_note_legali())
     scrivi("404.html", p_404())
     urls = ["/", "/app", "/argomenti", "/video", "/rotta", "/docenti", "/manuale", "/domande", "/privacy", "/termini", "/elimina-account", "/note-legali"]

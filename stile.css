@@ -286,3 +286,17 @@ main.senza-padding{padding:0}
 .nellapp p{margin:0}
 .convideo{white-space:nowrap;margin-left:8px;padding:1px 9px;border-radius:999px;background:#fff3e4;color:#a95300;font-size:14px;font-weight:600;text-decoration:none}
 @media (max-width:820px){.evidenza,.nellapp{grid-template-columns:1fr}}
+.manuale .intro{margin:0 0 4px;color:var(--grigio)}
+.scarica{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:12px;padding:18px 24px;margin:0 0 22px}
+.scarica h2{margin:0 0 4px;font-family:var(--titoli);font-weight:700;font-size:26px;color:var(--arancio)}
+.scarica p{margin:0}
+.passo table{width:100%;border-collapse:collapse;margin:0 0 12px}
+.passo th,.passo td{padding:6px 0;border-bottom:1px solid var(--bordo);text-align:left;vertical-align:top}
+.passo th{width:34%;padding-right:14px;color:var(--navy)}
+.tabella-funzioni{overflow-x:auto;margin:12px 0 18px;background:#fff;border:1px solid var(--bordo);border-radius:12px}
+.tabella-funzioni table{width:100%;border-collapse:collapse}
+.tabella-funzioni th{padding:9px 14px;background:var(--navy);color:#fff;font-family:var(--titoli);font-weight:600;font-size:18px;text-align:left}
+.tabella-funzioni td{padding:7px 14px;border-top:1px solid var(--bordo)}
+.tabella-funzioni tr:nth-child(even) td{background:#f6f8fc}
+.passo,.manuale .capitolo{scroll-margin-top:14px}
+@media (max-width:820px){.scarica{grid-template-columns:1fr}.scarica .pulsante{justify-self:start}.tabella-funzioni th,.tabella-funzioni td{padding:7px 9px;font-size:15px}}

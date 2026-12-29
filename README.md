@@ -12,11 +12,12 @@ Il codice dell'app è in un repository separato e privato.
 | `/video` | `video.html` | I video pubblici: file leggeri in `video/` (mp4, copertina jpg, sottotitoli vtt) |
 | `/rotta` | `rotta.html` | Versioni fatte, prossime tappe, diario di bordo |
 | `/docenti` | `docenti.html` | Come funzionano classi e codice d'imbarco |
+| `/manuale`, `/manuale-polinav.pdf` | `manuale.html`, `manuale-polinav.pdf` | Manuale d'uso: la pagina e il PDF nascono insieme dallo stesso testo |
 | `/domande` | `domande.html` | Domande frequenti |
 | `/privacy`, `/termini`, `/elimina-account` | pagine di rimando | rimandano ai testi ufficiali sul server dell'app (non generate) |
 
 ## Come si aggiornano
-Le sei pagine principali, `404.html`, `sitemap.xml` e `robots.txt` sono generate da
+Le pagine principali, il manuale in PDF, `404.html`, `sitemap.xml` e `robots.txt` sono generate da
 `strumenti/genera_sito.py` (Python 3). Si modificano i dati in cima al file e si rilancia:
 
     python3 strumenti/genera_sito.py .
@@ -29,7 +30,12 @@ Le sei pagine principali, `404.html`, `sitemap.xml` e `robots.txt` sono generate
   `python3 strumenti/prepara_video.py CARTELLA_MONTAGGI .` (serve ffmpeg). Il repository è pubblico: qui vanno **solo** i video
   da assaggio; gli altri stanno nell'archivio dell'app.
 
+- **Manuale**: tutto il testo sta in `strumenti/manuale.py` (capitoli, problemi frequenti, tabella delle funzioni, `VERSIONE_APP`).
+  `genera_sito.py` rifà insieme la pagina e il PDF: non si può pubblicare l'una senza l'altro. Serve
+  `pip install playwright pypdf` con Chromium. Le schermate (`img/manuale`) si rifanno con `tools/e2e/cattura_manuale.py`
+  del repository dell'app, sempre con nomi e dati inventati.
+
 Il sito non usa cookie, servizi esterni né moduli: solo pagine statiche, nei limiti di GitHub Pages
 (sito ≤ 1 GB, file ≤ 100 MB, niente dati riservati: il repository è pubblico).
 
-Caratteri: Barlow Condensed (SIL Open Font License, vedi fonts/OFL.txt).
+Caratteri: Barlow Condensed (SIL Open Font License, vedi fonts/OFL.txt); nel PDF anche Open Sans (stessa licenza, vedi strumenti/fonts).

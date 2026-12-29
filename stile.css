@@ -300,3 +300,12 @@ main.senza-padding{padding:0}
 .tabella-funzioni tr:nth-child(even) td{background:#f6f8fc}
 .passo,.manuale .capitolo{scroll-margin-top:14px}
 @media (max-width:820px){.scarica{grid-template-columns:1fr}.scarica .pulsante{justify-self:start}.tabella-funzioni th,.tabella-funzioni td{padding:7px 9px;font-size:15px}}
+/* PoliNav dal computer (dal 29/12/2026) */
+.testata nav a.entra{padding:2px 14px;border-radius:999px;background:var(--arancio);color:#fff;opacity:1}
+.testata nav a.entra:hover{background:#d9761a;color:#fff}
+.store p b{font:inherit;font-weight:700;color:inherit}
+@media (min-width:821px){.installa .store:nth-child(3){grid-column:1/-1;align-items:center}.installa .store:nth-child(3)>div{flex:1}.passo:has(.larga){grid-template-columns:minmax(0,1fr) 430px}}
+.schermata.larga{width:min(430px,100%)}
+.schermata.larga img{width:100%;border-radius:12px}
+.intesta+main .scarica .pulsante{white-space:nowrap}
+@media (max-width:820px){.schermata.larga,.schermata.larga img{width:100%}}

@@ -13,6 +13,7 @@ Il codice dell'app è in un repository separato e privato.
 | `/rotta` | `rotta.html` | Versioni fatte, prossime tappe, diario di bordo |
 | `/docenti` | `docenti.html` | Come funzionano classi e codice d'imbarco |
 | `/manuale`, `/manuale-polinav.pdf` | `manuale.html`, `manuale-polinav.pdf` | Manuale d'uso: la pagina e il PDF nascono insieme dallo stesso testo |
+| `/pc` | `pc.html` | L'indirizzo da dare per usare PoliNav dal computer: dal PC porta subito al server dell'app (`WEB_URL`), dal telefono spiega l'app |
 | `/domande` | `domande.html` | Domande frequenti |
 | `/privacy`, `/termini`, `/elimina-account` | pagine di rimando | rimandano ai testi ufficiali sul server dell'app (non generate) |
 

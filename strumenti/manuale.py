@@ -17,8 +17,13 @@ import os
 import re
 import tempfile
 
-VERSIONE_APP = "0.4.19"          # ultima versione arrivata ai telefoni
+VERSIONE_APP = "0.4.21"          # ultima versione pubblicata
 NOME_PDF = "manuale-polinav.pdf"
+
+
+def larga(figura):
+    """Le schermate del computer (4x-pc-…) sono orizzontali."""
+    return "-pc-" in figura
 
 
 def capitoli(email):
@@ -38,6 +43,7 @@ def capitoli(email):
         <ol><li>Chiedi al tuo docente (o scrivi a <a href="mailto:{email}">{email}</a>) di essere aggiunto ai tester, indicando l'account Google del telefono.</li>
         <li>Apri dal telefono il link d'invito che ricevi e tocca <b>Diventa un tester</b>.</li>
         <li>Installa PoliNav dal Play Store, con lo stesso account Google.</li></ol>
+        <p>Sul <b>computer</b> non c'è niente da scaricare: apri <b>polinav.it/pc</b> con Chrome o Edge. È spiegato in <a href="#apri-pc">Dal computer</a>.</p>
         <p class="piccolo">Se il Play Store dice «Elemento non trovato», di solito il telefono usa un account Google diverso da quello comunicato: controlla l'immagine del profilo in alto a destra nel Play Store.</p>"""),
         ("entrare", "Entrare", [("01-accesso", "La schermata di accesso"), ("01b-accesso-email", "Email e password")], """<ul>
         <li><b>Decolla con Google</b>: con l'account Google del telefono, anche quello d'istituto;</li>
@@ -65,7 +71,8 @@ def capitoli(email):
         <li><b>Versione completa</b>, con il lucchetto: serve il piano Completo.</li></ul>
         <p>In fondo all'anno si trovano i <b>Problemi completi e verifiche</b>, che uniscono più argomenti.</p>"""),
         ("cerca", "Cercare", [("13-cerca", "I risultati, divisi per tipo")], """<p>Scrivi una parola o una sigla: <b>Cerca</b> trova insieme sigle, sezioni del formulario, calcolatori, argomenti e schede.</p>
-        <p>La ricerca guarda anche dentro il testo delle schede: accanto al risultato c'è il numero di pagina, e la scheda si apre proprio lì.</p>"""),
+        <p>La ricerca guarda anche dentro il testo delle schede: accanto al risultato c'è il numero di pagina, e la scheda si apre proprio lì.</p>
+        <p>Se compare <b>Aggiorna la ricerca</b> (solo per la Torre), qualche PDF è cambiato e il suo testo va riletto: basta un tocco.</p>"""),
         ("argomento", "Dentro un argomento", [("04-argomento", "Teoria, esercitazioni ed esercizi guidati")], """<ul>
         <li><b>Teoria</b>: le schede PoliNav;</li>
         <li><b>Esercitazioni scritte</b>: fogli con esercizi svolti e, sotto, gli <b>esercizi guidati con l'Autopilota</b>. In Logistica la sezione si chiama <b>Attività pratiche</b>;</li>
@@ -81,7 +88,7 @@ def capitoli(email):
         <ul><li>il pulsante dei <b>sottotitoli</b> li accende e li spegne;</li>
         <li><b>Ruota</b> mostra il video in orizzontale; la <b>X</b> riporta alla scheda;</li>
         <li>alla fine scegli <b>Prova l'esercizio</b>, <b>Torna alla scheda</b> o <b>Rivedi il video</b>.</li></ul>
-        <p>Serve la rete: i video non si salvano sul telefono. Per ora si vedono su Android. Alcuni sono aperti a tutti, altri a chi ha il piano Scuola o Completo.</p>"""),
+        <p>Serve la rete: i video non si salvano sul telefono. Per ora si vedono su Android e dal computer. Alcuni sono aperti a tutti, altri a chi ha il piano Scuola o Completo.</p>"""),
         ("salvate", "Leggere senza rete", [("18-salvate", "Le schede salvate")], """<p>Nella scheda tocca <b>Salva per leggerla senza rete</b>: resta sul telefono e si apre anche in volo o senza campo.</p>
         <p>Da <b>Home → Schede salvate</b> vedi l'elenco con lo spazio occupato, le apri e le togli una alla volta oppure tutte.</p>
         <ul><li>Se il docente cambia una scheda, la copia è segnata <b>Da aggiornare</b>;</li>
@@ -125,6 +132,7 @@ def capitoli(email):
         <li><b>Piano</b>: quale hai e fino a quando;</li>
         <li><b>Lingua</b>: quella del telefono, italiano o inglese. Schede ed esercizi restano in italiano;</li>
         <li><b>Notifiche</b>: attive o spente. Se le ha bloccate il telefono, un pulsante apre le sue impostazioni;</li>
+        <li><b>PoliNav sul computer</b>: il link da aprire con Chrome o Edge, e <b>Invia il link</b> per mandartelo. Compare quando il tuo account può entrare dal computer;</li>
         <li><b>Segnalazioni</b>: suggerimenti per l'app e le mie segnalazioni;</li>
         <li><b>Informazioni</b>: versione, informativa privacy e condizioni d'uso;</li>
         <li><b>Atterra ed esci</b>: chiude la sessione e cancella le schede salvate sul telefono;</li>
@@ -154,7 +162,7 @@ def capitoli(email):
     ]
     torre = [
         ("home-torre", "Home e avvisi", [("30-home-torre", "La Home della Torre")], """<p>Gli <b>avvisi</b> portano direttamente a ciò che aspetta una decisione: richieste di accesso, imbarchi da confermare, passaggi d'anno, segnalazioni da leggere. Nuove richieste di accesso, passaggi d'anno e segnalazioni arrivano anche come notifica.</p>
-        <p>Nel <b>Profilo</b> la Torre ha in più: Accessi, Video nelle schede, Fine della prova e Segnalazioni ricevute.</p>"""),
+        <p>Nel <b>Profilo</b> la Torre ha in più: Accessi, Video nelle schede, Fine della prova, chi può entrare dal computer e Segnalazioni ricevute.</p>"""),
         ("accessi", "Accessi", [("31-accessi", "Le richieste di accesso")], """<p>Per ogni richiesta: <b>Autorizza</b>, scegliendo il ruolo (Cadetto o Comandante) e la classe, oppure <b>Rifiuta</b>. <b>Autorizza tutti come Cadetti</b> chiude l'elenco in due tocchi. I filtri:</p>
         <ul><li><b>In attesa</b> e <b>Istituto</b>: chi è entrato con l'account della scuola e aspetta il piano Scuola;</li>
         <li><b>Autorizzati</b>: con <b>Assegna classe</b> o <b>Cambia classe</b> si inserisce o si sposta uno studente senza codice; chi non ne ha una è segnato «Senza classe»;</li>
@@ -164,7 +172,7 @@ def capitoli(email):
         <p>Con <b>Accesso libero</b> acceso, chi entra è subito Cadetto con il piano Base, senza aspettare.</p>
         <p>In <b>Classi → Docenti abilitati</b> si aggiungono o si tolgono i Comandanti con la loro email.</p>"""),
         ("caricare", "Caricare e sistemare le schede", [("37-argomento-torre", "L'argomento visto dalla Torre"), ("34-strumenti-torre", "Gli strumenti su una scheda")], """<p>In ogni argomento <b>Carica PDF</b> aggiunge una scheda alla sezione. L'interruttore <b>Versione completa</b> decide se l'argomento è libero o riservato al piano Completo.</p>
-        <p>Dentro una scheda, l'icona in alto a destra apre gli <b>Strumenti Torre</b>:</p>
+        <p>Dentro una scheda, l'icona in alto a destra apre gli <b>Strumenti Torre</b> (dal computer c'è il pulsante con la scritta):</p>
         <ul><li><b>Riquadri</b>: trovati da soli o a griglia;</li>
         <li><b>Titolo</b> e <b>Argomenti collegati</b>;</li>
         <li><b>Sostituisci PDF</b>: la scheda resta la stessa, con posizione e segnalazioni;</li>
@@ -173,10 +181,30 @@ def capitoli(email):
         <p><b>Profilo → Video nelle schede</b>: per i video di assaggio e per quelli riservati si sceglie chi li vede (solo la Torre, anche i Comandanti, anche chi ha il piano Scuola o Completo, tutti) e si controlla quali sono caricati.</p>"""),
         ("ricevute", "Segnalazioni e passaggi d'anno", [("32-segnalazioni", "Le segnalazioni ricevute"), ("33-passaggi", "Un passaggio da approvare")], """<p><b>Segnalazioni ricevute</b>: ognuna porta alla scheda o all'esercizio di cui parla. Si risponde due volte, con <b>Presa in carico</b> e con <b>Risolta</b>: chi ha segnalato riceve il messaggio come notifica, oppure via email se non ha le notifiche attive.</p>
         <p><b>Passaggi d'anno</b>: la Torre approva o no le richieste dei Comandanti, con una nota facoltativa. La Torre può anche fare un passaggio direttamente dalla pagina della classe.</p>"""),
+        ("chi-pc", "Chi può entrare dal computer", [], """<p>In <b>Profilo → PoliNav sul computer</b> la Torre sceglie: <b>Solo la Torre</b>, <b>Anche i Comandanti</b> o <b>Tutti gli utenti</b>. La scelta vale subito, anche per chi è già entrato: alla riapertura chi non può più resta fuori. Sul telefono non cambia nulla.</p>
+        <p>Chi può entrare trova il link nel suo Profilo sul telefono e nell'email di accesso autorizzato.</p>"""),
         ("fine-prova", "Fine della prova", [], """<p><b>Profilo → Fine della prova</b> chiude il periodo di test dell'app. La Torre sceglie quali docenti restano Comandanti e quali accessi concessi per la prova togliere. Classi, iscrizioni e segnalazioni restano. Per sicurezza bisogna scrivere la frase di conferma.</p>"""),
+    ]
+    computer = [
+        ("apri-pc", "Aprire PoliNav dal browser", [("40-pc-accesso", "L'accesso dal computer")], """<ol><li>Con <b>Chrome</b> o <b>Edge</b> apri <a href="/pc">polinav.it/pc</a>. Non c'è niente da scaricare.</li>
+        <li>Entra con lo <b>stesso account del telefono</b>: <b>Accedi con Google</b> oppure <b>Entra con email e password</b>.</li>
+        <li>Se il computer è tuo, spunta <b>Resta collegato su questo computer</b>. Su un PC della scuola lasciala vuota: chiudendo il browser esci dall'account.</li></ol>
+        <p>Chi sul telefono usa «Accedi con Apple» dal computer entra con email e password: con <b>Password dimenticata?</b> se ne sceglie una.</p>
+        <p class="piccolo">L'accesso dal computer è in prova e si apre un po' alla volta, prima ai docenti. Se il tuo account non può ancora entrare, PoliNav te lo dice.</p>"""),
+        ("installa-pc", "Installarla con la sua icona", [("43-pc-installa", "Il pulsante nel Profilo")], """<p>In <b>Profilo → PoliNav sul computer</b> tocca <b>Installa su questo computer</b> e conferma nel browser. PoliNav avrà la sua icona e la sua finestra, e si aggiornerà da sola.</p>
+        <p>Se il pulsante non c'è, usa il menu del browser:</p>
+        <ul><li><b>Chrome</b>: i tre puntini in alto a destra → <b>Trasmetti, salva e condividi</b> → <b>Installa questa pagina come app</b>;</li>
+        <li><b>Edge</b>: i tre puntini in alto a destra → <b>App</b> → <b>Installa il sito come un'app</b>.</li></ul>
+        <p>Per toglierla: apri PoliNav dalla sua icona, poi i tre puntini → <b>Disinstalla</b>.</p>"""),
+        ("usare-pc", "Che cosa cambia rispetto al telefono", [("42-pc-scheda", "Una scheda sullo schermo grande"), ("44-pc-strumenti-torre", "Gli Strumenti Torre dal computer")], """<p>Le funzioni sono le stesse, anche per Comandanti e Torre. Con una pagina ingrandita:</p>
+        <ul><li><b>frecce</b> della tastiera: pagina prima e dopo;</li>
+        <li><b>rotella</b> del mouse, oppure <b>+</b> e <b>−</b>: zoom;</li>
+        <li><b>0</b>: torna alla misura intera; <b>Esc</b>: chiude.</li></ul>
+        <p>Tre cose restano sul telefono: salvare le schede per leggerle senza rete, ricevere le notifiche e girare lo schermo. Dal computer serve sempre la rete.</p>"""),
     ]
     return [
         ("primi-passi", "Primi passi", "Dall'installazione al primo imbarco.", primi),
+        ("computer", "Dal computer", "La stessa app sullo schermo grande, con Chrome o Edge.", computer),
         ("cadetto", "Per i Cadetti (studenti)", "Studiare, guardare, allenarsi, calcolare. Vale anche per i docenti.", cadetto),
         ("comandante", "Per i Comandanti (docenti)", "Le funzioni in più per chi gestisce le classi.", comandante),
         ("torre", "Per la Torre (amministrazione)", "Accessi, contenuti e segnalazioni.", torre),
@@ -186,7 +214,9 @@ def capitoli(email):
 FAQ = [
     ("Non ricevo le notifiche", "In Profilo → Notifiche deve essere scelto «Attive»; se le ha bloccate il telefono, il pulsante apre le sue impostazioni."),
     ("Non vedo un argomento", "Il docente non l'ha ancora pubblicato per la tua classe, oppure non sei ancora a bordo: controlla in Classi lo stato della richiesta d'imbarco."),
-    ("Non vedo i video", "Per ora i video si vedono solo su Android, con l'app aggiornata e con la rete. Alcuni sono riservati a chi ha il piano Scuola o Completo."),
+    ("Non vedo i video", "Per ora i video si vedono su Android, con l'app aggiornata, e dal computer. Serve la rete. Alcuni sono riservati a chi ha il piano Scuola o Completo."),
+    ("Dal computer non riesco a entrare", "Se leggi che la versione per PC è in prova, il tuo account non è ancora abilitato: usa l'app sul telefono. Se non funziona l'accesso con Google, entra con email e password."),
+    ("Uso un computer della scuola", "Lascia vuota la casella «Resta collegato su questo computer»: chiudendo il browser esci. Se l'avevi spuntata, usa Profilo → Atterra ed esci."),
     ("I calcolatori sono spenti", "Li ha spenti il Comandante per una verifica: si riaccendono all'ora indicata oppure quando li riaccende lui."),
     ("Una scheda salvata sul telefono è sparita", "Le copie si cancellano quando esci dall'account, quando la scheda non è più disponibile per te e se per 14 giorni l'app non riesce a collegarsi: basta riscaricarle con la rete."),
     ("Ho cambiato telefono", "Installa PoliNav e rientra con lo stesso account (Google, Apple o email e password): ritrovi classi e piano. Le schede salvate vanno riscaricate."),
@@ -201,6 +231,7 @@ FUNZIONI = [   # (funzione, dove, chi, ancora)
     ("Accesso con Google, Apple, email", "Schermata iniziale", C, "entrare"),
     ("Accessi: autorizzare, rifiutare, sospendere", "Profilo → Accessi", T, "accessi"),
     ("Accesso libero", "Profilo → Accessi", T, "accessi"),
+    ("Aggiorna la ricerca", "Cerca", T, "cerca"),
     ("Alfabeto fonetico ICAO", "Cassetta", C, "cassetta"),
     ("Archiviare o eliminare una classe", "Classi → classe", D, "anno"),
     ("Argomenti pubblicati", "Classi → classe", D, "pubblicare"),
@@ -212,6 +243,9 @@ FUNZIONI = [   # (funzione, dove, chi, ancora)
     ("Cerca", "Home", C, "cerca"),
     ("Codice d'imbarco: usarlo", "Primo accesso o Classi", "Cadetto", "imbarco"),
     ("Codice d'imbarco: cambiarlo", "Classi → classe", D, "classe"),
+    ("Computer: aprire PoliNav", "polinav.it/pc", C, "apri-pc"),
+    ("Computer: chi può entrare", "Profilo → PoliNav sul computer", T, "chi-pc"),
+    ("Computer: installare l'icona", "Profilo → PoliNav sul computer", C, "installa-pc"),
     ("Condividere una classe", "Classi → classe", D, "condividere"),
     ("Conversioni", "Cassetta", C, "cassetta"),
     ("Creare una classe", "Classi → Nuova", D, "classi"),
@@ -292,6 +326,9 @@ h3{margin:0 0 1.5mm;font:700 17pt/1.15 "Barlow Condensed";color:var(--navy);brea
 .passo.tre .figure{justify-content:space-between;margin-top:4mm}
 figure{margin:0;width:41mm}
 .tre figure{width:50mm}
+figure.larga{width:76mm}
+.tre figure.larga{width:86mm}
+figure.larga img{border-radius:2.4mm}
 figure img{display:block;width:100%;border:1.1mm solid #141a26;border-radius:4.4mm}
 figcaption{margin-top:1.2mm;font-size:8.6pt;line-height:1.3;text-align:center;color:var(--grigio)}
 .piccolo{font-size:9.6pt;color:var(--grigio)}
@@ -310,7 +347,7 @@ table{width:100%;border-collapse:collapse}
 .funzioni tr:nth-child(even) td{background:#f3f6fb}
 .funzioni td:last-child,.funzioni th:last-child{text-align:right;font-weight:700;color:var(--navy)}
 .funzioni th:last-child{color:#fff}
-.faq{break-inside:avoid;padding:2.1mm 0;border-bottom:.3mm solid var(--bordo)}
+.faq{break-inside:avoid;font-size:10.4pt;line-height:1.42;padding:1.5mm 0;border-bottom:.3mm solid var(--bordo)}
 .faq b{display:block;color:var(--navy)}
 .nota{margin-top:6mm;padding:4mm 5mm;border:.3mm solid var(--bordo);border-left:1.6mm solid var(--arancio);border-radius:2mm;font-size:9.8pt;break-inside:avoid}
 """
@@ -332,9 +369,9 @@ def _pagina_pdf(radice, aggiornato, email, pagine):
     for a, t, intro, passi in caps:
         corpo += f'<section class="capitolo"><div class="fascia" id="{a}"><h2>{html.escape(t)}</h2><p>{html.escape(intro)}</p></div>'
         for b, s, figure, testo in passi:
-            cls = {0: "solo", 1: "una", 2: "due", 3: "tre"}[len(figure)]
-            figs = "".join(f'<figure><img src="{img(f)}" alt="{html.escape(d)}"><figcaption>{html.escape(d)}</figcaption></figure>' for f, d in figure)
-            corpo += f'<section class="passo {cls}" id="{b}"><div><h3>{html.escape(s)}</h3>{testo}</div>' + (f'<div class="figure">{figs}</div>' if figs else "") + "</section>"
+            cls = "tre" if len(figure) > 1 and larga(figure[0][0]) else {0: "solo", 1: "una", 2: "due", 3: "tre"}[len(figure)]
+            figs = "".join(f'<figure{" class=larga" if larga(f) else ""}><img src="{img(f)}" alt="{html.escape(d)}"><figcaption>{html.escape(d)}</figcaption></figure>' for f, d in figure)
+            corpo += f'<section class="passo {cls}" id="{b}"><div><h3>{html.escape(s)}</h3>{testo.replace(chr(34) + "/pc", chr(34) + "https://polinav.it/pc")}</div>' + (f'<div class="figure">{figs}</div>' if figs else "") + "</section>"
         corpo += "</section>"
     faq = "".join(f'<div class="faq"><b>{html.escape(q)}</b>{html.escape(r)}</div>' for q, r in FAQ)
     righe = "".join(f'<tr><td>{html.escape(f)}</td><td>{html.escape(d)}</td><td>{c}</td><td><a href="#{a}">{n(a)}</a></td></tr>' for f, d, c, a in FUNZIONI)
@@ -350,8 +387,7 @@ def _pagina_pdf(radice, aggiornato, email, pagine):
 <section><h2>Indice</h2><p class="piccolo" style="margin:0 0 5mm">Le voci si possono toccare. Le schermate usano nomi e dati inventati.</p><ul class="indice">{indice}</ul>
 <div class="nota">Questo manuale si aggiorna insieme al sito: l'ultima versione è sempre su <a href="https://polinav.it/manuale">polinav.it/manuale</a>. Su iPhone e iPad l'aspetto può cambiare un po'.<br><b>PoliNav è uno strumento didattico</b>: non usarlo per pianificare o condurre voli reali. Fanno fede AIP, manuali di volo e strumenti approvati.</div></section>
 {corpo}
-<section class="capitolo"><div class="fascia" id="consigli"><h2>Problemi frequenti</h2></div>{faq}
-<div class="nota">Non trovi una risposta? Scrivi a <a href="mailto:{email}">{email}</a> oppure usa Profilo → Suggerimenti per l'app.</div></section>
+<section class="capitolo"><div class="fascia" id="consigli"><h2>Problemi frequenti</h2><p>Non trovi una risposta? Scrivi a {email} oppure usa Profilo → Suggerimenti per l'app.</p></div>{faq}</section>
 <section class="capitolo"><div class="fascia" id="funzioni"><h2>Tutte le funzioni, dalla A alla Z</h2><p>Dove si trovano, chi le può usare e a che pagina sono spiegate.</p></div>
 <table class="funzioni"><thead><tr><th>Funzione</th><th>Dove</th><th>Chi</th><th>Pag.</th></tr></thead><tbody>{righe}</tbody></table>
 <p class="piccolo" style="margin-top:3mm">Il Comandante può fare anche tutto ciò che è segnato «Tutti»; la Torre può fare anche ciò che è segnato «Comandante».</p>

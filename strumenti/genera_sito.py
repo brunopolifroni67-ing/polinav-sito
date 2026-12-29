@@ -16,7 +16,7 @@ import html
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 
 # ---------------------------------------------------------------- impostazioni
-AGGIORNATO = "28 dicembre 2026"
+AGGIORNATO = "29 dicembre 2026"
 VERSIONE = "0.4"
 PLAY_URL = None  # es. "https://play.google.com/store/apps/details?id=it.polinav.app"
 EMAIL = "info@polinav.it"
@@ -25,7 +25,7 @@ EMAIL = "info@polinav.it"
 NUMERI = {
     "schede": 148, "pagine": 447, "riquadri": "circa 2.200",
     "fogli": 72, "esercizi": "oltre 200",
-    "guidati": 157, "guidati_ok": 157, "guidati_rev": 0,   # esercizi guidati: in tutto, approvati, in revisione
+    "guidati": 177, "guidati_ok": 177, "guidati_rev": 0,   # esercizi guidati: in tutto, approvati, in revisione
 }
 
 NAV = [
@@ -58,6 +58,17 @@ VIDEO = [
         ("III.11", "02", "Tre velocità per un solo aereo", "2:19", "iii11-02", "IAS, CAS e TAS: la lancetta è una, le velocità sono tre.", True),
         ("III.11", "03", "Il triangolo del vento, freccia per freccia", "2:32", "iii11-03", "Prua e velocità al suolo con matita, righello e compasso.", True),
         ("III.11 e NAV.III.00.03", "04", "Il regolo CR-3 in tre minuti", "2:33", "iii11-04", "Lo stesso volo del video precedente, risolto con il regolo circolare.", True),
+    ]),
+    ("Navigazione tattica", [
+        ("IV.09", "01", "Come ti vede il radar: il moto relativo", "1:59", "iv09-01", "Rotta relativa e velocità relativa.", False),
+        ("IV.09", "02", "Se il rilevamento non cambia, vi incontrate", "1:54", "iv09-02", "Tre aerei, tre rilevamenti.", False),
+        ("IV.09", "03", "L'intercetto, freccia per freccia", "2:06", "iv09-03", "Rotta di intercettazione e ora di incontro.", False),
+        ("IV.09", "04", "Intercettare con il vento", "2:06", "iv09-04", "Prima il vento, poi il compasso.", False),
+        ("IV.09", "05", "Andata e ritorno: il vento non rende mai tutto", "1:59", "iv09-05", "Con il vento il volo completo dura sempre di più.", False),
+        ("IV.09", "06", "Fin dove posso arrivare? ROA e PNR", "1:54", "iv09-06", "Raggio d'azione e punto di non ritorno.", False),
+        ("IV.09", "07", "Quando la base si muove", "1:55", "iv09-07", "Tornare su una nave che intanto è andata avanti.", False),
+        ("IV.09", "08", "Avanti o indietro? Il punto critico", "1:55", "iv09-08", "Il punto da cui i due aeroporti distano lo stesso tempo.", False),
+        ("IV.09", "09", "Cercare in mare: il quadrato crescente", "2:18", "iv09-09", "Strisce che si toccano, tratti che si allungano.", False),
     ]),
 ]
 
@@ -467,6 +478,7 @@ def p_app():
     <div>
       {riquadro("1. Versione attuale: " + VERSIONE, f'''<p>La versione 0.4 è su Google Play (test chiuso) dal 16 dicembre 2026 e si aggiorna da sola. Contiene:</p>
         <ul>
+          <li><b>Video nelle schede</b>: brevi video animati che si aprono alla pagina giusta, con sottotitoli e l'esercizio finale da provare con l'Autopilota (per ora su Android);</li>
           <li><b>Notifiche sul telefono</b>: richieste di accesso, segnalazioni prese in carico e risolte, passaggi d'anno;</li>
           <li><b>Calcolatori</b> nella Cassetta, con «Mostra i passaggi»: coordinate, lossodromia (lunghe distanze su sfera ed ellissoide di Hayford), <b>latitudini crescenti</b> (gli stessi numeri delle tavole XI e XII del formulario), ortodromia (sfera ed ellissoide WGS-84), vento, salita e discesa, velocità, altimetria, orari, carburante e PNR, <b>carico e centraggio</b> con il diagramma dell'inviluppo, conversioni; il docente può spegnerli durante le verifiche;</li>
           <li><b>Formulario di navigazione</b> nella Cassetta, per argomento, collegato ai calcolatori;</li>
@@ -514,9 +526,13 @@ def p_app():
 
 
 def video_di(sigla, anno, n):
-    """Rimando ai video pubblici di un argomento, nella tabella degli argomenti."""
-    k = [v for _, g in VIDEO for v in g if v[6] and sigla == "NAV" and v[0].split(" ")[0] == f"{anno}.{n}"]
-    return f' <a class="convideo" href="/video#{k[0][4]}">▶ {len(k)} video</a>' if k else ""
+    """Video di un argomento, nella tabella degli argomenti: con il rimando se sono pubblici, altrimenti «nell'app»."""
+    k = [v for _, g in VIDEO for v in g if sigla == "NAV" and v[0].split(" ")[0] == f"{anno}.{n}"]
+    if not k:
+        return ""
+    if k[0][6]:
+        return f' <a class="convideo" href="/video#{k[0][4]}">▶ {len(k)} video</a>'
+    return f' <span class="convideo">▶ {len(k)} video nell\'app</span>'
 
 
 def p_argomenti():
@@ -581,6 +597,8 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("29 dicembre 2026", "Nove nuovi video animati nell'app, dentro la scheda IV.09: moto relativo, intercetti con e senza vento, raggio d'azione e punto di non ritorno, base mobile, punto critico e ricerca in mare a quadrato crescente. Con loro nove esercizi guidati: ora sono 177."),
+        ("28 dicembre 2026", "Aggiornamenti al volo 0.4.18 e 0.4.19: i video si aprono direttamente dalle schede, alla pagina giusta, e il Programma dice quali argomenti ne hanno. Alla fine di ogni video, «Prova l'esercizio» o «Torna alla scheda»."),
         ("28 dicembre 2026", "Nuova pagina «Video»: i primi quattro video animati di Navigazione del III anno, dedicati a velocità e vento. Due minuti ciascuno, con sottotitoli e un esercizio finale."),
         ("28 dicembre 2026", "Aggiornamento al volo 0.4.17: per la Torre, il pulsante «Assegna classe» accanto a ogni studente già autorizzato."),
         ("28 dicembre 2026", "Nuovi contenuti di Navigazione: al V anno la scheda V.09.02 «Procedure RNAV e RNP» (8 pagine, con Malpensa, Bergamo e Reggio Calabria) e due fogli di esercizi svolti, «Anticipo di virata su waypoint fly-by» e «Rateo di discesa e tempo sul finale RNP». Aggiornate anche V.09 e le schede sulle strip IV.12 e V.12, con la strip arancione dei veicoli sull’area di manovra."),
@@ -653,7 +671,7 @@ def p_domande():
         ("Quanto costa?", "Niente. L'app è gratuita perché è in fase sperimentale, e non contiene pubblicità."),
         ("Chi può usarla?", f"Durante la prova, le classi e i docenti che partecipano alla sperimentazione: ogni nuovo account viene autorizzato dalla Torre. Se sei un docente e vuoi provarla con le tue classi, scrivi a <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
         ("Su quali telefoni funziona?", "Su Android e, in prova con TestFlight, su iPhone e iPad con iOS o iPadOS 16.4 o successivo."),
-        ("Quando sarà su Google Play?", "La prima versione è in revisione su Google Play per il test chiuso. Appena l'app sarà disponibile per tutti, il link e il QR per installarla compariranno su questo sito."),
+        ("Quando sarà su Google Play?", "Su Google Play c'è già, ma in test chiuso: la installa chi è nell'elenco dei tester. Appena l'app sarà disponibile per tutti, il link e il QR per installarla compariranno su questo sito."),
         ("Come si entra?", "Con il proprio account Google, toccando «Decolla con Google» (l'app chiede ogni volta quale account usare), oppure, per chi non ha un account Google, con «Entra con email e password» (su iPhone e iPad anche con «Accedi con Apple»): un codice di conferma arriva via email e la password dimenticata si può recuperare."),
         ("Riceverò email da PoliNav?", f"Solo da <a href=\"mailto:{EMAIL}\">{EMAIL}</a> e solo quando servono: il codice di conferma per chi entra con email e password e il recupero della password dimenticata."),
         ("Che cos'è l'Autopilota?", "È la guida degli esercizi: verifica la risposta, riconosce gli errori più comuni, offre fino a tre indizi e, dopo alcuni tentativi, mostra la soluzione passo passo. Non usa intelligenza artificiale: gli indizi sono scritti e approvati dal docente."),
@@ -849,7 +867,7 @@ def p_video():
   {gruppi}
   <section class="nellapp">
     <div><h2>Il resto è nell'app</h2>
-    <p>Questi video sono un assaggio. Nell'<b>app PoliNav</b> trovi le schede a cui si riferiscono, gli esercizi guidati con l'Autopilota per provare subito e i calcolatori. Gli altri video del III anno, su tempo, atmosfera, quote e rotte, arriveranno lì, accanto alle schede, per chi ha accesso.</p></div>
+    <p>Questi video sono un assaggio. Nell'<b>app PoliNav</b> trovi le schede a cui si riferiscono, gli esercizi guidati con l'Autopilota per provare subito e i calcolatori. Lì, dentro le schede, ci sono già altri {sum(not v[6] for _, g in VIDEO for v in g)} video per chi ha accesso: tempo, atmosfera e quote per il III anno; radar, intercetti, raggio d'azione, punto critico e ricerche in mare per il IV.</p></div>
     <div class="azioni"><a class="pulsante arancio" href="/app">Scopri l'app</a><a class="pulsante chiaro" href="/docenti">Per docenti e classi</a></div>
   </section>
   <p class="piccolo spazio">I video partono solo quando premi il pulsante e stanno su questo sito: niente cookie, niente tracciamento. Testi controllati e approvati da Bruno Polifroni; la voce e il ritratto sono i suoi, riprodotti con strumenti di intelligenza artificiale. Sono materiale didattico: non usarli per la navigazione. Jeppesen e CR-3 sono marchi di Jeppesen; PoliNav non è affiliato a Jeppesen.</p>

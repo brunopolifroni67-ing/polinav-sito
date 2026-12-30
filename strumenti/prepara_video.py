@@ -27,6 +27,9 @@ COPERTINE = {
     "iii10-01": ("III.10", "01", 61), "iii10-02": ("III.10", "02", 45), "iii10-03": ("III.10", "03", 61),
     "iii11-01": ("III.11", "01", 69), "iii11-02": ("III.11", "02", 93),
     "iii11-03": ("III.11", "03", 110), "iii11-04": ("III.11", "04", 72),
+    # IV.04, IV.06, IV.10 e IV.11: solo nell'app, i file non vanno in questo repository (pubblico)
+    "iv04-01": ("IV.04", "01", 62), "iv06-01": ("IV.06", "01", 90),
+    "iv10-01": ("IV.10", "01", 95), "iv11-01": ("IV.11", "01", 73),
     # IV.09: solo nell'app, i file non vanno in questo repository (pubblico)
     "iv09-01": ("IV.09", "01", 62), "iv09-02": ("IV.09", "02", 34), "iv09-03": ("IV.09", "03", 95),
     "iv09-04": ("IV.09", "04", 94), "iv09-05": ("IV.09", "05", 52), "iv09-06": ("IV.09", "06", 87),

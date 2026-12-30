@@ -17,8 +17,8 @@ import os
 import re
 import tempfile
 
-VERSIONE_APP = "0.4.21"          # ultima versione pubblicata
-NOME_PDF = "manuale-polinav.pdf"
+VERSIONE_APP = "0.4.22"          # ultima versione pubblicata
+NOMI_PDF = {"it": "manuale-polinav.pdf", "en": "polinav-manual.pdf"}   # l'inglese nasce dallo stesso testo, tradotto da inglese.py
 
 
 def larga(figura):
@@ -353,7 +353,20 @@ table{width:100%;border-collapse:collapse}
 """
 
 
-def _pagina_pdf(radice, aggiornato, email, pagine):
+def _pagina_pdf(radice, aggiornato, email, pagine, lingua="it"):
+    t = _pagina_pdf_it(radice, aggiornato, email, pagine)
+    if lingua == "it":
+        return t
+    import inglese
+    en = inglese.traduci(t, "manuale in PDF").replace("https://polinav.it/pc", "https://polinav.it/en/pc")
+    for a, b in (("PoliNav · Manuale d’uso dell’app", "PoliNav · App user manual"), (f'"versione {VERSIONE_APP} · ', f'"version {VERSIONE_APP} · '),
+                 (aggiornato, inglese.data(aggiornato)), ("/img/manuale/", "/img/manual-en/")):
+        assert a in en, a
+        en = en.replace(a, b)
+    return en
+
+
+def _pagina_pdf_it(radice, aggiornato, email, pagine):
     """L'HTML del PDF. `pagine`: ancora -> numero di pagina (vuoto al primo giro)."""
     base = "file://" + os.path.abspath(radice)
     n = lambda a: pagine.get(a, "00")
@@ -373,7 +386,7 @@ def _pagina_pdf(radice, aggiornato, email, pagine):
             figs = "".join(f'<figure{" class=larga" if larga(f) else ""}><img src="{img(f)}" alt="{html.escape(d)}"><figcaption>{html.escape(d)}</figcaption></figure>' for f, d in figure)
             corpo += f'<section class="passo {cls}" id="{b}"><div><h3>{html.escape(s)}</h3>{testo.replace(chr(34) + "/pc", chr(34) + "https://polinav.it/pc")}</div>' + (f'<div class="figure">{figs}</div>' if figs else "") + "</section>"
         corpo += "</section>"
-    faq = "".join(f'<div class="faq"><b>{html.escape(q)}</b>{html.escape(r)}</div>' for q, r in FAQ)
+    faq = "".join(f'<div class="faq"><b>{html.escape(q)}</b><span>{html.escape(r)}</span></div>' for q, r in FAQ)
     righe = "".join(f'<tr><td>{html.escape(f)}</td><td>{html.escape(d)}</td><td>{c}</td><td><a href="#{a}">{n(a)}</a></td></tr>' for f, d, c, a in FUNZIONI)
     css = CSS.replace("FONT", base).replace("VERSIONE", VERSIONE_APP).replace("DATA", aggiornato)
     return f"""<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>PoliNav – Manuale d'uso dell'app</title><style>{css}</style></head><body>
@@ -395,24 +408,27 @@ def _pagina_pdf(radice, aggiornato, email, pagine):
 </body></html>"""
 
 
-def crea_pdf(radice, aggiornato, email):
-    """Rifà /manuale-polinav.pdf se testo, figure o data sono cambiati. Restituisce (pagine, peso in byte)."""
+def crea_pdf(radice, aggiornato, email, lingua="it"):
+    """Rifà il PDF del manuale nella lingua chiesta se testo, figure o data sono cambiati. Restituisce (pagine, peso in byte)."""
     from pypdf import PdfReader, PdfWriter
 
-    dest = os.path.join(radice, NOME_PDF)
+    dest = os.path.join(radice, NOMI_PDF[lingua])
+    immagini = os.path.join(radice, "img", "manuale" if lingua == "it" else "manual-en")
     figure = sorted({f for *_, passi in capitoli(email) for _, _, figs, _ in passi for f, _ in figs})
     ancore = [b for a, _, _, passi in capitoli(email) for b in [a] + [p[0] for p in passi]] + ["consigli", "funzioni"]
     assert len(ancore) == len(set(ancore)), "ancore doppie nel manuale"
     assert all(a in ancore for *_, a in FUNZIONI), [a for *_, a in FUNZIONI if a not in ancore]
-    h = hashlib.sha256(_pagina_pdf(".", aggiornato, email, {}).replace(os.path.abspath("."), "").encode())
+    h = hashlib.sha256(_pagina_pdf(".", aggiornato, email, {}, lingua).replace(os.path.abspath("."), "").encode())
     for f in figure:
-        h.update(open(os.path.join(radice, "img", "manuale", f + ".jpg"), "rb").read())
+        h.update(open(os.path.join(immagini, f + ".jpg"), "rb").read())
     firma = "manuale-" + h.hexdigest()[:20]
     if os.path.exists(dest):
         r = PdfReader(dest)
         if (r.metadata or {}).get("/Keywords") == firma:
             return len(r.pages), os.path.getsize(dest)
 
+    import inglese
+    data = aggiornato if lingua == "it" else inglese.data(aggiornato)
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
         br = p.chromium.launch()
@@ -420,7 +436,7 @@ def crea_pdf(radice, aggiornato, email):
         pagine, f_html, f_pdf = {}, os.path.join(tmp, "m.html"), os.path.join(tmp, "m.pdf")
         for _ in range(3):   # il primo giro scopre i numeri di pagina, il secondo li scrive nell'indice
             with open(f_html, "w", encoding="utf-8") as f:
-                f.write(_pagina_pdf(radice, aggiornato, email, pagine))
+                f.write(_pagina_pdf(radice, aggiornato, email, pagine, lingua))
             pg.goto("file://" + f_html)
             pg.evaluate("document.fonts.ready")
             rotte = pg.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)")
@@ -435,7 +451,7 @@ def crea_pdf(radice, aggiornato, email):
         mancano = [a for a in ancore if a not in pagine]
         assert not mancano, f"ancore senza pagina: {mancano}"
         w = PdfWriter(clone_from=f_pdf)
-        w.add_metadata({"/Title": "PoliNav – Manuale d'uso dell'app", "/Author": "Bruno Polifroni", "/Subject": f"Versione {VERSIONE_APP}, {aggiornato}", "/Keywords": firma})
+        w.add_metadata({"/Title": "PoliNav – Manuale d'uso dell'app" if lingua == "it" else "PoliNav – App user manual", "/Author": "Bruno Polifroni", "/Subject": f"{'Versione' if lingua == 'it' else 'Version'} {VERSIONE_APP}, {data}", "/Keywords": firma})
         w.compress_identical_objects()
         w.write(dest)
     return len(PdfReader(dest).pages), os.path.getsize(dest)

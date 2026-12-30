@@ -14,6 +14,11 @@ import sys
 
 # nome sul sito: (scheda, video, secondo della copertina)
 COPERTINE = {
+    # III.01, III.03, III.04, III.05, III.12 e III.13: solo nell'app, i file non vanno in questo repository (pubblico)
+    "iii01-01": ("III.01", "01", 71), "iii01-02": ("III.01", "02", 66),
+    "iii03-01": ("III.03", "01", 26), "iii03-02": ("III.03", "02", 82),
+    "iii04-01": ("III.04", "01", 87), "iii05-01": ("III.05", "01", 109),
+    "iii12-01": ("III.12", "01", 88), "iii13-01": ("III.13", "01", 44),
     # III.06 e III.07: solo nell'app, i file non vanno in questo repository (pubblico)
     "iii06-01": ("III.06", "01", 83), "iii06-02": ("III.06", "02", 43), "iii06-03": ("III.06", "03", 63),
     "iii07-01": ("III.07", "01", 67), "iii07-02": ("III.07", "02", 52), "iii07-03": ("III.07", "03", 55),

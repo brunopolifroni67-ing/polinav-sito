@@ -31,7 +31,7 @@ WEB_URL = "https://polinav-api-648195146927.europe-west1.run.app/"  # PoliNav da
 NUMERI = {
     "schede": 148, "pagine": 447, "riquadri": "circa 2.200",
     "fogli": 72, "esercizi": "oltre 200",
-    "guidati": 177, "guidati_ok": 177, "guidati_rev": 0,   # esercizi guidati: in tutto, approvati, in revisione
+    "guidati": 183, "guidati_ok": 183, "guidati_rev": 0,   # esercizi guidati: in tutto, approvati, in revisione
 }
 
 NAV = [
@@ -48,6 +48,14 @@ NAV = [
 # ---------------------------------------------------------------- video
 # file = nome comune di video/<file>.mp4 (1280x720), .jpg (copertina) e .vtt (sottotitoli); pubblico = compare sul sito
 VIDEO = [
+    ("La Terra e le rotte", [
+        ("III.06", "01", "L'indirizzo di ogni punto della Terra", "2:06", "iii06-01", "Latitudine e longitudine: due angoli, un punto solo.", False),
+        ("III.06", "02", "Un primo, un miglio", "2:08", "iii06-02", "Perché il miglio nautico è lungo 1852 metri, e come si legge la distanza nelle coordinate.", False),
+        ("III.06", "03", "Δφ e Δλ: attenti al segno", "2:09", "iii06-03", "Arrivo meno partenza: i quattro casi e il passaggio dall'antimeridiano.", False),
+        ("III.07", "01", "Tre nord e una sola prua", "2:07", "iii07-01", "Dalla prua vera alla prua bussola, con declinazione e deviazione.", False),
+        ("III.07", "02", "Lungo il parallelo la strada si accorcia", "2:01", "iii07-02", "Perché lungo il parallelo serve il coseno della latitudine.", False),
+        ("III.07", "03", "La lossodromia: rotta costante, strada più lunga", "2:13", "iii07-03", "Lossodromia e ortodromia, da Napoli a New York.", False),
+    ]),
     ("Tempo e aria", [
         ("III.08", "01", "Il Sole è un orologio", "2:20", "iii08-01", "La Terra gira di 15° all'ora: così si passa dalla longitudine all'ora locale LMT.", False),
         ("III.08", "02", "Zulu: un'ora sola per tutti", "2:18", "iii08-02", "Fusi orari, ZT e UTC, seguendo un volo che cambia fuso.", False),
@@ -613,6 +621,7 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("30 dicembre 2026", "Sei nuovi video animati nell'app, dentro le schede III.06 e III.07: latitudine e longitudine, miglio nautico, Δφ e Δλ, nord vero, magnetico e bussola, navigazione per parallelo, lossodromia e ortodromia. Con loro sei esercizi guidati: ora sono 183."),
         ("29 dicembre 2026", "PoliNav arriva sul computer: si apre da polinav.it/pc con Chrome o Edge, con lo stesso account del telefono, e si installa con la sua icona. In prova, prima per i docenti. Con l'aggiornamento 0.4.21 la ricerca segue subito le schede sostituite e i titoli hanno la punteggiatura giusta."),
         ("29 dicembre 2026", "Manuale d'uso rifatto: tutte le funzioni dell'app, con 40 schermate nuove, i video, il formulario, le classi condivise e una tabella dalla A alla Z. Si scarica anche in PDF, sempre aggiornato insieme al sito."),
         ("29 dicembre 2026", "Nove nuovi video animati nell'app, dentro la scheda IV.09: moto relativo, intercetti con e senza vento, raggio d'azione e punto di non ritorno, base mobile, punto critico e ricerca in mare a quadrato crescente. Con loro nove esercizi guidati: ora sono 177."),
@@ -806,7 +815,7 @@ def p_video():
   {gruppi}
   <section class="nellapp">
     <div><h2>Il resto è nell'app</h2>
-    <p>Questi video sono un assaggio. Nell'<b>app PoliNav</b> trovi le schede a cui si riferiscono, gli esercizi guidati con l'Autopilota per provare subito e i calcolatori. Lì, dentro le schede, ci sono già altri {sum(not v[6] for _, g in VIDEO for v in g)} video per chi ha accesso: tempo, atmosfera e quote per il III anno; radar, intercetti, raggio d'azione, punto critico e ricerche in mare per il IV.</p></div>
+    <p>Questi video sono un assaggio. Nell'<b>app PoliNav</b> trovi le schede a cui si riferiscono, gli esercizi guidati con l'Autopilota per provare subito e i calcolatori. Lì, dentro le schede, ci sono già altri {sum(not v[6] for _, g in VIDEO for v in g)} video per chi ha accesso: la Terra e le rotte, il tempo, l'atmosfera e le quote per il III anno; radar, intercetti, raggio d'azione, punto critico e ricerche in mare per il IV.</p></div>
     <div class="azioni"><a class="pulsante arancio" href="/app">Scopri l'app</a><a class="pulsante chiaro" href="/docenti">Per docenti e classi</a></div>
   </section>
   <p class="piccolo spazio">I video partono solo quando premi il pulsante e stanno su questo sito: niente cookie, niente tracciamento. Testi controllati e approvati da Bruno Polifroni; la voce e il ritratto sono i suoi, riprodotti con strumenti di intelligenza artificiale. Sono materiale didattico: non usarli per la navigazione. Jeppesen e CR-3 sono marchi di Jeppesen; PoliNav non è affiliato a Jeppesen.</p>

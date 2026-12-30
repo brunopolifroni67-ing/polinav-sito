@@ -15,6 +15,7 @@ Il manuale d'uso sta in manuale.py: da lì nascono insieme la pagina /manuale e 
 La versione inglese (cartella en/ e /polinav-manual.pdf) nasce da queste stesse pagine: le traduzioni stanno in inglese.py.
 Se un testo italiano è nuovo o cambiato, la generazione si ferma e stampa le frasi da tradurre.
 """
+import hashlib
 import os
 import sys
 import html
@@ -94,7 +95,7 @@ VIDEO = [
         ("IV.06", "01", "Tre modi per entrare in attesa", "2:16", "iv06-01", "Diretta, a goccia o parallela: decide la prua di arrivo.", False),
     ]),
     ("Nubi e fronti", [
-        ("IV.10", "01", "Come nasce una nube", "2:20", "iv10-01", "Dal punto di rugiada alla base dei cumuli.", False),
+        ("IV.10", "01", "Come nasce una nube", "2:21", "iv10-01", "Dal punto di rugiada alla base dei cumuli.", False),
         ("IV.11", "01", "Fronte caldo, fronte freddo", "2:24", "iv11-01", "Quale aria avanza, e con quale pendenza.", False),
     ]),
     ("Navigazione tattica", [
@@ -265,6 +266,14 @@ def conteggi():
 
 
 # ---------------------------------------------------------------- impaginazione
+def versione_stile():
+    """Impronta di stile.css, messa nell'indirizzo del foglio di stile: quando lo stile cambia, i browser
+    lo riscaricano invece di usare la copia vecchia insieme alle pagine nuove."""
+    qui = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "stile.css")
+    with open(qui, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()[:8]
+
+
 def pagina(file, titolo, descrizione, corpo, canon):
     voci = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if f == file else ""}>{html.escape(lbl)}</a>'
@@ -285,7 +294,7 @@ def pagina(file, titolo, descrizione, corpo, canon):
 <meta name="theme-color" content="#0b2350">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/stile.css">
+<link rel="stylesheet" href="/stile.css?v={versione_stile()}">
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>

@@ -304,8 +304,9 @@ main.senza-padding{padding:0}
 .testata nav a.entra{padding:2px 14px;border-radius:999px;background:var(--arancio);color:#fff;opacity:1}
 .testata nav a.entra:hover{background:#d9761a;color:#fff}
 /* pulsante della lingua: IT | EN */
-.testata .lingue{display:inline-flex;align-self:center;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;font-family:var(--titoli);font-weight:600;font-size:15px;line-height:1.55;letter-spacing:.5px}
-.testata .lingue b,.testata nav .lingue a{padding:0 10px;font:inherit;opacity:1}
+.testata .lingue{display:inline-flex;align-self:center;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;font-family:var(--titoli);font-weight:600;font-size:16px;line-height:1.7;letter-spacing:.5px}
+.testata .lingue b,.testata nav .lingue a{padding:0 15px;font:inherit;opacity:1}
+.testata .lingue>:first-child{border-right:1.5px solid rgba(255,255,255,.55)}
 .testata .lingue b{background:#fff;color:var(--navy)}
 .testata nav .lingue a:hover,.testata nav .lingue a:focus-visible{background:rgba(255,255,255,.18);color:#fff}
 .store p b{font:inherit;font-weight:700;color:inherit}

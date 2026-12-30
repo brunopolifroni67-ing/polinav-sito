@@ -21,7 +21,7 @@ import manuale
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 
 # ---------------------------------------------------------------- impostazioni
-AGGIORNATO = "29 dicembre 2026"
+AGGIORNATO = "30 dicembre 2026"
 VERSIONE = "0.4"
 PLAY_URL = None  # es. "https://play.google.com/store/apps/details?id=it.polinav.app"
 EMAIL = "info@polinav.it"
@@ -31,7 +31,7 @@ WEB_URL = "https://polinav-api-648195146927.europe-west1.run.app/"  # PoliNav da
 NUMERI = {
     "schede": 148, "pagine": 447, "riquadri": "circa 2.200",
     "fogli": 72, "esercizi": "oltre 200",
-    "guidati": 183, "guidati_ok": 183, "guidati_rev": 0,   # esercizi guidati: in tutto, approvati, in revisione
+    "guidati": 191, "guidati_ok": 191, "guidati_rev": 0,   # esercizi guidati: in tutto, approvati, in revisione
 }
 
 NAV = [
@@ -48,12 +48,20 @@ NAV = [
 # ---------------------------------------------------------------- video
 # file = nome comune di video/<file>.mp4 (1280x720), .jpg (copertina) e .vtt (sottotitoli); pubblico = compare sul sito
 VIDEO = [
+    ("L'aereo", [
+        ("III.01", "01", "Perché un'ala vola", "2:08", "iii01-01", "Bernoulli senza leggende: sopra l'aria corre e la pressione scende.", False),
+        ("III.01", "02", "Lo stallo è questione di angolo", "2:11", "iii01-02", "Non è il motore e non è la velocità: è l'incidenza.", False),
+        ("III.03", "01", "Tre assi, tre comandi", "2:09", "iii03-01", "Rollio, beccheggio e imbardata, con la pallina al centro.", False),
+        ("III.03", "02", "Il circuito di traffico", "2:11", "iii03-02", "Un rettangolo attorno alla pista, lato per lato.", False),
+        ("III.04", "01", "Il Pitot è tappato: che cosa vedo?", "2:21", "iii04-01", "Quando l'anemometro si comporta da altimetro.", False),
+        ("III.05", "01", "Baricentro avanti, baricentro indietro", "2:21", "iii05-01", "Un'altalena, un foglio di carico e i limiti da rispettare.", False),
+    ]),
     ("La Terra e le rotte", [
         ("III.06", "01", "L'indirizzo di ogni punto della Terra", "2:06", "iii06-01", "Latitudine e longitudine: due angoli, un punto solo.", False),
         ("III.06", "02", "Un primo, un miglio", "2:08", "iii06-02", "Perché il miglio nautico è lungo 1852 metri, e come si legge la distanza nelle coordinate.", False),
         ("III.06", "03", "Δφ e Δλ: attenti al segno", "2:09", "iii06-03", "Arrivo meno partenza: i quattro casi e il passaggio dall'antimeridiano.", False),
         ("III.07", "01", "Tre nord e una sola prua", "2:07", "iii07-01", "Dalla prua vera alla prua bussola, con declinazione e deviazione.", False),
-        ("III.07", "02", "Lungo il parallelo la strada si accorcia", "2:01", "iii07-02", "Perché lungo il parallelo serve il coseno della latitudine.", False),
+        ("III.07", "02", "Lungo il parallelo la strada si accorcia", "2:00", "iii07-02", "Perché lungo il parallelo serve il coseno della latitudine.", False),
         ("III.07", "03", "La lossodromia: rotta costante, strada più lunga", "2:13", "iii07-03", "Lossodromia e ortodromia, da Napoli a New York.", False),
     ]),
     ("Tempo e aria", [
@@ -72,6 +80,10 @@ VIDEO = [
         ("III.11", "02", "Tre velocità per un solo aereo", "2:19", "iii11-02", "IAS, CAS e TAS: la lancetta è una, le velocità sono tre.", True),
         ("III.11", "03", "Il triangolo del vento, freccia per freccia", "2:32", "iii11-03", "Prua e velocità al suolo con matita, righello e compasso.", True),
         ("III.11 e NAV.III.00.03", "04", "Il regolo CR-3 in tre minuti", "2:33", "iii11-04", "Lo stesso volo del video precedente, risolto con il regolo circolare.", True),
+    ]),
+    ("Il traffico e la radio", [
+        ("III.12", "01", "Un volo passa di mano in mano", "2:16", "iii12-01", "Da Roma a Catania: sette enti, sei passaggi, un volo solo.", False),
+        ("III.13", "01", "Il readback che ti salva", "2:22", "iii13-01", "Perché si ripetono le istruzioni, e quali.", False),
     ]),
     ("Navigazione tattica", [
         ("IV.09", "01", "Come ti vede il radar: il moto relativo", "1:59", "iv09-01", "Rotta relativa e velocità relativa.", False),
@@ -621,6 +633,7 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("30 dicembre 2026", "Otto nuovi video animati nell'app: perché un'ala vola, lo stallo, i comandi di volo, il circuito di traffico, il Pitot tappato, il baricentro, gli enti del traffico aereo e il readback. Con questi il programma dei video del III anno è completo. Otto esercizi guidati in più: ora sono 191."),
         ("30 dicembre 2026", "Sei nuovi video animati nell'app, dentro le schede III.06 e III.07: latitudine e longitudine, miglio nautico, Δφ e Δλ, nord vero, magnetico e bussola, navigazione per parallelo, lossodromia e ortodromia. Con loro sei esercizi guidati: ora sono 183."),
         ("29 dicembre 2026", "PoliNav arriva sul computer: si apre da polinav.it/pc con Chrome o Edge, con lo stesso account del telefono, e si installa con la sua icona. In prova, prima per i docenti. Con l'aggiornamento 0.4.21 la ricerca segue subito le schede sostituite e i titoli hanno la punteggiatura giusta."),
         ("29 dicembre 2026", "Manuale d'uso rifatto: tutte le funzioni dell'app, con 40 schermate nuove, i video, il formulario, le classi condivise e una tabella dalla A alla Z. Si scarica anche in PDF, sempre aggiornato insieme al sito."),
@@ -815,7 +828,7 @@ def p_video():
   {gruppi}
   <section class="nellapp">
     <div><h2>Il resto è nell'app</h2>
-    <p>Questi video sono un assaggio. Nell'<b>app PoliNav</b> trovi le schede a cui si riferiscono, gli esercizi guidati con l'Autopilota per provare subito e i calcolatori. Lì, dentro le schede, ci sono già altri {sum(not v[6] for _, g in VIDEO for v in g)} video per chi ha accesso: la Terra e le rotte, il tempo, l'atmosfera e le quote per il III anno; radar, intercetti, raggio d'azione, punto critico e ricerche in mare per il IV.</p></div>
+    <p>Questi video sono un assaggio. Nell'<b>app PoliNav</b> trovi le schede a cui si riferiscono, gli esercizi guidati con l'Autopilota per provare subito e i calcolatori. Lì, dentro le schede, ci sono già altri {sum(not v[6] for _, g in VIDEO for v in g)} video per chi ha accesso: l'aereo e i suoi comandi, la Terra e le rotte, il tempo, l'atmosfera e le quote, gli enti e la radio per il III anno; radar, intercetti, raggio d'azione, punto critico e ricerche in mare per il IV.</p></div>
     <div class="azioni"><a class="pulsante arancio" href="/app">Scopri l'app</a><a class="pulsante chiaro" href="/docenti">Per docenti e classi</a></div>
   </section>
   <p class="piccolo spazio">I video partono solo quando premi il pulsante e stanno su questo sito: niente cookie, niente tracciamento. Testi controllati e approvati da Bruno Polifroni; la voce e il ritratto sono i suoi, riprodotti con strumenti di intelligenza artificiale. Sono materiale didattico: non usarli per la navigazione. Jeppesen e CR-3 sono marchi di Jeppesen; PoliNav non è affiliato a Jeppesen.</p>

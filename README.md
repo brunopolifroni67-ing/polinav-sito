@@ -17,6 +17,9 @@ Il codice dell'app è in un repository separato e privato.
 | `/domande` | `domande.html` | Domande frequenti |
 | `/privacy`, `/termini`, `/elimina-account` | pagine di rimando | rimandano ai testi ufficiali sul server dell'app (non generate) |
 
+Ogni pagina ha la sua copia inglese in `en/` (`/en/`, `/en/app`, …, con il pulsante IT | EN in alto); il manuale inglese in PDF è
+`/polinav-manual.pdf`. Privacy, condizioni d'uso ed eliminazione dell'account restano solo in italiano.
+
 ## Come si aggiornano
 Le pagine principali, il manuale in PDF, `404.html`, `sitemap.xml` e `robots.txt` sono generate da
 `strumenti/genera_sito.py` (Python 3). Si modificano i dati in cima al file e si rilancia:
@@ -35,6 +38,10 @@ Le pagine principali, il manuale in PDF, `404.html`, `sitemap.xml` e `robots.txt
   `genera_sito.py` rifà insieme la pagina e il PDF: non si può pubblicare l'una senza l'altro. Serve
   `pip install playwright pypdf` con Chromium. Le schermate (`img/manuale`) si rifanno con `tools/e2e/cattura_manuale.py`
   del repository dell'app, sempre con nomi e dati inventati.
+
+- **Inglese**: il testo si scrive solo in italiano; le traduzioni stanno in `strumenti/inglese.py` (dizionario `FRASI`).
+  Se una frase è nuova o cambiata, `genera_sito.py` si ferma e stampa quelle da tradurre; date e numeri si aggiornano da soli.
+  Le schermate del manuale inglese sono in `img/manual-en` (`LINGUA=en` davanti a `cattura_manuale.py`, più `cattura_accesso_pc.py`).
 
 Il sito non usa cookie, servizi esterni né moduli: solo pagine statiche, nei limiti di GitHub Pages
 (sito ≤ 1 GB, file ≤ 100 MB, niente dati riservati: il repository è pubblico).

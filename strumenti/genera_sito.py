@@ -11,11 +11,15 @@ Il QR viene creato in img/qr-google-play.svg (serve: pip install segno).
 
 Il manuale d'uso sta in manuale.py: da lì nascono insieme la pagina /manuale e il PDF /manuale-polinav.pdf
 (serve: pip install playwright pypdf, con Chromium).
+
+La versione inglese (cartella en/ e /polinav-manual.pdf) nasce da queste stesse pagine: le traduzioni stanno in inglese.py.
+Se un testo italiano è nuovo o cambiato, la generazione si ferma e stampa le frasi da tradurre.
 """
 import os
 import sys
 import html
 
+import inglese
 import manuale
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
@@ -31,7 +35,7 @@ WEB_URL = "https://polinav-api-648195146927.europe-west1.run.app/"  # PoliNav da
 NUMERI = {
     "schede": 148, "pagine": 447, "riquadri": "circa 2.200",
     "fogli": 72, "esercizi": "oltre 200",
-    "guidati": 191, "guidati_ok": 191, "guidati_rev": 0,   # esercizi guidati: in tutto, approvati, in revisione
+    "guidati": 195, "guidati_ok": 195, "guidati_rev": 0,   # esercizi guidati: in tutto, approvati, in revisione
 }
 
 NAV = [
@@ -84,6 +88,14 @@ VIDEO = [
     ("Il traffico e la radio", [
         ("III.12", "01", "Un volo passa di mano in mano", "2:16", "iii12-01", "Da Roma a Catania: sette enti, sei passaggi, un volo solo.", False),
         ("III.13", "01", "Il readback che ti salva", "2:22", "iii13-01", "Perché si ripetono le istruzioni, e quali.", False),
+    ]),
+    ("Radioaiuti e attese", [
+        ("IV.04", "01", "Su quale radiale sono?", "2:27", "iv04-01", "Il VOR dice dove sono, non dove guardo.", False),
+        ("IV.06", "01", "Tre modi per entrare in attesa", "2:16", "iv06-01", "Diretta, a goccia o parallela: decide la prua di arrivo.", False),
+    ]),
+    ("Nubi e fronti", [
+        ("IV.10", "01", "Come nasce una nube", "2:20", "iv10-01", "Dal punto di rugiada alla base dei cumuli.", False),
+        ("IV.11", "01", "Fronte caldo, fronte freddo", "2:24", "iv11-01", "Quale aria avanza, e con quale pendenza.", False),
     ]),
     ("Navigazione tattica", [
         ("IV.09", "01", "Come ti vede il radar: il moto relativo", "1:59", "iv09-01", "Rotta relativa e velocità relativa.", False),
@@ -265,6 +277,7 @@ def pagina(file, titolo, descrizione, corpo, canon):
 <title>{html.escape(titolo)}</title>
 <meta name="description" content="{html.escape(descrizione)}">
 <link rel="canonical" href="https://polinav.it{canon}">
+<!--alternate-->
 <meta property="og:title" content="{html.escape(titolo)}">
 <meta property="og:description" content="{html.escape(descrizione)}">
 <meta property="og:image" content="https://polinav.it/img/icona-app.png">
@@ -282,7 +295,7 @@ def pagina(file, titolo, descrizione, corpo, canon):
       <img src="/img/ritratto-testata.png" alt="">
       <span><b>Poli<span>Nav</span></b><small>FLIGHT TRAINING NOTES</small></span>
     </a>
-    <nav aria-label="Menu principale">{voci}<a class="entra" href="/pc">Entra</a></nav>
+    <nav aria-label="Menu principale">{voci}<a class="entra" href="/pc">Entra</a><!--lingue--></nav>
   </div>
 </header>
 {corpo}
@@ -301,6 +314,24 @@ def pagina(file, titolo, descrizione, corpo, canon):
 </body>
 </html>
 """
+
+
+def in_due_lingue(nome, testo, inglese_=None):
+    """Scrive la pagina italiana e, accanto, quella inglese in en/, con il pulsante IT/EN e i collegamenti fra le due."""
+    canon = "/" if nome == "index.html" else "/" + nome[:-5]
+    en = canon in inglese.IN_INGLESE
+    altra = f"/en{canon}" if en else "/en/"
+    alternate = "" if not en else "".join(
+        f'<link rel="alternate" hreflang="{l}" href="https://polinav.it{u}">\n' for l, u in (("it", canon), ("en", altra), ("x-default", canon)))
+    pulsante = lambda it, tag: (f'<span class="lingue" role="group" aria-label="{tag}">'
+                                + ('<b>IT</b>' if it else f'<a href="{canon}" hreflang="it" lang="it" aria-label="Italiano">IT</a>')
+                                + (f'<a href="{altra}" hreflang="en" lang="en" aria-label="English">EN</a>' if it else '<b>EN</b>') + "</span>")
+    finisci = lambda t, it: t.replace("<!--alternate-->\n", alternate, 1).replace("<!--lingue-->", pulsante(it, "Lingua" if it else "Language"), 1)
+    scrivi(nome, finisci(testo, True))
+    if en:
+        t = inglese.traduci(inglese_ or testo, nome)
+        t = t.replace(f'<link rel="canonical" href="https://polinav.it{canon}">', f'<link rel="canonical" href="https://polinav.it{altra}">', 1)
+        scrivi(os.path.join("en", nome), finisci(t, False))
 
 
 def intestazione(occhiello, titolo, sotto):
@@ -549,7 +580,7 @@ def p_app():
       <li>si possono chiedere fino a tre indizi;</li>
       <li>dopo alcuni tentativi si apre la soluzione passo passo.</li></ul>''')}
     {riquadro("6. Segnalazioni e lingua", '''<p>Su ogni scheda e su ogni esercizio c'è il pulsante <b>Segnala</b>: un errore trovato da uno studente arriva direttamente alla Torre, che riceve anche un avviso via email e, ogni sera, il riepilogo delle segnalazioni aperte. Dal Profilo si possono inviare suggerimenti sull'app.</p>
-      <p>L'interfaccia è in <b>italiano</b> o in <b>inglese</b>; schede ed esercizi restano in italiano.</p>''')}
+      <p>L'interfaccia è in <b>italiano</b> o in <b>inglese</b>; schede, esercizi e video restano in italiano. Anche il sito e il <a href="/manuale">manuale</a> sono in due lingue.</p>''')}
   </div>
 
   {riquadro("Installa l'app", blocco_installa(), "spazio")}
@@ -633,6 +664,8 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("30 dicembre 2026", "Il sito e il manuale ora sono anche in inglese: il pulsante IT | EN è in alto, in ogni pagina, e il manuale inglese si scarica in PDF. Con l'aggiornamento al volo 0.4.22 è completa anche l'app in inglese. Schede, esercizi e video restano in italiano."),
+        ("30 dicembre 2026", "Quattro nuovi video animati nell'app per il IV anno: il VOR e le radiali, le tre entrate nel circuito di attesa, come nasce una nube, fronte caldo e fronte freddo. Quattro esercizi guidati in più: ora sono 195."),
         ("30 dicembre 2026", "Otto nuovi video animati nell'app: perché un'ala vola, lo stallo, i comandi di volo, il circuito di traffico, il Pitot tappato, il baricentro, gli enti del traffico aereo e il readback. Con questi il programma dei video del III anno è completo. Otto esercizi guidati in più: ora sono 191."),
         ("30 dicembre 2026", "Sei nuovi video animati nell'app, dentro le schede III.06 e III.07: latitudine e longitudine, miglio nautico, Δφ e Δλ, nord vero, magnetico e bussola, navigazione per parallelo, lossodromia e ortodromia. Con loro sei esercizi guidati: ora sono 183."),
         ("29 dicembre 2026", "PoliNav arriva sul computer: si apre da polinav.it/pc con Chrome o Edge, con lo stesso account del telefono, e si installa con la sua icona. In prova, prima per i docenti. Con l'aggiornamento 0.4.21 la ricerca segue subito le schede sostituite e i titoli hanno la punteggiatura giusta."),
@@ -748,10 +781,11 @@ def passo(titolo, figure, testo, ancora=""):
             f'<div class="figure">{figs}</div></section>')
 
 
-def p_manuale(pagine, peso):
+def p_manuale(pagine, peso, lingua="it"):
     """Il testo sta in manuale.py, comune alla pagina e al PDF; `pagine` e `peso` sono quelli del PDF appena fatto."""
     mega = f"{peso / 1e6:.1f}".replace(".", ",")
     caps = manuale.capitoli(EMAIL)
+    dire = lambda h: h if lingua == "it" else h.replace("/img/manuale/", "/img/manual-en/")
     voci = "".join(f'<a href="#{a}">{t}</a>' for a, t, _, _ in caps) + '<a href="#consigli">Problemi frequenti</a><a href="#funzioni">Tutte le funzioni A–Z</a>'
     testo = "".join(f'''<h2 class="capitolo" id="{a}">{t}</h2>
   <p class="intro">{html.escape(intro)}</p>{"".join(passo(s, figure, corpo, b) for b, s, figure, corpo in passi)}''' for a, t, intro, passi in caps)
@@ -762,7 +796,7 @@ def p_manuale(pagine, peso):
 <div class="wrap manuale">
   <section class="scarica">
     <div><h2>Il manuale in PDF</h2><p>Lo stesso testo, da tenere sul telefono o da stampare: {pagine} pagine A4, {mega} MB. Aggiornato il {AGGIORNATO}, insieme a questa pagina.</p></div>
-    <a class="pulsante arancio" href="/{manuale.NOME_PDF}" download>Scarica il PDF</a>
+    <a class="pulsante arancio" href="/{manuale.NOMI_PDF[lingua]}" download>Scarica il PDF</a>
   </section>
   <nav class="indice" aria-label="Indice del manuale">{voci}</nav>
   {testo}
@@ -773,9 +807,9 @@ def p_manuale(pagine, peso):
   <p class="piccolo">Non trovi una risposta? Scrivi a <a href="mailto:{EMAIL}">{EMAIL}</a> oppure usa Profilo → Suggerimenti per l'app.</p>
 </div>
 </main>"""
-    return pagina("manuale.html", "Manuale d'uso dell'app PoliNav",
+    return dire(pagina("manuale.html", "Manuale d'uso dell'app PoliNav",
                   "Tutte le funzioni dell'app PoliNav, con le schermate e il PDF da scaricare: accesso, schede, video, esercizi guidati, calcolatori, formulario, classi, passaggio d'anno e segnalazioni.",
-                  corpo, "/manuale")
+                  corpo, "/manuale"))
 
 
 def p_note_legali():
@@ -828,7 +862,7 @@ def p_video():
   {gruppi}
   <section class="nellapp">
     <div><h2>Il resto è nell'app</h2>
-    <p>Questi video sono un assaggio. Nell'<b>app PoliNav</b> trovi le schede a cui si riferiscono, gli esercizi guidati con l'Autopilota per provare subito e i calcolatori. Lì, dentro le schede, ci sono già altri {sum(not v[6] for _, g in VIDEO for v in g)} video per chi ha accesso: l'aereo e i suoi comandi, la Terra e le rotte, il tempo, l'atmosfera e le quote, gli enti e la radio per il III anno; radar, intercetti, raggio d'azione, punto critico e ricerche in mare per il IV.</p></div>
+    <p>Questi video sono un assaggio. Nell'<b>app PoliNav</b> trovi le schede a cui si riferiscono, gli esercizi guidati con l'Autopilota per provare subito e i calcolatori. Lì, dentro le schede, ci sono già altri {sum(not v[6] for _, g in VIDEO for v in g)} video per chi ha accesso: l'aereo e i suoi comandi, la Terra e le rotte, il tempo, l'atmosfera e le quote, gli enti e la radio per il III anno; il VOR, le attese, le nubi e i fronti, radar, intercetti, raggio d'azione, punto critico e ricerche in mare per il IV.</p></div>
     <div class="azioni"><a class="pulsante arancio" href="/app">Scopri l'app</a><a class="pulsante chiaro" href="/docenti">Per docenti e classi</a></div>
   </section>
   <p class="piccolo spazio">I video partono solo quando premi il pulsante e stanno su questo sito: niente cookie, niente tracciamento. Testi controllati e approvati da Bruno Polifroni; la voce e il ritratto sono i suoi, riprodotti con strumenti di intelligenza artificiale. Sono materiale didattico: non usarli per la navigazione. Jeppesen e CR-3 sono marchi di Jeppesen; PoliNav non è affiliato a Jeppesen.</p>
@@ -852,30 +886,25 @@ def p_pc():
 
 
 def p_404():
-    corpo = f"""{intestazione("ERRORE 404", "Fuori <span>rotta</span>", "La pagina che cerchi non esiste o è stata spostata.")}
+    corpo = f"""{intestazione("ERRORE 404", "Fuori <span>rotta</span>", 'La pagina che cerchi non esiste o è stata spostata.<br><span lang="en">Page not found: go to the <a href="/en/" style="color:inherit">English home page</a>.</span>')}
 <main id="contenuto"><div class="wrap stretto"><div class="collegamenti">
   <a class="pulsante" href="/">Torna alla Home</a><a class="pulsante" href="/argomenti">Argomenti</a><a class="pulsante" href="/domande">Domande</a></div></div></main>"""
     return pagina("404.html", "PoliNav – Pagina non trovata", "Pagina non trovata.", corpo, "/404")
 
 
 def scrivi(nome, testo):
+    os.makedirs(os.path.dirname(os.path.join(OUT, nome)) or ".", exist_ok=True)
     with open(os.path.join(OUT, nome), "w", encoding="utf-8", newline="\n") as f:
         f.write(testo)
 
 
 if __name__ == "__main__":
-    scrivi("index.html", p_home())
-    scrivi("app.html", p_app())
-    scrivi("argomenti.html", p_argomenti())
-    scrivi("video.html", p_video())
-    scrivi("rotta.html", p_rotta())
-    scrivi("docenti.html", p_docenti())
-    scrivi("domande.html", p_domande())
-    scrivi("manuale.html", p_manuale(*manuale.crea_pdf(OUT, AGGIORNATO, EMAIL)))
-    scrivi("note-legali.html", p_note_legali())
-    scrivi("pc.html", p_pc())
-    scrivi("404.html", p_404())
+    for nome, pagina_ in (("index", p_home), ("app", p_app), ("argomenti", p_argomenti), ("video", p_video), ("rotta", p_rotta), ("docenti", p_docenti),
+                          ("domande", p_domande), ("note-legali", p_note_legali), ("pc", p_pc), ("404", p_404)):
+        in_due_lingue(nome + ".html", pagina_())
+    in_due_lingue("manuale.html", p_manuale(*manuale.crea_pdf(OUT, AGGIORNATO, EMAIL)), p_manuale(*manuale.crea_pdf(OUT, AGGIORNATO, EMAIL, "en"), "en"))
     urls = ["/", "/app", "/argomenti", "/video", "/rotta", "/docenti", "/manuale", "/domande", "/pc", "/privacy", "/termini", "/elimina-account", "/note-legali"]
+    urls += ["/en" + u for u in urls if u in inglese.IN_INGLESE]
     scrivi("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
            + "".join(f"  <url><loc>https://polinav.it{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     scrivi("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://polinav.it/sitemap.xml\n")

@@ -52,7 +52,7 @@ VIDEO = [
         ("III.01", "01", "Perché un'ala vola", "2:08", "iii01-01", "Bernoulli senza leggende: sopra l'aria corre e la pressione scende.", False),
         ("III.01", "02", "Lo stallo è questione di angolo", "2:11", "iii01-02", "Non è il motore e non è la velocità: è l'incidenza.", False),
         ("III.03", "01", "Tre assi, tre comandi", "2:09", "iii03-01", "Rollio, beccheggio e imbardata, con la pallina al centro.", False),
-        ("III.03", "02", "Il circuito di traffico", "2:11", "iii03-02", "Un rettangolo attorno alla pista, lato per lato.", False),
+        ("III.03", "02", "Il circuito di traffico", "2:12", "iii03-02", "Un rettangolo attorno alla pista, lato per lato.", False),
         ("III.04", "01", "Il Pitot è tappato: che cosa vedo?", "2:21", "iii04-01", "Quando l'anemometro si comporta da altimetro.", False),
         ("III.05", "01", "Baricentro avanti, baricentro indietro", "2:21", "iii05-01", "Un'altalena, un foglio di carico e i limiti da rispettare.", False),
     ]),

@@ -92,11 +92,16 @@ VIDEO = [
     ]),
     ("Radioaiuti e attese", [
         ("IV.04", "01", "Su quale radiale sono?", "2:27", "iv04-01", "Il VOR dice dove sono, non dove guardo.", False),
+        ("IV.04", "02", "Seguire l'ago non basta", "2:23", "iv04-02", "NDB e ADF: homing, tracking e QDM con il vento.", False),
+        ("IV.04", "03", "Due antenne e una rotaia", "2:34", "iv04-03", "L'ILS: localizer, glide slope e il conto dei trecento piedi al miglio.", False),
         ("IV.06", "01", "Tre modi per entrare in attesa", "2:16", "iv06-01", "Diretta, a goccia o parallela: decide la prua di arrivo.", False),
+        ("IV.06", "02", "Attesa con il vento: la regola del tre", "2:17", "iv06-02", "Una correzione verso il fix, tre in allontanamento.", False),
     ]),
     ("Nubi e fronti", [
         ("IV.10", "01", "Come nasce una nube", "2:21", "iv10-01", "Dal punto di rugiada alla base dei cumuli.", False),
+        ("IV.10", "02", "Piove di qua, fa caldo di là", "2:25", "iv10-02", "Stau e föhn: perché l'aria che scende è più calda.", False),
         ("IV.11", "01", "Fronte caldo, fronte freddo", "2:24", "iv11-01", "Quale aria avanza, e con quale pendenza.", False),
+        ("IV.11", "02", "Perché il vento gira in tondo", "2:29", "iv11-02", "Gradiente, Coriolis e la legge di Buys Ballot.", False),
     ]),
     ("Navigazione tattica", [
         ("IV.09", "01", "Come ti vede il radar: il moto relativo", "1:59", "iv09-01", "Rotta relativa e velocità relativa.", False),
@@ -872,7 +877,7 @@ def p_video():
   {gruppi}
   <section class="nellapp">
     <div><h2>Il resto è nell'app</h2>
-    <p>Questi video sono un assaggio. Nell'<b>app PoliNav</b> trovi le schede a cui si riferiscono, gli esercizi guidati con l'Autopilota per provare subito e i calcolatori. Lì, dentro le schede, ci sono già altri {sum(not v[6] for _, g in VIDEO for v in g)} video per chi ha accesso: l'aereo e i suoi comandi, la Terra e le rotte, il tempo, l'atmosfera e le quote, gli enti e la radio per il III anno; il VOR, le attese, le nubi e i fronti, radar, intercetti, raggio d'azione, punto critico e ricerche in mare per il IV.</p></div>
+    <p>Questi video sono un assaggio. Nell'<b>app PoliNav</b> trovi le schede a cui si riferiscono, gli esercizi guidati con l'Autopilota per provare subito e i calcolatori. Lì, dentro le schede, ci sono già altri {sum(not v[6] for _, g in VIDEO for v in g)} video per chi ha accesso: l'aereo e i suoi comandi, la Terra e le rotte, il tempo, l'atmosfera e le quote, gli enti e la radio per il III anno; l'NDB, il VOR e l'ILS, le attese, le nubi, il föhn, il vento e i fronti, radar, intercetti, raggio d'azione, punto critico e ricerche in mare per il IV.</p></div>
     <div class="azioni"><a class="pulsante arancio" href="/app">Scopri l'app</a><a class="pulsante chiaro" href="/docenti">Per docenti e classi</a></div>
   </section>
   <p class="piccolo spazio">I video partono solo quando premi il pulsante e stanno su questo sito: niente cookie, niente tracciamento. Testi controllati e approvati da Bruno Polifroni; la voce e il ritratto sono i suoi, riprodotti con strumenti di intelligenza artificiale. Sono materiale didattico: non usarli per la navigazione. Jeppesen e CR-3 sono marchi di Jeppesen; PoliNav non è affiliato a Jeppesen.</p>

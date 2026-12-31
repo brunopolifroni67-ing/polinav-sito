@@ -1140,8 +1140,8 @@ FRASI = {
     "Home e avvisi": "Home and notices",
     "Gli <b>avvisi</b> portano direttamente a ciò che aspetta una decisione: richieste di accesso, imbarchi da confermare, passaggi d'anno, segnalazioni da leggere. Nuove richieste di accesso, passaggi d'anno e segnalazioni arrivano anche come notifica.":
         "The <b>notices</b> take you straight to what needs a decision: access requests, boardings to confirm, moves to the next year, reports to read. New access requests, moves to the next year and reports also arrive as notifications.",
-    "Nel <b>Profilo</b> la Torre ha in più: Accessi, Video nelle schede, Fine della prova, chi può entrare dal computer e Segnalazioni ricevute.":
-        "In the <b>Profile</b> the Tower also has: Access, Videos in the sheets, End of the trial, who can sign in from a computer, and Received reports.",
+    "Nel <b>Profilo</b> la Torre ha in più: Accessi, Video nelle schede, Piano base e prova, Fine della prova, chi può entrare dal computer e Segnalazioni ricevute.":
+        "In the <b>Profile</b> the Tower also has: Access, Videos in the sheets, Basic plan and trial, End of the trial, who can sign in from a computer, and Received reports.",
     "La Home della Torre": "The Tower's Home",
     "Accessi": "Access",
     "Per ogni richiesta: <b>Autorizza</b>, scegliendo il ruolo (Cadetto o Comandante) e la classe, oppure <b>Rifiuta</b>. <b>Autorizza tutti come Cadetti</b> chiude l'elenco in due tocchi. I filtri:":
@@ -1339,12 +1339,37 @@ FRASI = {
         "The site and the manual are now in English too: the IT | EN button is at the top of every page, and the English manual can be downloaded as a PDF. With over-the-air update 0.4.22 the app is also fully available in English. Sheets, exercises and videos stay in Italian.",
     "L'interfaccia è in <b>italiano</b> o in <b>inglese</b>; schede, esercizi e video restano in italiano. Anche il sito e il <a href=\"/manuale\">manuale</a> sono in due lingue.":
         "The interface is in <b>Italian</b> or <b>English</b>; sheets, exercises and videos stay in Italian. The site and the <a href=\"/manuale\">manual</a> are in two languages too.",
-    "Versione 0.4.22 · {data}": "Version 0.4.22 · {data}",
-    "Tutte le funzioni dell'app, aggiornate alla versione 0.4.22. Le schermate usano nomi e dati inventati.":
-        "All the app's features, updated to version 0.4.22. The screenshots use made-up names and data.",
+    "Versione 0.4.23 · {data}": "Version 0.4.23 · {data}",
+    "Tutte le funzioni dell'app, aggiornate alla versione 0.4.23. Le schermate usano nomi e dati inventati.":
+        "All the app's features, updated to version 0.4.23. The screenshots use made-up names and data.",
     "Video": "Videos",
     "<b>Rifiutati</b> e <b>Tutti</b>.": "<b>Rejected</b> and <b>All</b>.",
     "<b>Titolo</b> e <b>Argomenti collegati</b>;": "<b>Title</b> and <b>Related topics</b>;",
+    # 31/12/2026 – versione 0.4.23
+    "Aggiornamento al volo 0.4.23: il Programma si apre anche a chi non è in una classe, con tutte le materie e tutti gli anni. Nel manuale una pagina nuova per la Torre: che cosa comprende il piano Base.":
+        "Over-the-air update 0.4.23: the Syllabus now opens for users who are not in a class too, with all subjects and years. The manual has a new page for the Tower: what the Basic plan includes.",
+    "<b>Completo</b>: tutti gli argomenti, quando la classe ha la licenza completa o la Torre l'ha assegnato alla persona.":
+        "<b>Full</b>: all topics, when the class has a full licence or the Tower has given the plan to the person.",
+    "<b>Chi non è in una classe</b> vede tutto il Programma: con il piano Base si aprono gli argomenti liberi, con il Completo tutti. <b>Dentro una classe</b> si aprono gli argomenti che il docente ha pubblicato.":
+        "<b>Users who are not in a class</b> see the whole Syllabus: with the Basic plan the free topics open, with the Full plan all of them do. <b>Inside a class</b>, the topics published by the teacher open.",
+    "<b>Versione completa</b>, con il lucchetto: serve il piano Completo;":
+        "<b>Full version</b>, with a padlock: you need the Full plan;",
+    "<b>La tua classe</b>: lo vede chi ha il piano Completo ed è anche in una classe, sugli argomenti pubblicati dal suo docente.":
+        "<b>Your class</b>: shown to users who have the Full plan and are also in a class, on the topics published by their teacher.",
+    "Piano base e prova":
+        "Basic plan and trial",
+    "Che cosa è compreso nel piano Base":
+        "What the Basic plan includes",
+    "<b>Profilo → Piano base e prova</b> raccoglie in una pagina che cosa vede chi ha il piano Base e non è in una classe. Un interruttore per ogni argomento e per ogni video: acceso, è nel piano Base; spento, serve il Completo. <b>Usa la proposta</b> applica in un colpo solo le voci con la stella.":
+        "<b>Profile → Basic plan and trial</b> shows on one page what users with the Basic plan who are not in a class can see. There is a switch for each topic and each video: on, it is in the Basic plan; off, the Full plan is needed. <b>Use the proposal</b> applies all the items with a star in one go.",
+    "<b>Tutto aperto</b> serve durante la prova: ogni utente autorizzato vede tutti gli argomenti e i video, anche dentro le classi. Finché è acceso, un avviso lo ricorda nella Home della Torre e l'Accesso libero non si può accendere. Si spegne qui oppure con <b>Fine della prova</b>.":
+        "<b>Everything open</b> is for the trial: every authorised user sees all topics and videos, inside classes too. While it is on, an alert on the Tower's Home is a reminder and Open access cannot be switched on. It is switched off here or with <b>End of the trial</b>.",
+    "Se sei in una classe, il docente non l'ha ancora pubblicato. Se ha il lucchetto, serve il piano Completo. Se aspetti di salire a bordo, controlla in Classi lo stato della richiesta d'imbarco.":
+        "If you are in a class, your teacher has not published it yet. If it has a padlock, you need the Full plan. If you are waiting to board, check the status of your boarding request in Classes.",
+    "Piano base: argomenti e video compresi":
+        "Basic plan: topics and videos included",
+    "Profilo → Piano base e prova":
+        "Profile → Basic plan and trial",
 }
 
 _DIZ = {_norma(k): DATA_EN.sub("{data}", v) for k, v in FRASI.items()}

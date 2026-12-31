@@ -26,7 +26,7 @@ import manuale
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 
 # ---------------------------------------------------------------- impostazioni
-AGGIORNATO = "30 dicembre 2026"
+AGGIORNATO = "31 dicembre 2026"
 VERSIONE = "0.4"
 PLAY_URL = None  # es. "https://play.google.com/store/apps/details?id=it.polinav.app"
 EMAIL = "info@polinav.it"
@@ -673,6 +673,7 @@ def p_rotta():
       <span class="etichetta {stato[k][1]}">{stato[k][0]}</span>
       <h3>{(v + " · ") if v else ""}{html.escape(n)}</h3><p>{html.escape(d)}</p></div></li>''' for k, v, n, d in tappe)
     diario = [
+        ("31 dicembre 2026", "Aggiornamento al volo 0.4.23: il Programma si apre anche a chi non è in una classe, con tutte le materie e tutti gli anni. Nel manuale una pagina nuova per la Torre: che cosa comprende il piano Base."),
         ("30 dicembre 2026", "Il sito e il manuale ora sono anche in inglese: il pulsante IT | EN è in alto, in ogni pagina, e il manuale inglese si scarica in PDF. Con l'aggiornamento al volo 0.4.22 è completa anche l'app in inglese. Schede, esercizi e video restano in italiano."),
         ("30 dicembre 2026", "Quattro nuovi video animati nell'app per il IV anno: il VOR e le radiali, le tre entrate nel circuito di attesa, come nasce una nube, fronte caldo e fronte freddo. Quattro esercizi guidati in più: ora sono 195."),
         ("30 dicembre 2026", "Otto nuovi video animati nell'app: perché un'ala vola, lo stallo, i comandi di volo, il circuito di traffico, il Pitot tappato, il baricentro, gli enti del traffico aereo e il readback. Con questi il programma dei video del III anno è completo. Otto esercizi guidati in più: ora sono 191."),

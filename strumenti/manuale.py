@@ -17,7 +17,7 @@ import os
 import re
 import tempfile
 
-VERSIONE_APP = "0.4.22"          # ultima versione pubblicata
+VERSIONE_APP = "0.4.23"          # ultima versione pubblicata
 NOMI_PDF = {"it": "manuale-polinav.pdf", "en": "polinav-manual.pdf"}   # l'inglese nasce dallo stesso testo, tradotto da inglese.py
 
 
@@ -37,7 +37,8 @@ def capitoli(email):
         ("piani", "I piani", [], """<ul>
         <li><b>Base</b>: gli argomenti liberi, gli strumenti della Cassetta e le funzioni dell'app;</li>
         <li><b>Scuola</b>: per i docenti e per gli studenti dell'istituto, gratuito, dopo l'approvazione della Torre; vale fino all'estate dell'anno del diploma;</li>
-        <li><b>Completo</b>: tutti gli argomenti, quando la classe ha la licenza completa.</li></ul>
+        <li><b>Completo</b>: tutti gli argomenti, quando la classe ha la licenza completa o la Torre l'ha assegnato alla persona.</li></ul>
+        <p><b>Chi non è in una classe</b> vede tutto il Programma: con il piano Base si aprono gli argomenti liberi, con il Completo tutti. <b>Dentro una classe</b> si aprono gli argomenti che il docente ha pubblicato.</p>
         <p>Il piano in uso e la sua scadenza si leggono nel <b>Profilo</b>. Chi non ha il piano Completo vede gli argomenti riservati con il lucchetto.</p>"""),
         ("installare", "Installare l'app", [], f"""<p>Su <b>Android</b> PoliNav è in <b>test chiuso</b> su Google Play: per installarla bisogna essere nell'elenco dei tester. Su <b>iPhone e iPad</b> è in prova con TestFlight (iOS o iPadOS 16.4 o successivo): serve il link d'invito del docente.</p>
         <ol><li>Chiedi al tuo docente (o scrivi a <a href="mailto:{email}">{email}</a>) di essere aggiunto ai tester, indicando l'account Google del telefono.</li>
@@ -68,7 +69,8 @@ def capitoli(email):
         <ul><li><b>1 scheda, 2 schede…</b>: l'argomento è aperto;</li>
         <li><b>video</b>: dentro ci sono anche dei video;</li>
         <li><b>In arrivo</b>: non è ancora pronto, oppure il docente non l'ha pubblicato per la tua classe;</li>
-        <li><b>Versione completa</b>, con il lucchetto: serve il piano Completo.</li></ul>
+        <li><b>Versione completa</b>, con il lucchetto: serve il piano Completo;</li>
+        <li><b>La tua classe</b>: lo vede chi ha il piano Completo ed è anche in una classe, sugli argomenti pubblicati dal suo docente.</li></ul>
         <p>In fondo all'anno si trovano i <b>Problemi completi e verifiche</b>, che uniscono più argomenti.</p>"""),
         ("cerca", "Cercare", [("13-cerca", "I risultati, divisi per tipo")], """<p>Scrivi una parola o una sigla: <b>Cerca</b> trova insieme sigle, sezioni del formulario, calcolatori, argomenti e schede.</p>
         <p>La ricerca guarda anche dentro il testo delle schede: accanto al risultato c'è il numero di pagina, e la scheda si apre proprio lì.</p>
@@ -162,7 +164,7 @@ def capitoli(email):
     ]
     torre = [
         ("home-torre", "Home e avvisi", [("30-home-torre", "La Home della Torre")], """<p>Gli <b>avvisi</b> portano direttamente a ciò che aspetta una decisione: richieste di accesso, imbarchi da confermare, passaggi d'anno, segnalazioni da leggere. Nuove richieste di accesso, passaggi d'anno e segnalazioni arrivano anche come notifica.</p>
-        <p>Nel <b>Profilo</b> la Torre ha in più: Accessi, Video nelle schede, Fine della prova, chi può entrare dal computer e Segnalazioni ricevute.</p>"""),
+        <p>Nel <b>Profilo</b> la Torre ha in più: Accessi, Video nelle schede, Piano base e prova, Fine della prova, chi può entrare dal computer e Segnalazioni ricevute.</p>"""),
         ("accessi", "Accessi", [("31-accessi", "Le richieste di accesso")], """<p>Per ogni richiesta: <b>Autorizza</b>, scegliendo il ruolo (Cadetto o Comandante) e la classe, oppure <b>Rifiuta</b>. <b>Autorizza tutti come Cadetti</b> chiude l'elenco in due tocchi. I filtri:</p>
         <ul><li><b>In attesa</b> e <b>Istituto</b>: chi è entrato con l'account della scuola e aspetta il piano Scuola;</li>
         <li><b>Autorizzati</b>: con <b>Assegna classe</b> o <b>Cambia classe</b> si inserisce o si sposta uno studente senza codice; chi non ne ha una è segnato «Senza classe»;</li>
@@ -179,6 +181,8 @@ def capitoli(email):
         <li><b>Elimina scheda</b>.</li></ul>"""),
         ("licenza", "Licenza completa e video", [("35-licenza-classe", "La licenza di una classe"), ("36-video-schede", "Chi vede i video")], """<p><b>Licenza completa</b>, nella pagina della classe: tutti gli studenti hanno il piano Completo fino a fine anno, fino al diploma o senza scadenza. «Fino al diploma» segue la classe nel passaggio d'anno. Nella nota si scrivono istituto e fattura.</p>
         <p><b>Profilo → Video nelle schede</b>: per i video di assaggio e per quelli riservati si sceglie chi li vede (solo la Torre, anche i Comandanti, anche chi ha il piano Scuola o Completo, tutti) e si controlla quali sono caricati.</p>"""),
+        ("piano-base", "Piano base e prova", [("38-piano-base", "Che cosa è compreso nel piano Base")], """<p><b>Profilo → Piano base e prova</b> raccoglie in una pagina che cosa vede chi ha il piano Base e non è in una classe. Un interruttore per ogni argomento e per ogni video: acceso, è nel piano Base; spento, serve il Completo. <b>Usa la proposta</b> applica in un colpo solo le voci con la stella.</p>
+        <p><b>Tutto aperto</b> serve durante la prova: ogni utente autorizzato vede tutti gli argomenti e i video, anche dentro le classi. Finché è acceso, un avviso lo ricorda nella Home della Torre e l'Accesso libero non si può accendere. Si spegne qui oppure con <b>Fine della prova</b>.</p>"""),
         ("ricevute", "Segnalazioni e passaggi d'anno", [("32-segnalazioni", "Le segnalazioni ricevute"), ("33-passaggi", "Un passaggio da approvare")], """<p><b>Segnalazioni ricevute</b>: ognuna porta alla scheda o all'esercizio di cui parla. Si risponde due volte, con <b>Presa in carico</b> e con <b>Risolta</b>: chi ha segnalato riceve il messaggio come notifica, oppure via email se non ha le notifiche attive.</p>
         <p><b>Passaggi d'anno</b>: la Torre approva o no le richieste dei Comandanti, con una nota facoltativa. La Torre può anche fare un passaggio direttamente dalla pagina della classe.</p>"""),
         ("chi-pc", "Chi può entrare dal computer", [], """<p>In <b>Profilo → PoliNav sul computer</b> la Torre sceglie: <b>Solo la Torre</b>, <b>Anche i Comandanti</b> o <b>Tutti gli utenti</b>. La scelta vale subito, anche per chi è già entrato: alla riapertura chi non può più resta fuori. Sul telefono non cambia nulla.</p>
@@ -213,7 +217,7 @@ def capitoli(email):
 
 FAQ = [
     ("Non ricevo le notifiche", "In Profilo → Notifiche deve essere scelto «Attive»; se le ha bloccate il telefono, il pulsante apre le sue impostazioni."),
-    ("Non vedo un argomento", "Il docente non l'ha ancora pubblicato per la tua classe, oppure non sei ancora a bordo: controlla in Classi lo stato della richiesta d'imbarco."),
+    ("Non vedo un argomento", "Se sei in una classe, il docente non l'ha ancora pubblicato. Se ha il lucchetto, serve il piano Completo. Se aspetti di salire a bordo, controlla in Classi lo stato della richiesta d'imbarco."),
     ("Non vedo i video", "Per ora i video si vedono su Android, con l'app aggiornata, e dal computer. Serve la rete. Alcuni sono riservati a chi ha il piano Scuola o Completo."),
     ("Dal computer non riesco a entrare", "Se leggi che la versione per PC è in prova, il tuo account non è ancora abilitato: usa l'app sul telefono. Se non funziona l'accesso con Google, entra con email e password."),
     ("Uso un computer della scuola", "Lascia vuota la casella «Resta collegato su questo computer»: chiudendo il browser esci. Se l'avevi spuntata, usa Profilo → Atterra ed esci."),
@@ -264,6 +268,7 @@ FUNZIONI = [   # (funzione, dove, chi, ancora)
     ("Novità della versione", "Dopo un aggiornamento", C, "home"),
     ("Passaggio d'anno: chiederlo", "Classi → classe", D, "anno"),
     ("Passaggio d'anno: approvarlo", "Home → Avvisi", T, "ricevute"),
+    ("Piano base: argomenti e video compresi", "Profilo → Piano base e prova", T, "piano-base"),
     ("Piano e scadenza", "Profilo", C, "piani"),
     ("Problemi completi e verifiche", "Programma", C, "programma"),
     ("Riprendi da dove eri", "Home", C, "home"),
